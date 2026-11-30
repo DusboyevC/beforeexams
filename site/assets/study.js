@@ -69,19 +69,31 @@
     return n;
   }
   function heatmap() {
-    var counts = {}, weeks = 18, d = new Date(), cells = "";
-    S.scores.forEach(function (r) { counts[r.taken_on] = (counts[r.taken_on] || 0) + 1; });
+    /* a day lights up when the student used the site; it gets darker with scores logged, years ticked done and questions starred */
+    var used = {}, work = {}, weeks = 18, d = new Date(), cells = "", M = window.BE_marks;
+    var dayOf = function (t) { var x = new Date(t); return x.getFullYear() + "-" + two(x.getMonth() + 1) + "-" + two(x.getDate()); };
+    var add = function (k, what) { work[k] = work[k] || { scores: 0, done: 0, star: 0 }; work[k][what]++; };
+    S.scores.forEach(function (r) { add(r.taken_on, "scores"); used[r.taken_on] = 1; });
+    if (M) {
+      M.list("day").forEach(function (m) { used[m.key] = 1; });
+      M.list("done").forEach(function (m) { var k = dayOf(m.t); add(k, "done"); used[k] = 1; });
+      M.list("star").forEach(function (m) { var k = dayOf(m.t); add(k, "star"); used[k] = 1; });
+    }
+    var active = 0;
     d.setDate(d.getDate() - d.getDay() - (weeks - 1) * 7);
     for (var w = 0; w < weeks; w++) {
       cells += '<div class="heat-week">';
       for (var i = 0; i < 7; i++) {
-        var k = d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()), c = counts[k] || 0, later = k > today();
-        cells += '<span class="heat-cell' + (later ? " later" : "") + '" data-n="' + Math.min(c, 4) + '"' + (later ? "" : ' data-tip="' + nice(k) + ": " + c + (c === 1 ? " score" : " scores") + '"') + '></span>';
+        var k = d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()), later = k > today(), x = work[k] || { scores: 0, done: 0, star: 0 };
+        var n = used[k] ? Math.min(4, 1 + x.scores + Math.ceil((x.done + x.star) / 2)) : 0;
+        if (used[k] && !later) active++;
+        var tip = !used[k] ? "not used" : [ "used the site", x.scores ? x.scores + (x.scores === 1 ? " score" : " scores") : "", x.done ? x.done + " done" : "", x.star ? x.star + " starred" : "" ].filter(Boolean).join(" · ");
+        cells += '<span class="heat-cell' + (later ? " later" : "") + '" data-n="' + n + '"' + (later ? "" : ' data-tip="' + nice(k) + ": " + tip + '"') + '></span>';
         d.setDate(d.getDate() + 1);
       }
       cells += "</div>";
     }
-    return '<section class="panel st-box"><h2>Activity</h2><p class="st-note">Each square is a day. Darker green means more scores logged.</p><div class="heat">' + cells + "</div></section>";
+    return '<section class="panel st-box"><h2>Activity</h2><p class="st-note">Each square is a day you used BeforeExams' + (active ? ' (' + active + (active === 1 ? ' day' : ' days') + ' so far)' : '') + '. Darker means more done that day: scores logged, years ticked done and questions starred.</p><div class="heat">' + cells + "</div></section>";
   }
   function lineChart(rows, target) {
     var W = 320, H = 120, l = 30, r = 10, t = 10, b = 16, list = rows.slice(-20);
@@ -199,6 +211,39 @@
     var pick = item && item.kind === "topical" ? String(item.topic) : "";
     return (s.topics || []).map(function (t) { return '<option value="' + esc(t.name) + '"' + (t.code === pick ? " selected" : "") + ">" + esc(t.name) + "</option>"; }).join("");
   }
+  /* topics with years ticked as done, most recent first */
+  function doneSection() {
+    var M = window.BE_marks; if (!M) return "";
+    var lib = L(), by = {}, order = [];
+    M.list("done").forEach(function (m) {
+      var tid = m.key.split(":")[0], t = lib.byId(tid); if (!t) return;
+      if (!by[tid]) { by[tid] = { t: t, n: 0, last: m.t }; order.push(tid); }
+      by[tid].n++;
+    });
+    if (!order.length) return "";
+    var rows = order.map(function (tid) {
+      var x = by[tid], total = lib.topicRows(lib.topicGroup(x.t)).length || x.n, n = Math.min(x.n, total), pct = Math.round(n / total * 100);
+      return '<li><a href="#/topic/' + tid + '"><span class="dn-main"><b>' + esc(lib.baseName(x.t)) + '</b><span>' + esc(subjectName(x.t.subject) + " · " + lib.groupName(lib.subj(x.t.subject), x.t.component)) + '</span></span>' +
+        '<span class="dn-prog"><em>' + n + ' of ' + total + '</em><i><u style="width:' + pct + '%"></u></i></span></a></li>';
+    });
+    var years = order.reduce(function (a, k) { return a + by[k].n; }, 0), full = order.filter(function (k) { var x = by[k]; return x.n >= (lib.topicRows(lib.topicGroup(x.t)).length || 1); }).length;
+    return '<section class="panel st-box"><h2>Past papers done</h2><p class="st-note">' + years + (years === 1 ? ' year' : ' years') + ' ticked done across ' + order.length + (order.length === 1 ? ' topic' : ' topics') + (full ? ', ' + full + ' finished' : '') + '. Tick a year with the Done button on any topic page.</p>' +
+      '<ul class="done-list">' + rows.slice(0, 40).join("") + '</ul>' + (rows.length > 40 ? '<p class="st-note">Showing the latest 40 topics.</p>' : '') + '</section>';
+  }
+  /* starred questions (practice and written questions in the viewer), newest first */
+  function starredSection() {
+    var M = window.BE_marks; if (!M) return "";
+    var lib = L(), list = M.list("star").filter(function (m) { return m.d && lib.byId(m.d.topic); });
+    var wrong = M.list("wrong").filter(function (m) { return m.d && m.d.mcq && lib.byId(m.d.topic); }).length;
+    if (!list.length && !wrong) return "";
+    var mcq = list.filter(function (m) { return m.d.mcq && m.d.year; }).length;
+    return '<section class="panel st-box"><h2>Starred questions</h2><p class="st-note">' + (list.length ? list.length + (list.length === 1 ? " question" : " questions") + ' you starred. Tap one to open it at its page.' : 'Star a question in practice or in a topical to keep it here.') + '</p>' +
+      (mcq || wrong ? '<div class="st-actions">' + (mcq ? '<a class="mini primary" href="#/practice?review=star">Practise ' + mcq + ' starred multiple choice</a>' : '') + (wrong ? '<a class="mini" href="#/practice?review=wrong">Try again: ' + wrong + ' answered wrong</a>' : '') + '</div>' : '') +
+      (list.length ? '<ul class="star-list">' + list.slice(0, 60).map(function (m) {
+        var d = m.d, t = lib.byId(d.topic), href = "#/view/" + d.topic + "?" + (d.year ? "y=" + d.year + "&" : "") + "page=" + (d.page || 1);
+        return '<li><a href="' + href + '"><b>' + esc(lib.sourceText(d.src) || d.src) + '</b><span>' + esc(subjectName(t.subject) + " · " + (t.kind === "paper" ? (d.title || "Past paper") : lib.baseName(t))) + '</span></a><button class="mini" type="button" data-unstar="' + esc(m.key) + '" aria-label="Remove from starred">Remove</button></li>';
+      }).join("") + '</ul>' + (list.length > 60 ? '<p class="st-note">Showing the newest 60.</p>' : '') : '') + '</section>';
+  }
   function mockSection() {
     var mine = (S.profile && S.profile.subjects) || [];
     return '<section class="panel st-box"><h2>Take a mock test</h2><p class="st-note">A real past paper under timed conditions, then mark it with the mark scheme. Your score saves here.</p>' +
@@ -209,7 +254,10 @@
     if (!S.scores.length) return "";
     return '<section class="panel st-box"><h2>Score history</h2><div class="table-wrap"><table class="tbl"><thead><tr><th>Date</th><th>What</th><th>Type</th><th>Score</th><th><span class="sr-only">Delete</span></th></tr></thead><tbody>' +
       S.scores.slice(0, 30).map(function (r) {
-        return "<tr><td>" + nice(r.taken_on) + "</td><td>" + esc(r.label) + "<small>" + esc(subjectName(r.subject)) + "</small></td><td>" + KIND[r.kind] + "</td><td><b>" + pct(r) + "%</b> " + r.marks + "/" + r.total + '</td><td><button class="st-del" type="button" data-del-score="' + r.id + '" aria-label="Delete this score">Delete</button></td></tr>';
+        var hasQ = r.detail && r.detail.q && Object.keys(r.detail.q).length;
+        return "<tr" + (hasQ ? ' class="qm-has"' : "") + "><td>" + nice(r.taken_on) + "</td><td>" + esc(r.label) + "<small>" + esc(subjectName(r.subject)) + "</small>" +
+          (hasQ ? '<button class="qm-open" type="button" data-qm="' + r.id + '" aria-expanded="false">By question</button>' : "") + "</td><td>" + KIND[r.kind] + "</td><td><b>" + pct(r) + "%</b> " + r.marks + "/" + r.total + '</td><td><button class="st-del" type="button" data-del-score="' + r.id + '" aria-label="Delete this score">Delete</button></td></tr>' +
+          (hasQ ? '<tr class="qm-detail" id="qmd-' + r.id + '" hidden><td colspan="5">' + window.BE_qmarks.summary(r.detail) + (r.item_id && L().byId(r.item_id) ? '<p class="qm-links"><a class="mini" href="#/view/' + r.item_id + '">Open the paper</a></p>' : '') + '</td></tr>' : "");
       }).join("") + "</tbody></table></div></section>";
   }
 
@@ -219,14 +267,15 @@
     var name = (u.user_metadata && u.user_metadata.name) || u.email.split("@")[0];
     var joined = u.created_at ? new Date(u.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
     var goal = S.profile && (S.profile.exam_session || S.profile.target_percent);
-    var card = '<p class="label-caps eyebrow">Your account</p><section class="panel account-card"><span class="account-big">' + esc(name.trim().charAt(0).toUpperCase()) + '</span><div class="account-who"><h1 class="font-brand">' + esc(name) + "</h1><p>" + esc(u.email) + "</p>" +
+    var card = '<section class="panel account-card"><span class="account-big-wrap"><span class="account-big' + (u.user_metadata && u.user_metadata.avatar_url ? ' has-pic' : '') + '">' + (u.user_metadata && u.user_metadata.avatar_url ? '<img referrerpolicy="no-referrer" src="' + esc(u.user_metadata.avatar_url) + '" alt="Your profile photo" width="72" height="72">' : esc(name.trim().charAt(0).toUpperCase())) + '</span>' +
+      '<label class="avatar-edit" title="Change profile photo"><input type="file" accept="image/*" id="avatarFile" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="sr-only">Change profile photo</span></label></span><div class="account-who"><h1 class="font-brand">' + esc(name) + "</h1><p>" + esc(u.email) + "</p>" +
       (joined ? '<p class="account-since">Member since ' + esc(joined) + (goal ? " · " + esc([S.profile.exam_session, S.profile.target_percent ? "Target " + S.profile.target_percent + "%" : ""].filter(Boolean).join(" · ")) : "") + "</p>" : "") + '</div>' +
       '<div class="st-actions"><button class="mini" id="editPlan" type="button">Edit study plan</button><button class="mini account-out" id="accountOut" type="button">Log out</button></div></section>';
     var body;
     if (!S.loaded) {
       if (S.missing) body = '<div class="panel empty"><h3>The study tracker is not switched on yet</h3><p>It needs its database tables in Supabase. Your account is safe.</p></div>';
       else if (S.failed) body = '<div class="panel empty"><h3>Your study data could not load</h3><p>Check your connection and try again.</p><p><button class="mini primary" id="retry" type="button">Try again</button></p></div>';
-      else { body = '<p class="lede">Loading your study plan…</p>'; load().then(function () { if (/^#\/account/.test(location.hash)) L().render(); }); }
+      else { body = BE_skel("plan", "Loading your study plan…", true); load().then(function () { if (/^#\/account/.test(location.hash)) L().render(); }); }
     } else {
       var skipped = L().store("be-setup-skip") === S.uid;
       var showSetup = S.editing || (!(S.profile && S.profile.subjects && S.profile.subjects.length) && !skipped);
@@ -234,15 +283,49 @@
       var keys = ((S.profile && S.profile.subjects) || []).slice();
       S.scores.forEach(function (r) { if (keys.indexOf(r.subject) < 0) keys.push(r.subject); });
       keys = keys.filter(function (k) { return S.scores.some(function (r) { return r.subject === k && !isPractice(r); }) || ((S.profile && S.profile.subjects) || []).indexOf(k) >= 0; });
-      body = (showSetup ? setupForm() : "") + statStrip() + examSection() + practiceSection() + mockSection() + logSection(item) +
-        (keys.length ? '<div class="st-subjects">' + keys.map(subjectCard).join("") + "</div>" : "") + heatmap() + historySection();
+      /* wide screens: progress on the left, the forms in a column on the right; phones keep the original order (CSS order) */
+      var o = function (n, h) { return h ? '<div class="acct-o" style="order:' + n + '">' + h + '</div>' : ''; };
+      body = (showSetup ? setupForm() : "") + statStrip() + '<div class="acct-grid"><div class="acct-main">' +
+        o(2, doneSection()) + o(2, practiceSection()) + o(2, starredSection()) + o(5, keys.length ? '<div class="st-subjects">' + keys.map(subjectCard).join("") + "</div>" : "") + o(6, heatmap()) + o(7, historySection()) +
+        '</div><aside class="acct-side">' + o(1, examSection()) + o(3, mockSection()) + o(4, logSection(item)) + '</aside></div>';
     }
     app.innerHTML = '<main class="page"><div class="wrap account-page">' + card + body + '</div></main><div class="st-tip" id="stTip" hidden></div>' + L().footer();
     bindAccount(app, params);
     if (params.get("log")) { var f = document.getElementById("log"); if (f) f.scrollIntoView({ block: "center" }); }
   }
   function refresh() { var y = scrollY; L().render(); window.scrollTo(0, y); }
+  /* marks synced from the account arrive after the page is drawn: redraw the account page if nobody is typing */
+  if (window.BE_marks) window.BE_marks.onChange(function () {
+    var el = document.activeElement;
+    if (/^#\/account/.test(location.hash) && S.loaded && !(el && /input|select|textarea/i.test(el.tagName))) clearTimeout(window.__beAcctT), window.__beAcctT = setTimeout(function () { L().render(); }, 300);
+  });
   function bindAccount(app, params) {
+    /* profile photo: cropped to a centred square and shrunk to 320px in the browser before upload */
+    var fileIn = document.getElementById("avatarFile");
+    if (fileIn) fileIn.addEventListener("change", function () {
+      var f = fileIn.files && fileIn.files[0], big = app.querySelector(".account-big"); if (!f) return;
+      if (!/^image\//.test(f.type)) { L().toast("Choose a photo (JPG, PNG or WebP)."); return; }
+      if (f.size > 15e6) { L().toast("That photo is too big. Choose one under 15 MB."); return; }
+      big.classList.add("is-busy-pic");
+      var img = new Image(), url = URL.createObjectURL(f);
+      img.onload = function () {
+        var side = Math.min(img.naturalWidth, img.naturalHeight), c = document.createElement("canvas"); c.width = c.height = 320;
+        c.getContext("2d").drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, 320, 320);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (blob) {
+          window.BE_auth.setAvatar(blob).then(function () { L().toast("Profile photo updated."); L().render(); })
+            .catch(function (e) { big.classList.remove("is-busy-pic"); L().toast(/bucket|not found|policy|row-level/i.test((e && e.message) || "") ? "Photos aren't switched on yet. Run supabase_v3.sql in Supabase once." : "That photo didn't upload. Try again."); });
+        }, "image/webp", 0.86);
+      };
+      img.onerror = function () { big.classList.remove("is-busy-pic"); L().toast("That file couldn't be read as a photo."); };
+      img.src = url;
+      fileIn.value = "";
+    });
+    app.querySelectorAll("[data-qm]").forEach(function (b) { b.addEventListener("click", function () {
+      var row = document.getElementById("qmd-" + b.dataset.qm); if (!row) return;
+      row.hidden = !row.hidden; b.setAttribute("aria-expanded", !row.hidden); b.textContent = row.hidden ? "By question" : "Hide";
+    }); });
+    app.querySelectorAll("[data-unstar]").forEach(function (b) { b.addEventListener("click", function () { window.BE_marks.remove("star", b.getAttribute("data-unstar")); var li = b.closest("li"); if (li) li.remove(); }); });
     var on = function (id, ev, fn) { var el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
     on("accountOut", "click", function () { window.BE_auth.signOut().then(function () { reset(); location.hash = "#/"; }); });
     on("editPlan", "click", function () { S.editing = true; S.draftLevel = null; S.draftSubjects = null; refresh(); var el = document.getElementById("setup"); if (el) el.scrollIntoView({ block: "center" }); });
@@ -336,16 +419,22 @@
   function clearMock() { L().store("be-mock", ""); }
   function fmt(s) { s = Math.max(0, Math.ceil(s)); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return (h ? h + ":" + two(m) : m) + ":" + two(s % 60); }
   function paperTitle(p) { return subjectName(p.subject) + " · Paper " + L().paperNo(p) + " · " + L().SESSION[p.session] + " " + p.year; }
+  /* saves a score; if the account's table has no detail column yet, saves it without the per-question marks (they stay on this device) */
+  function insertScore(row) {
+    return db("scores").insert(row).select().single().then(function (r) {
+      if (r.error && row.detail && /detail/i.test(r.error.message || "")) { var c = {}; for (var k in row) if (k !== "detail") c[k] = row[k]; return db("scores").insert(c).select().single(); }
+      return r;
+    });
+  }
   function mock(app, id) {
     stopClock();
     var p = L().byId(id), m = running();
     if (!p || p.kind !== "paper") { app.innerHTML = '<main class="page"><div class="wrap"><div class="panel empty"><h3>Paper not found</h3><p><a class="mini primary" href="#/account">Back to your account</a></p></div></div></main>'; return; }
     window.scrollTo(0, 0);
-    if (!window.BE_auth.allowed() && !L().guestOpen(id)) { L().lock(p); return; }
     var home = window.BE_auth.user() ? "#/account" : "#/";
     if (m && m.id === id) { if (m.ended) marking(app, p, m); else runMock(app, p, m); return; }
     var t = timing(p);
-    app.innerHTML = '<main class="page"><div class="wrap account-page"><p class="label-caps eyebrow">Mock test</p><section class="panel st-box"><h1 class="font-brand mock-title">' + esc(paperTitle(p)) + '</h1>' +
+    app.innerHTML = '<main class="page"><div class="wrap account-page"><section class="panel st-box"><h1 class="font-brand mock-title">' + esc(paperTitle(p)) + '</h1>' +
       '<ul class="st-rules"><li>Close your notes and clear your desk, like the real exam.</li><li>The timer keeps running if you refresh this page.</li><li>When you finish, the mark scheme opens so you can mark your own work.</li></ul>' +
       (m ? '<p class="st-error">Starting this will end your other unfinished mock test.</p>' : "") +
       '<form id="startForm" class="st-row"><label><span>Time (minutes)</span><input class="field st-field" name="minutes" type="number" min="1" max="300" value="' + t[0] + '" required></label>' +
@@ -354,7 +443,7 @@
       e.preventDefault();
       var mins = Number(e.target.minutes.value) || t[0], now = Date.now();
       var rec = { id: id, start: now, end: now + mins * 6e4 };
-      L().store("be-mock", JSON.stringify(rec)); runMock(app, p, rec);
+      L().store("be-mock", JSON.stringify(rec)); window.BE_admin && window.BE_admin.track("mock_started"); runMock(app, p, rec);
     });
   }
   function runMock(app, p, m) {
@@ -376,12 +465,21 @@
     app.innerHTML = '<div class="viewer"><div class="mock-bar"><div class="wrap"><b>Mark your paper</b><span class="st-note">Time used: ' + mins + ' min</span></div></div>' +
       '<div class="wrap mock-mark"><form id="markForm" class="st-row"><label><span>Your marks</span><input class="field st-field" name="marks" type="number" min="0" step="0.5" required value="' + (m.marks === undefined ? "" : m.marks) + '"></label>' +
       '<label><span>Out of</span><input class="field st-field" name="total" type="number" min="1" step="0.5" required value="' + (m.total || timing(p)[1]) + '"></label><button class="mini primary" type="submit">Save score</button><button class="mini" type="button" id="markSkip">Discard</button></form><p class="st-error" id="markErr" role="alert"></p>' +
-      (guest ? '<p class="st-note">A free account keeps this score and shows your progress over time.</p>' : "") + '</div>' +
+      (guest ? '<p class="st-note">A free account keeps this score and shows your progress over time.</p>' : "") +
+      '<details class="panel qm-box" id="qmBox" open><summary><b>Mark question by question</b> <span class="st-note">Optional, about a minute. Shows which topics cost you marks.</span></summary><div id="qmForm"></div></details></div>' +
       '<div class="viewer-body' + (p.ms ? " split" : "") + '">' + L().pane("Question paper", p.qp, p.qp.split("/").pop()) + (p.ms ? L().pane("Mark scheme", p.ms, p.ms.split("/").pop()) : "") + "</div></div>";
     L().hydratePanes();
+    var qm = null, mf = document.getElementById("markForm");
+    window.BE_qmarks.form(document.getElementById("qmForm"), p, m.detail || null, function (got, max, n, all) {
+      if (!n) return;
+      mf.marks.value = got;
+      if (n === all) mf.total.value = max;   // every question marked: the paper's total comes from its questions
+    }).then(function (h) { qm = h; });
     document.getElementById("markSkip").addEventListener("click", function () { if (window.confirm("Discard this mock test without saving?")) { clearMock(); location.hash = guest ? "#/" : "#/account"; } });
     function save(marks, total) {
-      db("scores").insert({ subject: p.subject, kind: "mock", item_id: p.id, label: "Paper " + L().paperNo(p) + ", " + L().SESSION[p.session] + " " + p.year, marks: marks, total: total, minutes: mins, taken_on: today() }).select().single().then(function (r) {
+      var detail = qm && qm.detail(), row = { subject: p.subject, kind: "mock", item_id: p.id, label: "Paper " + L().paperNo(p) + ", " + L().SESSION[p.session] + " " + p.year, marks: marks, total: total, minutes: mins, taken_on: today() };
+      if (detail) { detail.on = today(); window.BE_qmarks.remember(p.id, detail); row.detail = detail; }
+      insertScore(row).then(function (r) {
         if (r.error) { document.getElementById("markErr").textContent = S.missing ? "The study tracker is not switched on yet." : "That could not be saved. Try again."; return; }
         S.scores.unshift(r.data); clearMock(); location.hash = "#/account";
       });
@@ -391,15 +489,16 @@
       var f = e.target, marks = Number(f.marks.value), total = Number(f.total.value), err = document.getElementById("markErr");
       if (f.marks.value === "" || !(total > 0)) { err.textContent = "Enter your marks and the total."; return; }
       if (marks > total) { err.textContent = "Marks cannot be more than the total."; return; }
+      window.BE_admin && window.BE_admin.track("mock_marked");
       if (window.BE_auth.user()) { save(marks, total); return; }
-      m.marks = marks; m.total = total; L().store("be-mock", JSON.stringify(m));   // kept if the account takes a while
+      m.marks = marks; m.total = total; m.detail = qm && qm.detail(); L().store("be-mock", JSON.stringify(m));   // kept if the account takes a while
       window.BE_auth.open(function () { save(marks, total); }, "Create a free account to save your score of " + marks + "/" + total + " and see your progress.", "up");
     });
   }
 
   window.BE_study = {
     account: account, mock: mock, load: load, stop: stopClock, reset: reset,
-    profile: function () { return S.profile; },
+    profile: function () { return S.profile; }, scores: function () { return S.scores; }, insertScore: insertScore,
     nextExam: function () { var d = myExams()[0]; return d ? { days: daysTo(d.exam_date), name: subjectName(d.subject) } : null; }
   };
 })();

@@ -1,0 +1,279 @@
+{
+  "_practical": [
+    "Use your mean titre (not the 25.0 cm³ pipetted) in calculations, and include the mole ratio from the equation.",
+    "Scale up by the right factor: if 25.0 cm³ was taken from a 250 cm³ flask, multiply by 10, not 1000 ÷ 25.",
+    "Give answers to 3 or 4 significant figures to match the burette and the concentrations given; 2 significant figures is usually too few.",
+    "Significant figures and decimal places are different: record burette readings to 2 decimal places (ending in 0 or 5), calculated values to 3–4 significant figures.",
+    "Write salts with correct formulae and state symbols when an equation is asked for."
+  ],
+  "Atomic Structure": [
+    "Relative atomic mass is the weighted average mass of an atom compared with 1/12 of the mass of a carbon-12 atom; include both parts.",
+    "Ionisation energy equations need gaseous atoms and gaseous ions: X(g) → X⁺(g) + e⁻.",
+    "Explain trends using nuclear charge, distance from the nucleus and shielding of the outer electrons, specifically.",
+    "Cl● is a chlorine atom (radical), not a chloride ion."
+  ],
+  "Atoms, Molecules and Stoichiometry": [
+    "Use relative atomic masses, not atomic numbers, to find empirical formulae.",
+    "Find the molecular formula by comparing the empirical formula mass with Mr.",
+    "Link moles of one substance to another through the equation's ratio before finding n or x.",
+    "Check structures have correct valencies: C forms 4 bonds, O forms 2, H forms 1."
+  ],
+  "Chemical Bonding": [
+    "Covalent bonds are within molecules; intermolecular forces are between molecules. When a simple molecular substance melts, only the intermolecular forces break.",
+    "Name the strongest intermolecular force correctly: hydrogen bonds need H bonded to N, O or F.",
+    "London (van der Waals') forces increase with the number of electrons per molecule.",
+    "Draw lone pairs when explaining shapes and bond angles."
+  ],
+  "States of Matter": [
+    "Gases behave most ideally at high temperature and low pressure.",
+    "Use pV = nRT with consistent SI units: Pa, m³, K and R = 8.31 J K⁻¹ mol⁻¹.",
+    "Boltzmann distributions start at the origin and never touch the x-axis; a higher temperature curve is lower and further right.",
+    "Explain physical properties from the type of structure: giant lattice or simple molecular."
+  ],
+  "Chemical Energetics": [
+    "Say a triple bond is strong and needs a lot of energy to break, not just that it is triple.",
+    "ΔH = sum of bonds broken − sum of bonds made; use the right number of each bond.",
+    "Label ΔH and Eₐ correctly on energy profile diagrams.",
+    "Standard conditions are 298 K and 101 kPa, with substances in their standard states."
+  ],
+  "Electrochemistry": [
+    "Assign oxidation numbers carefully and state which species is oxidised and which is reduced.",
+    "Show each step in redox titration calculations, including converting moles to concentration (÷ volume in dm³).",
+    "Balance redox equations with electrons first, then combine half-equations.",
+    "Use dm³ for concentration calculations: 5 cm³ = 5 × 10⁻³ dm³."
+  ],
+  "Equilibria": [
+    "Le Chatelier answers should say which way the equilibrium shifts and why (to oppose the change).",
+    "For Kp, find each mole fraction then multiply by the total pressure.",
+    "Brønsted–Lowry acids donate protons; Lewis acids accept a lone pair. Use exact wording.",
+    "A catalyst does not change the position of equilibrium or the value of Kc."
+  ],
+  "Reaction Kinetics": [
+    "Higher temperature means a greater proportion of particles have energy ≥ Eₐ; it does not change Eₐ itself.",
+    "A catalyst provides an alternative route with a lower activation energy.",
+    "Units of rate are mol dm⁻³ s⁻¹; don't confuse them with the units of the rate constant.",
+    "Draw Boltzmann curves from the origin, with the same area under each curve."
+  ],
+  "The Periodic Table: Chemical Periodicity": [
+    "Across Period 3, silicon has the highest melting point (giant covalent) and chlorine/argon the lowest; phosphorus is not the lowest.",
+    "Write equations with Cl₂, not Cl, and correct products (P₄O₁₀ with water gives phosphoric acid).",
+    "Link the behaviour of chlorides with water to observations such as white fumes or pH.",
+    "Read the formula in the question carefully (SeO₂ is not SO₂)."
+  ],
+  "Group 2": [
+    "Explain trends by referring specifically to the nucleus and outer electrons (shielding, distance), not just 'nuclear charge'.",
+    "Group 2 metals react with water to give the hydroxide and hydrogen, not oxygen; include state symbols.",
+    "Thermal stability of carbonates and nitrates increases down the group.",
+    "Use bullet points to set out explanations clearly."
+  ],
+  "Group 17": [
+    "Bromine water is orange; liquid bromine is red-brown; iodine in solution is brown and as a vapour is purple. Know which is which.",
+    "A strong acid fully dissociates in water; don't say it fully 'dissolves'.",
+    "Link moles of AgX precipitate back to moles of the original compound.",
+    "Reactivity of halogens decreases down the group; the halide ions become stronger reducing agents."
+  ],
+  "Nitrogen and Sulfur": [
+    "Nitrogen is unreactive because its triple bond is very strong.",
+    "Name acids with their concentration where needed (dilute aqueous HCl).",
+    "Get formulae right: magnesium nitrate is Mg(NO₃)₂; Mg₃N₂ is magnesium nitride.",
+    "Ammonia acts as a base; know how ammonium ions form."
+  ],
+  "An Introduction to AS Level Organic Chemistry": [
+    "Distinguish structural isomers (chain, position, functional group) from stereoisomers.",
+    "Acidified dichromate turns from orange to green when it oxidises an alcohol or aldehyde.",
+    "Write [H] or [O] in organic redox equations instead of trying to include NaBH₄.",
+    "Use relative atomic masses to work out molecular formulae from percentages."
+  ],
+  "Hydrocarbons": [
+    "In electrophilic addition, curly arrows start at the π bond and go to the H of HBr/HCl.",
+    "Explain Markovnikov's rule with carbocation stability and the inductive effect of alkyl groups.",
+    "A tertiary alcohol is (CH₃)₃COH; don't mistake it for an aldehyde.",
+    "Concentrated H₂SO₄ is a catalyst or dehydrating agent here, not a reducing agent."
+  ],
+  "Halogen Compounds": [
+    "The major product comes from the more stable carbocation intermediate, not from a 'more stable product'.",
+    "Tertiary halogenoalkanes react via SN1 because the tertiary carbocation is stabilised.",
+    "Draw curly arrows from lone pairs or bonds, with partial charges shown on the C–X bond.",
+    "Know conditions: aqueous NaOH for substitution, ethanolic NaOH for elimination."
+  ],
+  "Hydroxy Compounds": [
+    "Name alcohols with the position and correct alkyl group (propan-2-ol, 2-methylpropan-2-ol).",
+    "Halogenoalkanes become nitriles with KCN in ethanol; carbonyls become hydroxynitriles with HCN/KCN. Don't mix them up.",
+    "Primary alcohols oxidise to aldehydes then carboxylic acids; tertiary alcohols do not oxidise.",
+    "Sodium reacts with alcohols to give hydrogen gas (effervescence)."
+  ],
+  "Carbonyl Compounds": [
+    "Nucleophilic addition: the arrow starts from the lone pair on the C of CN⁻ and goes to the δ+ carbon of C=O.",
+    "Tollens' gives a silver mirror and Fehling's a red-brown precipitate with aldehydes only.",
+    "2,4-DNPH gives an orange precipitate with all aldehydes and ketones.",
+    "Turn an empirical formula into the molecular formula using Mr."
+  ],
+  "Carboxylic Acids and Derivatives": [
+    "Carboxylic acids react with sodium to give hydrogen (effervescence), not a precipitate.",
+    "Draw esters and rings carefully, with branches in the right positions.",
+    "For empirical formulae from percentages, divide by Ar first, then find the ratio.",
+    "Esterification needs the acid, the alcohol and concentrated H₂SO₄ catalyst, heated."
+  ],
+  "Nitrogen Compounds": [
+    "Amines act as bases because of the lone pair on nitrogen.",
+    "Know the reagents for making amines and nitriles and give full conditions.",
+    "Draw amide links correctly: –CONH–.",
+    "Name reagents in full with positions (3-methylbutan-1-ol)."
+  ],
+  "Polymerisation": [
+    "Show the repeat unit with continuation bonds and every hydrogen atom.",
+    "Homolytic fission makes free radicals; heterolytic fission makes ions.",
+    "Use the information in the question to decide which bond breaks.",
+    "Addition polymers keep the backbone from the C=C; condensation polymers lose a small molecule like water."
+  ],
+  "Organic Synthesis": [
+    "Give complete conditions: reagent, concentration, temperature, and reflux or distil.",
+    "Identify bonds from IR absorptions (C=O, O–H), not just functional group names.",
+    "Plan routes step by step and name each intermediate.",
+    "Check every carbon has four bonds in your structures."
+  ],
+  "Analytical Techniques": [
+    "In IR spectra, identify the bond responsible for each absorption.",
+    "In mass spectra, the M⁺ peak gives Mr; the M+1 peak gives the number of carbons.",
+    "Check structures fit all the data: empirical formula, Mr and functional groups.",
+    "Draw the molecule to match the spectra, then check against each piece of data again."
+  ],
+  "Titrations and Volumetric Analysis": [
+    "Use the mean of concordant titres (within 0.10 cm³).",
+    "Apply the mole ratio from the equation, such as 2 for iodide and iodine.",
+    "Scale from the pipetted volume to the whole solution using the flask volume.",
+    "Give final answers to 3–4 significant figures."
+  ],
+  "Gravimetric Analysis and Thermal Decomposition": [
+    "Heat to constant mass and record every weighing to the balance's precision.",
+    "Mass lost on heating is the mass of water or gas given off; use it to find moles.",
+    "Use molecular masses, not atomic masses, for the compound identified.",
+    "Explain why each step is needed, for example heating until no further mass change."
+  ],
+  "Enthalpy Change Experiments": [
+    "Q = mcΔT uses the mass of solution (in g, taking density as 1.00 g cm⁻³), not the mass of solid.",
+    "Divide by moles of the limiting reactant to get ΔH, and include the sign.",
+    "Extrapolate cooling curves back to the time of mixing to find the maximum temperature change.",
+    "Heat losses make the measured ΔH smaller than the true value."
+  ],
+  "Rates of Reaction Experiments": [
+    "Keep other variables the same and change one; state which you control.",
+    "Rate is proportional to 1/time for 'time to reach a fixed point' experiments.",
+    "Draw tangents carefully to find initial rates from curves.",
+    "Plot points accurately and draw a smooth best-fit curve or line."
+  ],
+  "Qualitative Analysis": [
+    "Record full observations: colour change, precipitate colour, and whether it dissolves in excess.",
+    "Write 'no reaction' or 'no change' when nothing happens; a blank scores nothing.",
+    "Use the reagent tables to confirm ions and give the name and formula correctly.",
+    "Test gases properly: damp red litmus for ammonia, limewater for CO₂."
+  ],
+  "Chemical Energetics (A Level)": [
+    "Lattice energy, electron affinity and atomisation definitions need '1 mole' and 'gaseous' in the right places.",
+    "In Born–Haber cycles, double terms where the formula needs two atoms (for example 2 × ΔH_at).",
+    "Use state symbols (g) for ions in lattice energy and ionisation equations.",
+    "Use the correct Ar values and multipliers in calculations."
+  ],
+  "Electrochemistry (A Level)": [
+    "Label a standard cell fully: Pt electrode where there is no metal, solution concentrations of 1.00 mol dm⁻³, salt bridge.",
+    "E°cell = E°(reduction) − E°(oxidation). A positive value means the reaction is feasible.",
+    "In electrolysis calculations, use F = 96 500 C mol⁻¹ and the number of electrons per ion.",
+    "Give answers with units and the right significant figures."
+  ],
+  "Equilibria (A Level)": [
+    "Ka = [H⁺][A⁻]/[HA]; for a weak acid, [H⁺]² / [HA] only when you assume [HA] hardly changes.",
+    "Work out equilibrium concentrations before substituting into Ka or Kc.",
+    "Buffer pH: use the moles of acid and salt left after reaction.",
+    "A large excess of one reactant keeps its concentration constant so it doesn't affect the rate."
+  ],
+  "Reaction Kinetics (A Level)": [
+    "Heterogeneous catalysts work by adsorption, weakening bonds in reactants, reaction, then desorption of products.",
+    "Use ΔG = ΔH − TΔS when the question asks about feasibility; include ΔG in your explanation.",
+    "Explain temperature effects with the proportion of particles having E ≥ Eₐ.",
+    "Deduce rate equations from experiments where only one concentration changes."
+  ],
+  "Group 2 (A Level)": [
+    "Solubility and stability trends depend on the attraction between ions and the size of the cation.",
+    "Square the hydroxide concentration ([OH⁻]²) in Ksp expressions with two OH⁻ ions.",
+    "In enthalpy calculations, use the correct bond energies and divide by the right number of moles.",
+    "Use correct mole ratios in redox titration steps (for example 5:2 for MnO₄⁻ reactions)."
+  ],
+  "Chemistry of Transition Elements": [
+    "Colour comes from d-orbitals splitting; electrons absorb light of a particular wavelength. Cu⁺ (3d¹⁰) is colourless.",
+    "Changing the ligand changes ΔE and so the wavelength of light absorbed.",
+    "Use the correct E° values when deciding if a redox reaction happens.",
+    "Write ligand exchange equations with correct charges and numbers of ligands."
+  ],
+  "An Introduction to A Level Organic Chemistry": [
+    "A racemic mixture contains equal amounts of two enantiomers.",
+    "Form peptide bonds between the amino and carboxyl groups of the backbone, not the side chain.",
+    "Show exactly the number of repeat units asked for.",
+    "Give specific benefits and drawbacks, not vague words like 'expensive'."
+  ],
+  "Hydrocarbons (A Level)": [
+    "Benzene's carbons are sp² hybridised and the molecule is planar.",
+    "In electrophilic substitution, show curly arrows precisely and include H⁺ as a product.",
+    "Friedel–Crafts reactions need AlCl₃ catalyst and no water.",
+    "Include charges on all ions in mechanisms."
+  ],
+  "Halogen Compounds (A Level)": [
+    "Hydrolysis rates of halogenoalkanes depend on C–X bond strength.",
+    "Give exact reagents, such as sodium 3-chloropropanoate rather than the acid if that is the product.",
+    "Concentrated sulfuric acid steps often need heat; state it.",
+    "Explain 'weak base' by covering both 'base' (proton acceptor) and 'weak'."
+  ],
+  "Hydroxy Compounds (A Level)": [
+    "Phenol with bromine water gives 2,4,6-tribromophenol (white precipitate); include 'tri' in the name.",
+    "Sodium with phenol or alcohols gives H₂, not H⁺.",
+    "Explain directing effects of groups on benzene rings.",
+    "Give full conditions such as AlCl₃ catalyst and concentrated HCl where needed."
+  ],
+  "Carboxylic Acids and Derivatives (A Level)": [
+    "In NMR, use 'doublet', 'triplet', 'quartet', and recognise when a signal is a singlet.",
+    "Draw amide (peptide) links as –CONH–; check every carbon has four bonds.",
+    "Compare acid strength using the stability of the anion, not just 'electronegative oxygen'.",
+    "Acyl chlorides react faster than carboxylic acids; explain why."
+  ],
+  "Nitrogen Compounds (A Level)": [
+    "In mechanisms, show the lone pair on N and the dipole on the C–Cl bond.",
+    "Diazotisation uses HNO₂ (from NaNO₂ and HCl) below 10 °C; coupling needs alkaline conditions.",
+    "Electron-withdrawing groups like NO₂ make phenylamines weaker bases.",
+    "Use the charge on amino acids at a given pH to explain electrophoresis results."
+  ],
+  "Polymerisation (A Level)": [
+    "Identify the repeat unit and draw it with continuation bonds.",
+    "Condensation polymers: show the ester (–COO–) or amide (–CONH–) links correctly.",
+    "Name monomers correctly, such as ethane-1,2-diol and hexanedioic acid.",
+    "Name the intermolecular forces between chains (hydrogen bonds), not covalent bonds."
+  ],
+  "Organic Synthesis (A Level)": [
+    "Don't add water to Friedel–Crafts steps: AlCl₃ would be hydrolysed.",
+    "Nitration uses concentrated HNO₃ and H₂SO₄ at about 55 °C; heating under reflux would cause multiple nitration.",
+    "Use Br₂ with a FeBr₃ catalyst for benzene, not bromine water.",
+    "Use stronger reducing agents (Sn/HCl) for nitro groups; NaBH₄ won't reduce them."
+  ],
+  "Analytical Techniques (A Level)": [
+    "In NMR, CH next to several H environments is a multiplet; COOH protons are singlets.",
+    "Use the Henderson–Hasselbalch approach with moles at equilibrium, not initial moles.",
+    "Use D₂O to identify O–H and N–H peaks, which disappear.",
+    "Balance equations fully and give the correct product formulae."
+  ],
+  "Equilibrium and Solubility Experiments": [
+    "Record every reading to the precision of the apparatus.",
+    "Use a fixed volume and temperature when comparing solubility.",
+    "Calculate Ksp from equilibrium concentrations, with the right powers.",
+    "Explain sources of error and how to reduce them."
+  ],
+  "Electrochemistry Experiments": [
+    "Use a high-resistance voltmeter and a salt bridge in cell experiments.",
+    "Record e.m.f. values with sign and units.",
+    "Keep concentrations and temperature constant when comparing cells.",
+    "Compare results with E° values and explain any differences."
+  ],
+  "Organic Preparation and Analysis": [
+    "Know purification steps: separating funnel, drying agent, distillation and melting point checks.",
+    "Heat under reflux when the reaction needs long heating; distil to collect volatile products.",
+    "Calculate percentage yield using moles of the limiting reactant.",
+    "Record melting points as a range; a sharp range near the data value shows purity."
+  ]
+}

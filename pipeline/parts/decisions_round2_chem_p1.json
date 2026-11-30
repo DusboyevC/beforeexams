@@ -1,0 +1,1991 @@
+[
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/25 Q40",
+"add": [
+"Atoms, Molecules and Stoichiometry"
+],
+"why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.74)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/14/O/N/25 Q2",
+"add": [
+"The Periodic Table: Chemical Periodicity"
+],
+"why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.84)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/14/O/N/25 Q40",
+"add": [
+"Atoms, Molecules and Stoichiometry"
+],
+"why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.78)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/24 Q40",
+"add": [
+"Atoms, Molecules and Stoichiometry"
+],
+"why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.84)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/24 Q3",
+"add": [
+"The Periodic Table: Chemical Periodicity"
+],
+"why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.70)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/23 Q1",
+"add": [
+"The Periodic Table: Chemical Periodicity"
+],
+"why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.80)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/22 Q18",
+"add": [
+"The Periodic Table: Chemical Periodicity"
+],
+"why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.95)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/20 Q31",
+"add": [
+"The Periodic Table: Chemical Periodicity"
+],
+"why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.90)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/16 Q12",
+"add": [
+"The Periodic Table: Chemical Periodicity"
+],
+"why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.74)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/17 Q2",
+"add": [
+"Analytical Techniques"
+],
+"why": "hand-checked: also tests Analytical Techniques (model 0.82)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/24 Q19",
+"add": [
+"Atomic Structure"
+],
+"why": "hand-checked: also tests Atomic Structure (model 0.84)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/23 Q16",
+"add": [
+"Atomic Structure"
+],
+"why": "hand-checked: also tests Atomic Structure (model 0.74)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/23 Q17",
+"add": [
+"Atomic Structure"
+],
+"why": "hand-checked: also tests Atomic Structure (model 0.88)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/23 Q17",
+"add": [
+"Atomic Structure"
+],
+"why": "hand-checked: also tests Atomic Structure (model 0.84)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/23 Q18",
+"add": [
+"Electrochemistry"
+],
+"why": "hand-checked: also tests Electrochemistry (model 0.81)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/23 Q22",
+"add": [
+"Atomic Structure"
+],
+"why": "hand-checked: also tests Atomic Structure (model 0.89)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/22 Q18",
+"add": [
+"Atomic Structure"
+],
+"why": "hand-checked: also tests Atomic Structure (model 0.74)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/22 Q19",
+"add": [
+"Atoms, Molecules and Stoichiometry"
+],
+"why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.82)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/21 Q36",
+"add": [
+"Chemical Bonding"
+],
+"why": "hand-checked: also tests Chemical Bonding (model 0.76)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/18 Q13",
+"add": [
+"Atomic Structure"
+],
+"why": "hand-checked: also tests Atomic Structure (model 0.87)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/18 Q12",
+"add": [
+"Chemical Bonding"
+],
+"why": "hand-checked: also tests Chemical Bonding (model 0.70)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/15 Q14",
+"add": [
+"Atomic Structure"
+],
+"why": "hand-checked: also tests Atomic Structure (model 0.74)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/25 Q4",
+"add": [
+"Atomic Structure"
+],
+"why": "hand-checked: also tests Atomic Structure (model 0.74)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/14/O/N/25 Q4",
+"add": [
+"Carboxylic Acids and Derivatives"
+],
+"why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.79)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/14/M/J/25 Q20",
+"add": [
+"Nitrogen and Sulfur"
+],
+"why": "hand-checked: also tests Nitrogen and Sulfur (model 0.76)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/22 Q33",
+"add": [
+"Hydroxy Compounds"
+],
+"why": "hand-checked: also tests Hydroxy Compounds (model 0.86)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/20 Q2",
+"add": [
+"Hydrocarbons"
+],
+"why": "hand-checked: also tests Hydrocarbons (model 0.74)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/20 Q6",
+"add": [
+"Equilibria"
+],
+"why": "hand-checked: also tests Equilibria (model 0.81)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/17 Q6",
+"add": [
+"States of Matter"
+],
+"why": "hand-checked: also tests States of Matter (model 0.74)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/26 Q34",
+"add": [
+"Electrochemistry"
+],
+"why": "hand-checked: also tests Electrochemistry (model 0.72)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/25 Q34",
+"add": [
+"Organic Synthesis"
+],
+"why": "hand-checked: also tests Organic Synthesis (model 0.75)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/24 Q26",
+"add": [
+"An Introduction to AS Level Organic Chemistry"
+],
+"why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.83)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/24 Q37",
+"add": [
+"Atoms, Molecules and Stoichiometry"
+],
+"why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.79)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/20 Q22",
+"add": [
+"An Introduction to AS Level Organic Chemistry"
+],
+"why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.86)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/16 Q28",
+"add": [
+"Hydroxy Compounds"
+],
+"why": "hand-checked: also tests Hydroxy Compounds (model 0.74)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/16 Q40",
+"add": [
+"An Introduction to AS Level Organic Chemistry"
+],
+"why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.85)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/16 Q28",
+"add": [
+"An Introduction to AS Level Organic Chemistry"
+],
+"why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.75)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/16 Q40",
+"add": [
+"Hydroxy Compounds"
+],
+"why": "hand-checked: also tests Hydroxy Compounds (model 0.75)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/16 Q40",
+"add": [
+"Carbonyl Compounds"
+],
+"why": "hand-checked: also tests Carbonyl Compounds (model 0.77)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/24 Q30",
+"add": [
+"Halogen Compounds"
+],
+"why": "hand-checked: also tests Halogen Compounds (model 0.86)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/24 Q28",
+"add": [
+"Hydroxy Compounds"
+],
+"why": "hand-checked: also tests Hydroxy Compounds (model 0.75)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/23 Q29",
+"add": [
+"Hydrocarbons"
+],
+"why": "hand-checked: also tests Hydrocarbons (model 0.91)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/16 Q39",
+"add": [
+"Hydroxy Compounds"
+],
+"why": "hand-checked: also tests Hydroxy Compounds (model 0.75)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/16 Q23",
+"add": [
+"Carboxylic Acids and Derivatives"
+],
+"why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.76)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/16 Q37",
+"add": [
+"Carboxylic Acids and Derivatives"
+],
+"why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.92)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/24 Q10",
+"add": [
+"Reaction Kinetics"
+],
+"why": "hand-checked: also tests Reaction Kinetics (model 0.93)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/23 Q5",
+"add": [
+"Chemical Bonding"
+],
+"why": "hand-checked: also tests Chemical Bonding (model 0.94)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/23 Q16",
+"add": [
+"Equilibria"
+],
+"why": "hand-checked: also tests Equilibria (model 0.81)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/22 Q22",
+"add": [
+"Group 17"
+],
+"why": "hand-checked: also tests Group 17 (model 0.78)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/22 Q25",
+"add": [
+"Group 2"
+],
+"why": "hand-checked: also tests Group 2 (model 0.79)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/22 Q29",
+"add": [
+"Electrochemistry"
+],
+"why": "hand-checked: also tests Electrochemistry (model 0.70)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/22 Q16",
+"add": [
+"Equilibria"
+],
+"why": "hand-checked: also tests Equilibria (model 0.72)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/21 Q36",
+"add": [
+"Group 17"
+],
+"why": "hand-checked: also tests Group 17 (model 0.90)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/21 Q18",
+"add": [
+"Group 2"
+],
+"why": "hand-checked: also tests Group 2 (model 0.71)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/20 Q11",
+"add": [
+"Reaction Kinetics"
+],
+"why": "hand-checked: also tests Reaction Kinetics (model 0.81)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/20 Q13",
+"add": [
+"Atoms, Molecules and Stoichiometry"
+],
+"why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.74)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/19 Q17",
+"add": [
+"Group 17"
+],
+"why": "hand-checked: also tests Group 17 (model 0.78)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/19 Q34",
+"add": [
+"Reaction Kinetics"
+],
+"why": "hand-checked: also tests Reaction Kinetics (model 0.91)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/18 Q31",
+"add": [
+"Atoms, Molecules and Stoichiometry"
+],
+"why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.71)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/18 Q19",
+"add": [
+"Group 2"
+],
+"why": "hand-checked: also tests Group 2 (model 0.74)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/17 Q18",
+"add": [
+"Group 17"
+],
+"why": "hand-checked: also tests Group 17 (model 0.83)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/17 Q7",
+"add": [
+"Chemical Energetics"
+],
+"why": "hand-checked: also tests Chemical Energetics (model 0.95)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/17 Q18",
+"add": [
+"Chemical Bonding"
+],
+"why": "hand-checked: also tests Chemical Bonding (model 0.70)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/16 Q15",
+"add": [
+"Chemical Energetics"
+],
+"why": "hand-checked: also tests Chemical Energetics (model 0.74)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/16 Q4",
+"add": [
+"Electrochemistry"
+],
+"why": "hand-checked: also tests Electrochemistry (model 0.87)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/15 Q19",
+"add": [
+"Group 2"
+],
+"why": "hand-checked: also tests Group 2 (model 0.73)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/15 Q33",
+"add": [
+"Electrochemistry"
+],
+"why": "hand-checked: also tests Electrochemistry (model 0.89)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/23 Q13",
+"add": [
+"Atoms, Molecules and Stoichiometry"
+],
+"why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.78)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/23 Q8",
+"add": [
+"Atoms, Molecules and Stoichiometry"
+],
+"why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.94)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/20 Q9",
+"add": [
+"Atoms, Molecules and Stoichiometry"
+],
+"why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.88)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/20 Q3",
+"add": [
+"Chemical Bonding"
+],
+"why": "hand-checked: also tests Chemical Bonding (model 0.76)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/16 Q7",
+"add": [
+"Chemical Bonding"
+],
+"why": "hand-checked: also tests Chemical Bonding (model 0.91)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/25 Q19",
+"add": [
+"Group 17"
+],
+"why": "hand-checked: also tests Group 17 (model 0.73)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/25 Q14",
+"add": [
+"Nitrogen and Sulfur"
+],
+"why": "hand-checked: also tests Nitrogen and Sulfur (model 0.88)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/24 Q11",
+"add": [
+"Nitrogen and Sulfur"
+],
+"why": "hand-checked: also tests Nitrogen and Sulfur (model 0.79)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/24 Q19",
+"add": [
+"Group 17"
+],
+"why": "hand-checked: also tests Group 17 (model 0.74)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/23 Q3",
+"add": [
+"Nitrogen and Sulfur"
+],
+"why": "hand-checked: also tests Nitrogen and Sulfur (model 0.85)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/23 Q14",
+"add": [
+"Group 17"
+],
+"why": "hand-checked: also tests Group 17 (model 0.86)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/22 Q12",
+"add": [
+"Group 17"
+],
+"why": "hand-checked: also tests Group 17 (model 0.78)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/22 Q23",
+"add": [
+"Group 17"
+],
+"why": "hand-checked: also tests Group 17 (model 0.90)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/22 Q11",
+"add": [
+"Nitrogen and Sulfur"
+],
+"why": "hand-checked: also tests Nitrogen and Sulfur (model 0.77)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/21 Q16",
+"add": [
+"Group 17"
+],
+"why": "hand-checked: also tests Group 17 (model 0.80)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/20 Q15",
+"add": [
+"The Periodic Table: Chemical Periodicity"
+],
+"why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.74)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/19 Q18",
+"add": [
+"Group 17"
+],
+"why": "hand-checked: also tests Group 17 (model 0.71)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/18 Q17",
+"add": [
+"Group 17"
+],
+"why": "hand-checked: also tests Group 17 (model 0.81)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/17 Q16",
+"add": [
+"Group 17"
+],
+"why": "hand-checked: also tests Group 17 (model 0.88)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/16 Q9",
+"add": [
+"Group 17"
+],
+"why": "hand-checked: also tests Group 17 (model 0.91)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/15 Q33",
+"add": [
+"Group 17"
+],
+"why": "hand-checked: also tests Group 17 (model 0.76)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/15 Q5",
+"add": [
+"Group 2"
+],
+"why": "hand-checked: also tests Group 2 (model 0.81)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/26 Q19",
+"add": [
+"Atoms, Molecules and Stoichiometry"
+],
+"why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.84)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/14/O/N/25 Q18",
+"add": [
+"The Periodic Table: Chemical Periodicity"
+],
+"why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.93)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/25 Q21",
+"add": [
+"Nitrogen and Sulfur"
+],
+"why": "hand-checked: also tests Nitrogen and Sulfur (model 0.92)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/24 Q22",
+"add": [
+"Group 17"
+],
+"why": "hand-checked: also tests Group 17 (model 0.85)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/23 Q3",
+"add": [
+"Atoms, Molecules and Stoichiometry"
+],
+"why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.85)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/22 Q8",
+"add": [
+"Atoms, Molecules and Stoichiometry"
+],
+"why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.73)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/22 Q19",
+"add": [
+"The Periodic Table: Chemical Periodicity"
+],
+"why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.84)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/21 Q14",
+"add": [
+"Atoms, Molecules and Stoichiometry"
+],
+"why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.72)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/20 Q12",
+"add": [
+"Nitrogen and Sulfur"
+],
+"why": "hand-checked: also tests Nitrogen and Sulfur (model 0.95)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/20 Q14",
+"add": [
+"Atomic Structure"
+],
+"why": "hand-checked: also tests Atomic Structure (model 0.87)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/17 Q11",
+"add": [
+"Reaction Kinetics"
+],
+"why": "hand-checked: also tests Reaction Kinetics (model 0.75)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/16 Q17",
+"add": [
+"Atoms, Molecules and Stoichiometry"
+],
+"why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.73)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/16 Q14",
+"add": [
+"Atoms, Molecules and Stoichiometry"
+],
+"why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.70)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/15 Q13",
+"add": [
+"Atoms, Molecules and Stoichiometry"
+],
+"why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.83)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/26 Q32",
+"add": [
+"Hydroxy Compounds"
+],
+"why": "hand-checked: also tests Hydroxy Compounds (model 0.74)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/25 Q28",
+"add": [
+"Halogen Compounds"
+],
+"why": "hand-checked: also tests Halogen Compounds (model 0.73)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/25 Q35",
+"add": [
+"Hydroxy Compounds"
+],
+"why": "hand-checked: also tests Hydroxy Compounds (model 0.89)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/24 Q34",
+"add": [
+"Atoms, Molecules and Stoichiometry"
+],
+"why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.94)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/23 Q29",
+"add": [
+"Chemical Bonding"
+],
+"why": "hand-checked: also tests Chemical Bonding (model 0.75)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/21 Q22",
+"add": [
+"Halogen Compounds"
+],
+"why": "hand-checked: also tests Halogen Compounds (model 0.77)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/21 Q22",
+"add": [
+"Halogen Compounds"
+],
+"why": "hand-checked: also tests Halogen Compounds (model 0.87)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/19 Q22",
+"add": [
+"An Introduction to AS Level Organic Chemistry"
+],
+"why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.81)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/19 Q27",
+"add": [
+"Hydroxy Compounds"
+],
+"why": "hand-checked: also tests Hydroxy Compounds (model 0.93)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/18 Q37",
+"add": [
+"An Introduction to AS Level Organic Chemistry"
+],
+"why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.81)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/17 Q37",
+"add": [
+"Carboxylic Acids and Derivatives"
+],
+"why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.76)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/15 Q22",
+"add": [
+"Chemical Bonding"
+],
+"why": "hand-checked: also tests Chemical Bonding (model 0.87)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/21 Q39",
+"add": [
+"Hydroxy Compounds"
+],
+"why": "hand-checked: also tests Hydroxy Compounds (model 0.89)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/24 Q28",
+"add": [
+"Hydrocarbons"
+],
+"why": "hand-checked: also tests Hydrocarbons (model 0.76)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/24 Q31",
+"add": [
+"Halogen Compounds"
+],
+"why": "hand-checked: also tests Halogen Compounds (model 0.81)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/24 Q8",
+"add": [
+"Chemical Bonding"
+],
+"why": "hand-checked: also tests Chemical Bonding (model 0.73)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/22 Q28",
+"add": [
+"Carboxylic Acids and Derivatives"
+],
+"why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.80)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/21 Q21",
+"add": [
+"Hydrocarbons"
+],
+"why": "hand-checked: also tests Hydrocarbons (model 0.72)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/21 Q20",
+"add": [
+"Carboxylic Acids and Derivatives"
+],
+"why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.80)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/20 Q24",
+"add": [
+"Hydroxy Compounds"
+],
+"why": "hand-checked: also tests Hydroxy Compounds (model 0.73)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/20 Q40",
+"add": [
+"Carboxylic Acids and Derivatives"
+],
+"why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.82)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/18 Q22",
+"add": [
+"Hydrocarbons"
+],
+"why": "hand-checked: also tests Hydrocarbons (model 0.82)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/18 Q26",
+"add": [
+"Hydroxy Compounds"
+],
+"why": "hand-checked: also tests Hydroxy Compounds (model 0.75)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/18 Q22",
+"add": [
+"Carboxylic Acids and Derivatives"
+],
+"why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.73)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/18 Q24",
+"add": [
+"Hydroxy Compounds"
+],
+"why": "hand-checked: also tests Hydroxy Compounds (model 0.72)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/17 Q37",
+"add": [
+"Hydrocarbons"
+],
+"why": "hand-checked: also tests Hydrocarbons (model 0.96)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/25 Q40",
+"add": [
+"Atoms, Molecules and Stoichiometry"
+],
+"why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.72)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/24 Q40",
+"add": [
+"Atoms, Molecules and Stoichiometry"
+],
+"why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.74)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/24 Q31",
+"add": [
+"Carbonyl Compounds"
+],
+"why": "hand-checked: also tests Carbonyl Compounds (model 0.73)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/23 Q33",
+"add": [
+"Carbonyl Compounds"
+],
+"why": "hand-checked: also tests Carbonyl Compounds (model 0.75)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/21 Q37",
+"add": [
+"Carboxylic Acids and Derivatives"
+],
+"why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.86)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/20 Q26",
+"add": [
+"Hydrocarbons"
+],
+"why": "hand-checked: also tests Hydrocarbons (model 0.87)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/19 Q38",
+"add": [
+"Carbonyl Compounds"
+],
+"why": "hand-checked: also tests Carbonyl Compounds (model 0.71)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/18 Q26",
+"add": [
+"Carbonyl Compounds"
+],
+"why": "hand-checked: also tests Carbonyl Compounds (model 0.76)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/17 Q27",
+"add": [
+"Carbonyl Compounds"
+],
+"why": "hand-checked: also tests Carbonyl Compounds (model 0.88)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/16 Q27",
+"add": [
+"Carbonyl Compounds"
+],
+"why": "hand-checked: also tests Carbonyl Compounds (model 0.73)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/24 Q38",
+"add": [
+"Carboxylic Acids and Derivatives"
+],
+"why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.85)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/26 Q14",
+"add": [
+"Carboxylic Acids and Derivatives"
+],
+"why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.77)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/24 Q13",
+"add": [
+"Carboxylic Acids and Derivatives"
+],
+"why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.76)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/24 Q20",
+"add": [
+"The Periodic Table: Chemical Periodicity"
+],
+"why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.76)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/23 Q18",
+"add": [
+"The Periodic Table: Chemical Periodicity"
+],
+"why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.98)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/23 Q8",
+"add": [
+"Reaction Kinetics"
+],
+"why": "hand-checked: also tests Reaction Kinetics (model 0.76)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/22 Q13",
+"add": [
+"Carboxylic Acids and Derivatives"
+],
+"why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.87)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/21 Q31",
+"add": [
+"Carboxylic Acids and Derivatives"
+],
+"why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.78)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/21 Q9",
+"add": [
+"Nitrogen and Sulfur"
+],
+"why": "hand-checked: also tests Nitrogen and Sulfur (model 0.75)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/18 Q34",
+"add": [
+"Reaction Kinetics"
+],
+"why": "hand-checked: also tests Reaction Kinetics (model 0.77)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/18 Q10",
+"add": [
+"Chemical Energetics"
+],
+"why": "hand-checked: also tests Chemical Energetics (model 0.75)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/18 Q17",
+"add": [
+"Group 17"
+],
+"why": "hand-checked: also tests Group 17 (model 0.77)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/18 Q34",
+"add": [
+"Nitrogen and Sulfur"
+],
+"why": "hand-checked: also tests Nitrogen and Sulfur (model 0.81)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/26 Q30",
+"add": [
+"Halogen Compounds"
+],
+"why": "hand-checked: also tests Halogen Compounds (model 0.84)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/26 Q36",
+"add": [
+"Chemical Bonding"
+],
+"why": "hand-checked: also tests Chemical Bonding (model 0.80)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/25 Q33",
+"add": [
+"Hydrocarbons"
+],
+"why": "hand-checked: also tests Hydrocarbons (model 0.77)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/26 Q6",
+"add": [
+"Halogen Compounds"
+],
+"why": "hand-checked: also tests Halogen Compounds (model 0.87) [model suggested The Periodic Table: Chemical Periodicity]"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/25 Q15",
+"add": [
+"Nitrogen and Sulfur"
+],
+"why": "hand-checked: also tests Nitrogen and Sulfur (model 0.82)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/24 Q16",
+"add": [
+"The Periodic Table: Chemical Periodicity"
+],
+"why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.93)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/23 Q16",
+"add": [
+"Chemical Energetics"
+],
+"why": "hand-checked: also tests Chemical Energetics (model 0.82)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/23 Q20",
+"add": [
+"The Periodic Table: Chemical Periodicity"
+],
+"why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.85)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/21 Q18",
+"add": [
+"Nitrogen and Sulfur"
+],
+"why": "hand-checked: also tests Nitrogen and Sulfur (model 0.82)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/18 Q14",
+"add": [
+"The Periodic Table: Chemical Periodicity"
+],
+"why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.86)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/18 Q9",
+"add": [
+"The Periodic Table: Chemical Periodicity"
+],
+"why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.84)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/18 Q35",
+"add": [
+"The Periodic Table: Chemical Periodicity"
+],
+"why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.90)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/16 Q15",
+"add": [
+"Nitrogen and Sulfur"
+],
+"why": "hand-checked: also tests Nitrogen and Sulfur (model 0.76)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/15 Q36",
+"add": [
+"Nitrogen and Sulfur"
+],
+"why": "hand-checked: also tests Nitrogen and Sulfur (model 0.73)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/26 Q22",
+"add": [
+"Chemical Bonding"
+],
+"why": "hand-checked: also tests Chemical Bonding (model 0.81)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/26 Q22",
+"add": [
+"Electrochemistry"
+],
+"why": "hand-checked: also tests Electrochemistry (model 0.78)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/25 Q22",
+"add": [
+"Electrochemistry"
+],
+"why": "hand-checked: also tests Electrochemistry (model 0.92)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/25 Q18",
+"add": [
+"Chemical Bonding"
+],
+"why": "hand-checked: also tests Chemical Bonding (model 0.73)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/25 Q17",
+"add": [
+"Nitrogen and Sulfur"
+],
+"why": "hand-checked: also tests Nitrogen and Sulfur (model 0.87)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/23 Q24",
+"add": [
+"Chemical Bonding"
+],
+"why": "hand-checked: also tests Chemical Bonding (model 0.92)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/20 Q17",
+"add": [
+"Group 2"
+],
+"why": "hand-checked: also tests Group 2 (model 0.76)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/20 Q17",
+"add": [
+"Nitrogen and Sulfur"
+],
+"why": "hand-checked: also tests Nitrogen and Sulfur (model 0.89)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/15 Q18",
+"add": [
+"Group 2"
+],
+"why": "hand-checked: also tests Group 2 (model 0.75)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/15 Q18",
+"add": [
+"Nitrogen and Sulfur"
+],
+"why": "hand-checked: also tests Nitrogen and Sulfur (model 0.91)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/25 Q15",
+"add": [
+"Reaction Kinetics"
+],
+"why": "hand-checked: also tests Reaction Kinetics (model 0.83)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/24 Q10",
+"add": [
+"Reaction Kinetics"
+],
+"why": "hand-checked: also tests Reaction Kinetics (model 0.85)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/22 Q9",
+"add": [
+"Reaction Kinetics"
+],
+"why": "hand-checked: also tests Reaction Kinetics (model 0.74)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/22 Q10",
+"add": [
+"Group 2"
+],
+"why": "hand-checked: also tests Group 2 (model 0.71)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/21 Q7",
+"add": [
+"Atoms, Molecules and Stoichiometry"
+],
+"why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.77)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/21 Q8",
+"add": [
+"Nitrogen and Sulfur"
+],
+"why": "hand-checked: also tests Nitrogen and Sulfur (model 0.75)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/19 Q34",
+"add": [
+"Reaction Kinetics"
+],
+"why": "hand-checked: also tests Reaction Kinetics (model 0.71)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/25 Q14",
+"add": [
+"Atoms, Molecules and Stoichiometry"
+],
+"why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.78)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/25 Q9",
+"add": [
+"Atoms, Molecules and Stoichiometry"
+],
+"why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.70)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/25 Q2",
+"add": [
+"Chemical Energetics"
+],
+"why": "hand-checked: also tests Chemical Energetics (model 0.73)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/25 Q13",
+"add": [
+"Atoms, Molecules and Stoichiometry"
+],
+"why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.85)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/14/M/J/25 Q8",
+"add": [
+"States of Matter"
+],
+"why": "hand-checked: also tests States of Matter (model 0.74)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/23 Q19",
+"add": [
+"Chemical Energetics"
+],
+"why": "hand-checked: also tests Chemical Energetics (model 0.70)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/22 Q11",
+"add": [
+"Electrochemistry"
+],
+"why": "hand-checked: also tests Electrochemistry (model 0.71)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/21 Q11",
+"add": [
+"Chemical Energetics"
+],
+"why": "hand-checked: also tests Chemical Energetics (model 0.75)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/20 Q34",
+"add": [
+"Equilibria"
+],
+"why": "hand-checked: also tests Equilibria (model 0.80)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/19 Q11",
+"add": [
+"Nitrogen and Sulfur"
+],
+"why": "hand-checked: also tests Nitrogen and Sulfur (model 0.82)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/25 Q33",
+"add": [
+"Chemical Energetics"
+],
+"why": "hand-checked: also tests Chemical Energetics (model 0.76)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/24 Q33",
+"add": [
+"Group 17"
+],
+"why": "hand-checked: also tests Group 17 (model 0.87)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/23 Q27",
+"add": [
+"Hydrocarbons"
+],
+"why": "hand-checked: also tests Hydrocarbons (model 0.78)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/22 Q37",
+"add": [
+"Hydrocarbons"
+],
+"why": "hand-checked: also tests Hydrocarbons (model 0.74)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/22 Q26",
+"add": [
+"Hydrocarbons"
+],
+"why": "hand-checked: also tests Hydrocarbons (model 0.73)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/22 Q29",
+"add": [
+"Hydroxy Compounds"
+],
+"why": "hand-checked: also tests Hydroxy Compounds (model 0.73)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/21 Q24",
+"add": [
+"Organic Synthesis"
+],
+"why": "hand-checked: also tests Organic Synthesis (model 0.73)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/21 Q25",
+"add": [
+"Hydrocarbons"
+],
+"why": "hand-checked: also tests Hydrocarbons (model 0.74)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/16 Q36",
+"add": [
+"Hydrocarbons"
+],
+"why": "hand-checked: also tests Hydrocarbons (model 0.80)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/15 Q25",
+"add": [
+"Hydroxy Compounds"
+],
+"why": "hand-checked: also tests Hydroxy Compounds (model 0.79)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/15 Q40",
+"add": [
+"Hydrocarbons"
+],
+"why": "hand-checked: also tests Hydrocarbons (model 0.93)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/26 Q33",
+"add": [
+"Hydroxy Compounds"
+],
+"why": "hand-checked: also tests Hydroxy Compounds (model 0.84)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/26 Q34",
+"add": [
+"Hydroxy Compounds"
+],
+"why": "hand-checked: also tests Hydroxy Compounds (model 0.89)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/26 Q35",
+"add": [
+"Carboxylic Acids and Derivatives"
+],
+"why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.75)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/23 Q36",
+"add": [
+"Halogen Compounds"
+],
+"why": "hand-checked: also tests Halogen Compounds (model 0.85)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/13/M/J/22 Q35",
+"add": [
+"Halogen Compounds"
+],
+"why": "hand-checked: also tests Halogen Compounds (model 0.79)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/M/J/21 Q39",
+"add": [
+"Hydroxy Compounds"
+],
+"why": "hand-checked: also tests Hydroxy Compounds (model 0.93)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/F/M/21 Q40",
+"add": [
+"Carboxylic Acids and Derivatives"
+],
+"why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.80)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/20 Q27",
+"add": [
+"An Introduction to AS Level Organic Chemistry"
+],
+"why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.95)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/20 Q38",
+"add": [
+"Hydroxy Compounds"
+],
+"why": "hand-checked: also tests Hydroxy Compounds (model 0.97)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/19 Q28",
+"add": [
+"Carboxylic Acids and Derivatives"
+],
+"why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.73)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/19 Q28",
+"add": [
+"Hydroxy Compounds"
+],
+"why": "hand-checked: also tests Hydroxy Compounds (model 0.73)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/M/J/17 Q39",
+"add": [
+"Hydroxy Compounds"
+],
+"why": "hand-checked: also tests Hydroxy Compounds (model 0.72)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/15 Q27",
+"add": [
+"An Introduction to AS Level Organic Chemistry"
+],
+"why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.74)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/24 Q39",
+"add": [
+"Hydroxy Compounds"
+],
+"why": "hand-checked: also tests Hydroxy Compounds (model 0.78)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/22 Q39",
+"add": [
+"An Introduction to AS Level Organic Chemistry"
+],
+"why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.70)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/11/O/N/20 Q40",
+"add": [
+"Carboxylic Acids and Derivatives"
+],
+"why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.77)"
+},
+{
+"key": "chemistry",
+"group": "Paper 1",
+"q": "9701/12/O/N/20 Q32",
+"add": [
+"Chemical Bonding"
+],
+"why": "hand-checked: also tests Chemical Bonding (model 0.73)"
+}
+]

@@ -1,0 +1,446 @@
+{
+ "note": "Newest first. Starts at 2.0 = the first deploy (25 October 2026). A big update adds 0.1 (2.7, 2.8), a small one 0.01 (2.71, 2.72). 3.0 was named by the owner (28 November 2026); after it the same steps apply (3.1, 3.01). date is the day it went live; null means not deployed yet. The newest entry is shown to everyone as What's new.",
+ "versions": [
+  {
+   "v": "3.0",
+   "name": "Winter 3.0",
+   "date": "2026-11-29",
+   "added": [
+    "Question of the day: a snowman holds out a present with one quick multiple choice question each day for your subject",
+    "Topicals in every subject mark the parts of each question that belong to the topic, when a question covers more than one topic: an orange bar with a black arrow (clear in black and white too), and \"see (c), (d)\" in the label",
+    "The light theme is back, with a new look, and a sun and moon switch made of dots",
+    "A snow-globe switch for the winter snow: a little pixel village with a glass globe that magnifies it",
+    "\"Download it your way\" on the home page: questions with mark schemes, questions only, or mark schemes only, joined into one PDF",
+    "Papers open properly on phones: the pages are drawn right on the page, and you can pinch to zoom",
+    "A clear message when you're offline, or when your network blocks our papers server",
+    "Difficulty levels in practice: pick Easy, Medium or Hard, worked out from what Cambridge examiners wrote about each question",
+    "A new team section on the About page",
+    "What's new: the latest changes, shown right here",
+    "A bigger topic shelf that turns by itself; cards lean toward your mouse"
+   ],
+   "fixed": [
+    "Topical PDFs no longer hide invisible text that showed up in Ctrl+F search",
+    "12 missing questions added to Chemistry Paper 2 States of matter; a Computer Science question moved out of Ethics and ownership into Security",
+    "Snow now moves with the page when you scroll, like real snow you walk through",
+    "The top bar fits small phones; subject cards and the download bar fit phone screens",
+    "The Library menu stays on screen at every window size and is readable over the home picture",
+    "Topic numbers on the shelf covers fill their cover"
+   ],
+   "removed": [
+    "The site password. Past papers, mark schemes, notes and the grade calculator are open to everyone; topicals, practice and worksheets need a free account"
+   ],
+   "highlights": [
+    "Topicals redone: every question checked for the right topic, and the parts that belong to the topic are marked",
+    "Question of the day from the snowman, and a winter look with a snow-globe switch",
+    "The light theme is back",
+    "Past papers, mark schemes and notes are open to everyone; topicals and practice need a free account"
+   ],
+   "subjects": [
+    [
+     "Chemistry",
+     243
+    ],
+    [
+     "Physics",
+     101
+    ],
+    [
+     "Biology",
+     80
+    ],
+    [
+     "Mathematics",
+     80
+    ],
+    [
+     "Computer Science",
+     46
+    ],
+    [
+     "IGCSE",
+     8
+    ]
+   ],
+   "headline": "Topicals redone · Question of the day · The light theme is back"
+  },
+  {
+   "v": "2.8",
+   "name": "New look",
+   "date": "2026-11-14",
+   "added": [
+    "A 3D topic shelf on the home page: the biggest topics of any subject as colourful book covers. Switch subject with the chips, swipe or use the arrows; the front cover tilts toward your mouse, and opening it plays a book-opening animation",
+    "The top bar narrows and rounds into a floating capsule a little at a time as you scroll, without moving the page",
+    "Search ideas under the search box for your level",
+    "Topic trends show each topic's share with small bars, green for asked more and red for asked less",
+    "Topic pages open with a hero in the subject colour, with years, questions and marks shown as clear figures",
+    "Each tool on the home page has its own icon and colour",
+    "A new display font (Fraunces, a soft book-style serif) for the home film headline and the page and section titles",
+    "The topic shelf uses Unbounded for its big numbers and titles and IBM Plex Mono for its small labels"
+   ],
+   "fixed": [
+    "The Admin link shows again in the Library menu for admins (since 2.7 it could stay hidden after signing in)",
+    "Google profile photos load every time (Google refused them when the request said it came from BeforeExams)",
+    "On small phones the top bar no longer pushes the page sideways (the snow switch becomes a round button, About moves to the footer)",
+    "Year rows on topic pages are one tidy line each on phones, and the download bar fits the screen",
+    "The About page table shows every column on phones"
+   ],
+   "removed": []
+  },
+  {
+   "v": "2.71",
+   "name": "Photo fix",
+   "date": "2026-11-13",
+   "added": [],
+   "fixed": [
+    "Profile photos from Google accounts show again (the new security rules had blocked them)"
+   ],
+   "removed": []
+  },
+  {
+   "v": "2.7",
+   "name": "Winter update",
+   "date": "2026-11-13",
+   "added": [
+    "Winter season from 13 November to 10 January: real falling snow, snow resting on the big cards, the logo and the home animation, and a snow on/off switch in the top bar",
+    "Winter card on the home page with the exam countdown; it says Happy New Year only from 15 December",
+    "Full screen button for papers (Escape closes it)",
+    "Topic pages explain why a question can sit in several topics, plus a new FAQ answer about it",
+    "Admin: visitors grouped by country behind a Show countries button",
+    "Admin: this version history",
+    "A page not found screen, written as an exam question with its mark scheme",
+    "A new signed-out account page that shows what a free account gives",
+    "A redesigned footer",
+    "Security, Terms of use and Cookies and storage pages, linked from the footer",
+    "Security headers on every page: strict script rules, HTTPS only, no embedding in other sites, camera, microphone and location off",
+    "security.txt so people know how to report a security problem"
+   ],
+   "fixed": [
+    "The page no longer reloads when you come back to the tab",
+    "Downloading several years now gives one front cover with the right years (it used to show only the first file's years, like 2022 to 2026, for split topics)",
+    "Long downloads get a short file name, like Topic - 2015 – 2026.pdf",
+    "Topic pages and the password box now use the subject's own colour",
+    "The exam year on the home page is right (2027 for the coming Feb/March exams)",
+    "The Make a free account banner button is orange like the other sign-up buttons",
+    "The closing line of the home animation is no longer hidden by the snow",
+    "The Share button on papers sits level with the other buttons",
+    "Privacy policy updated (country counts, snow setting, link to the new pages)"
+   ],
+   "removed": [
+    "The light theme; the site is dark only"
+   ]
+  },
+  {
+   "v": "2.61",
+   "name": "Sharing",
+   "date": "2026-11-08",
+   "added": [
+    "Gentle sign-up nudges",
+    "Link preview card",
+    "Install as an app",
+    "Share buttons",
+    "Arrow keys"
+   ],
+   "fixed": [],
+   "removed": []
+  },
+  {
+   "v": "2.6",
+   "name": "Paper tools",
+   "date": "2026-11-08",
+   "added": [
+    "Question bar on full papers",
+    "PDFs reopen on the page you left",
+    "Subject loading skeleton",
+    "Fast all-years download"
+   ],
+   "fixed": [
+    "Faster level films",
+    "Site password no longer triggers the browser password prompt",
+    "FAQ fix"
+   ],
+   "removed": []
+  },
+  {
+   "v": "2.51",
+   "name": "Account fix",
+   "date": "2026-11-07",
+   "added": [
+    "One recent item per topic"
+   ],
+   "fixed": [
+    "Account page crash"
+   ],
+   "removed": []
+  },
+  {
+   "v": "2.5",
+   "name": "Examiner tips",
+   "date": "2026-11-07",
+   "added": [
+    "Examiner tips for all subjects",
+    "Per-question marking",
+    "Grade dials",
+    "Profile photos",
+    "Analytics"
+   ],
+   "fixed": [
+    "Design pass to remove the generic look",
+    "About and privacy pages updated"
+   ],
+   "removed": []
+  },
+  {
+   "v": "2.41",
+   "name": "Ticks and stars",
+   "date": "2026-11-06",
+   "added": [
+    "Done ticks, stars and retrying wrong answers",
+    "Recently opened row",
+    "Busy state on buttons"
+   ],
+   "fixed": [
+    "Fewer fonts loaded",
+    "Hero wording",
+    "Small fixes"
+   ],
+   "removed": []
+  },
+  {
+   "v": "2.4",
+   "name": "Loading and admin",
+   "date": "2026-11-06",
+   "added": [
+    "Skeleton loaders",
+    "Wide account layout",
+    "Admin: students list and activity counts"
+   ],
+   "fixed": [
+    "Softer backgrounds and smaller headline",
+    "Grade calculator fixes"
+   ],
+   "removed": []
+  },
+  {
+   "v": "2.34",
+   "name": "Newest first",
+   "date": "2026-11-06",
+   "added": [
+    "Newest year shown first"
+   ],
+   "fixed": [
+    "Old labels removed before relabelling"
+   ],
+   "removed": []
+  },
+  {
+   "v": "2.33",
+   "name": "Label row",
+   "date": "2026-11-05",
+   "added": [],
+   "fixed": [
+    "Question labels stay inside the old label row"
+   ],
+   "removed": []
+  },
+  {
+   "v": "2.32",
+   "name": "Clear labels",
+   "date": "2026-11-05",
+   "added": [
+    "Clear question labels in downloads, worksheets and practice"
+   ],
+   "fixed": [],
+   "removed": []
+  },
+  {
+   "v": "2.31",
+   "name": "Real covers",
+   "date": "2026-11-05",
+   "added": [
+    "Real covers on downloads",
+    "Continuous question numbering",
+    "Practice saves and history"
+   ],
+   "fixed": [
+    "Design fixes"
+   ],
+   "removed": []
+  },
+  {
+   "v": "2.3",
+   "name": "Study tools",
+   "date": "2026-11-05",
+   "added": [
+    "Year-by-year topicals",
+    "Worksheet maker",
+    "Multiple choice practice",
+    "Grade calculator"
+   ],
+   "fixed": [
+    "Design fixes"
+   ],
+   "removed": []
+  },
+  {
+   "v": "2.29",
+   "name": "Banner gradient",
+   "date": "2026-11-02",
+   "added": [],
+   "fixed": [
+    "Subject banner gradient brought back"
+   ],
+   "removed": []
+  },
+  {
+   "v": "2.28",
+   "name": "New gradients",
+   "date": "2026-11-02",
+   "added": [
+    "New background gradients",
+    "BeforeExams v2 footer"
+   ],
+   "fixed": [],
+   "removed": []
+  },
+  {
+   "v": "2.27",
+   "name": "Sign-up",
+   "date": "2026-11-02",
+   "added": [
+    "Sign-up improvements"
+   ],
+   "fixed": [
+    "Visits chart"
+   ],
+   "removed": []
+  },
+  {
+   "v": "2.26",
+   "name": "Footer",
+   "date": "2026-11-01",
+   "added": [
+    "Structured footer"
+   ],
+   "fixed": [],
+   "removed": []
+  },
+  {
+   "v": "2.25",
+   "name": "Film images",
+   "date": "2026-11-01",
+   "added": [],
+   "fixed": [
+    "Film images served from the papers host"
+   ],
+   "removed": []
+  },
+  {
+   "v": "2.24",
+   "name": "Film click",
+   "date": "2026-11-01",
+   "added": [],
+   "fixed": [
+    "Clicking a subject in the film lands on the subject header"
+   ],
+   "removed": []
+  },
+  {
+   "v": "2.23",
+   "name": "Authors card",
+   "date": "2026-11-01",
+   "added": [
+    "Background gradients on all pages",
+    "Authors card with photos"
+   ],
+   "fixed": [],
+   "removed": []
+  },
+  {
+   "v": "2.22",
+   "name": "Header tabs",
+   "date": "2026-11-01",
+   "added": [
+    "Subject tabs centred in the header"
+   ],
+   "fixed": [],
+   "removed": []
+  },
+  {
+   "v": "2.21",
+   "name": "Subject colours",
+   "date": "2026-11-01",
+   "added": [
+    "Glows, topic rows, code boxes and subject colours"
+   ],
+   "fixed": [],
+   "removed": []
+  },
+  {
+   "v": "2.2",
+   "name": "Reviewed topicals",
+   "date": "2026-11-01",
+   "added": [
+    "Reviewed topicals, each question followed by its mark scheme"
+   ],
+   "fixed": [],
+   "removed": []
+  },
+  {
+   "v": "2.12",
+   "name": "Phone fixes",
+   "date": "2026-10-31",
+   "added": [
+    "Library menu"
+   ],
+   "fixed": [
+    "Phone layout fixes"
+   ],
+   "removed": []
+  },
+  {
+   "v": "2.11",
+   "name": "Covers",
+   "date": "2026-10-31",
+   "added": [
+    "Coloured topical covers"
+   ],
+   "fixed": [
+    "Home film cache"
+   ],
+   "removed": []
+  },
+  {
+   "v": "2.1",
+   "name": "IGCSE and new design",
+   "date": "2026-10-31",
+   "added": [
+    "IGCSE subjects",
+    "New design",
+    "Revision notes",
+    "Log in and study tracker"
+   ],
+   "fixed": [],
+   "removed": []
+  },
+  {
+   "v": "2.01",
+   "name": "Small update",
+   "date": "2026-10-25",
+   "added": [
+    "Small changes on launch day (no notes were kept)"
+   ],
+   "fixed": [],
+   "removed": []
+  },
+  {
+   "v": "2.0",
+   "name": "First launch",
+   "date": "2026-10-25",
+   "added": [
+    "The first version of BeforeExams went live"
+   ],
+   "fixed": [],
+   "removed": []
+  }
+ ]
+}

@@ -56,13 +56,13 @@ def main(which):
             twin = {q: qs for qs in fam.values() for q in qs}
             for m in r.get('move', []):
                 if m['q'] in reject or m['q'] in chosen: continue
-                for q in twin[m['q']]:
+                for q in twin.get(m['q'], []):
                     if q not in reject and q not in chosen:
                         lab[q] = lab[q] | {m['to']} if key in SOFT else {m['to']}
                 stats['moved'] += 1
             for m in r.get('add', []):
                 if m['q'] in reject: continue
-                for q in twin[m['q']]:
+                for q in twin.get(m['q'], []):
                     if q not in chosen:
                         lab[q] |= set(m['add'])
                 stats['added'] += 1
@@ -71,6 +71,12 @@ def main(which):
                     if tp not in names: raise SystemExit(f'unknown topic {tp!r} in {gname}')
                     lab[q] = {tp}
                     stats['hand'] += 1
+            for q, tps in d.get('add', {}).items():   # hand-added extra topics: the question keeps its others
+                if q in lab:
+                    for tp in tps:
+                        if tp not in names: raise SystemExit(f'unknown topic {tp!r} in {gname}')
+                    lab[q] |= set(tps)
+                    stats['hand-added'] += 1
             out = collections.defaultdict(list)
             for q, ts in lab.items():
                 for t in ts:

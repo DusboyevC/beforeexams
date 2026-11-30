@@ -50,16 +50,18 @@
   }
 
   function table(rows, label, nowHead, chosen) {
+    var top = Math.max.apply(null, rows.map(function (r) { return r.now || 0; }).concat([1e-9]));   // the biggest share fills the bar
     return '<div class="table-wrap"><table class="tbl tr-table"><thead><tr><th>' + label + '</th><th>' + nowHead + '</th><th>Change</th><th>Status</th><th>By year</th></tr></thead><tbody>' +
       rows.map(function (r, i) {
-        return '<tr' + (i === chosen ? ' class="on"' : '') + '><td><button type="button" class="tr-pick" data-i="' + i + '" aria-pressed="' + (i === chosen) + '">' + esc(r.name) + '</button></td><td>' + fmt(r.now) + '</td><td>' + pts(r.change) + '</td><td>' + TAG[r.tag] + '</td><td>__S' + i + '__</td></tr>';
+        return '<tr' + (i === chosen ? ' class="on"' : '') + '><td><button type="button" class="tr-pick" data-i="' + i + '" aria-pressed="' + (i === chosen) + '">' + esc(r.name) + '</button></td><td><span class="tr-share"><span class="tr-bar" aria-hidden="true"><i style="width:' + Math.round(100 * (r.now || 0) / top) + '%"></i></span>' + fmt(r.now) + '</span></td><td>' + pts(r.change) + '</td><td>' + TAG[r.tag] + '</td><td>__S' + i + '__</td></tr>';
       }).join("") + '</tbody></table></div>';
   }
 
   function moves(g, a, b) {
     function list(tag, sign) {
       var x = g.topics.filter(function (r) { return r.tag === tag; }).sort(function (p, q) { return sign * (q.change - p.change); }).slice(0, 5);
-      return x.length ? '<ul class="tr-moves">' + x.map(function (r) { return '<li><span>' + esc(r.name) + '</span><b>' + pts(r.change) + '</b></li>'; }).join("") + '</ul>' : '<p class="st-note">No clear change between ' + b + ' and ' + a + '.</p>';
+      var big = Math.max.apply(null, x.map(function (r) { return Math.abs(r.change); }).concat([1e-9]));
+      return x.length ? '<ul class="tr-moves tr-' + tag + '">' + x.map(function (r) { return '<li><span>' + esc(r.name) + '</span><b>' + pts(r.change) + '</b><span class="tr-bar" aria-hidden="true"><i style="width:' + Math.round(100 * Math.abs(r.change) / big) + '%"></i></span></li>'; }).join("") + '</ul>' : '<p class="st-note">No clear change between ' + b + ' and ' + a + '.</p>';
     }
     return '<div class="tr-two"><section class="panel st-box"><h2>▲ Asked more</h2>' + list("up", 1) + '</section><section class="panel st-box"><h2>▼ Asked less</h2>' + list("down", -1) + '</section></div>';
   }

@@ -81,7 +81,7 @@ def main(args):
         files += [a] if a.lower().endswith('.pdf') else glob.glob(os.path.join(a, '**', '*.pdf'), recursive=True)
     import multiprocessing
     tot = 0
-    with multiprocessing.Pool(min(4, os.cpu_count() or 1)) as pool:
+    with multiprocessing.Pool(3) as pool:
         for i, (f, n, err) in enumerate(pool.imap_unordered(one, files, chunksize=8), 1):
             if err:
                 print('ERROR', f, err, flush=True)

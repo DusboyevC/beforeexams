@@ -37,6 +37,8 @@ def texts():
     t = {}
     for code in ('0610', '0620', '0625', '0580'):
         p = os.path.join(ROOT, 'pipeline', 'igs', 'w', code, 'seg.json')
+        if not os.path.exists(p):   # the IGCSE working files were lost with the old PC (2026-11-28)
+            continue
         for base, v in json.load(open(p, encoding='utf8')).items():
             for q in v['qp']:
                 t[base, str(q['n'])] = q['text']

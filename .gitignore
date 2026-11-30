@@ -34,3 +34,19 @@ pipeline/changed_files.txt
 pipeline/changed_unique.txt
 pipeline/label_report.json
 pipeline/*.log
+
+pipeline/cutfix_backup/
+pipeline/cutfix_*.json
+pipeline/cuts_*.json
+pipeline/dry_candidates.txt
+pipeline/cut_*.txt
+
+# Text taken from Cambridge papers and examiner reports (question text, part scores, examiner comments): not in the public repo
+pipeline/parts/*.json
+!pipeline/parts/decisions_*.json
+!pipeline/parts/review_log.json
+!pipeline/parts/overrides.json
+pipeline/er_comments/
+samples/
+# holds a second admin's personal email
+supabase_v6.sql

@@ -63,7 +63,7 @@ def main(count):
         pairs = random.sample(pairs, min(count, len(pairs)))
     import multiprocessing
     bad = 0; ta = tb = 0; ratios = []
-    with multiprocessing.Pool(4) as pool:
+    with multiprocessing.Pool(3) as pool:
         for n, (f, r) in enumerate(pool.imap_unordered(compare, pairs), 1):
             if isinstance(r, str) or r[0] > 30 or r[3] > 1.8:
                 bad += 1; print('PROBLEM', os.path.relpath(f, HOST), r, flush=True)

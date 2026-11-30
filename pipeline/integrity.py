@@ -67,7 +67,7 @@ def main():
     files = glob.glob(os.path.join(HOST, '*', 'Topicals', '**', '*.pdf'), recursive=True)
     import multiprocessing, collections
     count = collections.Counter()
-    with multiprocessing.Pool(4) as pool:
+    with multiprocessing.Pool(3) as pool:
         for f, r in pool.imap_unordered(check, files, chunksize=8):
             count[r if r.startswith('ok') else 'problem'] += 1
             if not r.startswith('ok'):

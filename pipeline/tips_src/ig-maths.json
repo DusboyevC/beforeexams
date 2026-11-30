@@ -1,0 +1,60 @@
+{
+  "_practical": [],
+  "Number": [
+    "Keep full calculator values until the end. Rounding too early (premature approximation) is the most common way to lose accuracy marks.",
+    "Give the accuracy asked for: 3 significant figures unless the question says otherwise, 1 decimal place for angles in degrees, money to the cent.",
+    "Simple interest uses ÷ 100 in the formula, and the interest is the amount earned, not the final total.",
+    "Convert time properly: 19.75 minutes is 19 minutes 45 seconds, not 19 minutes 75 seconds. Change minutes to hours before working out a speed in km/h.",
+    "In frequency questions, use the frequencies, not the number of groups."
+  ],
+  "Algebra and graphs": [
+    "When expanding brackets, multiply every term inside by the term outside.",
+    "On number lines, use an open circle for < or > and a filled circle for ≤ or ≥, joined by a line.",
+    "Substitute negative values carefully with brackets: (–2)² = 4, but –2² is often read wrongly. Check your table values fit on the axes.",
+    "When forming equations from a word problem, include every person or quantity mentioned.",
+    "For 'show that' questions, write every step; don't jump straight to the given answer."
+  ],
+  "Coordinate geometry": [
+    "Gradient = change in y ÷ change in x. A line going down from left to right has a negative gradient.",
+    "Plot coordinates as (x, y): across first, then up.",
+    "To find c in y = mx + c, substitute one point carefully and check the arithmetic.",
+    "Read the scale on both axes before calculating a gradient from a graph."
+  ],
+  "Geometry": [
+    "Read the correct scale on the protractor; check whether the angle is acute or obtuse first.",
+    "Give reasons using geometry words, for example 'angles in a semicircle = 90°' or 'alternate angles'.",
+    "Name shapes accurately: a rhombus is not a 'diamond', and check a parallelogram has two pairs of parallel sides.",
+    "Don't assume a triangle is right-angled or that two lines are equal unless the question says so."
+  ],
+  "Mensuration": [
+    "Area of a trapezium is ½(a + b)h: don't forget the ½.",
+    "Circle formulas: area πr², circumference 2πr. Square the radius, not π, and halve the diameter first.",
+    "For a sector, multiply by angle ÷ 360. For a sector's perimeter, add the two radii to the arc length.",
+    "Use brackets on your calculator for formulas like ½(a + b)h.",
+    "Keep full values in Pythagoras and trigonometry steps; only round the final answer."
+  ],
+  "Trigonometry": [
+    "Label the sides (opposite, adjacent, hypotenuse) from the angle you are using, then choose sin, cos or tan.",
+    "Rearrange carefully: if cos 35° = 8 / h, then h = 8 ÷ cos 35°, not 8 cos 35°.",
+    "Give answers to 3 significant figures (9.77, not 9.8 or 9.76).",
+    "Use the sine or cosine rule in non-right-angled triangles; check your calculator is in degrees."
+  ],
+  "Transformations and vectors": [
+    "Describe a rotation with the word 'rotation', the angle, the direction and the centre.",
+    "Describe an enlargement with the scale factor and the centre of enlargement.",
+    "A translation is given as a column vector, not a coordinate. Top number is right (+) or left (–), bottom is up (+) or down (–).",
+    "Describe a single transformation only; two transformations score nothing."
+  ],
+  "Probability": [
+    "The total for a probability is everyone in the diagram or table. Check the Venn diagram adds up to the total given.",
+    "A ∩ B is the overlap (both); A ∪ B is everything in either. Don't swap them.",
+    "n(A) means the number of elements, not a list of the elements.",
+    "Give a probability as a fraction, decimal or percentage, never as a ratio or 'out of'."
+  ],
+  "Statistics": [
+    "Read the vertical scale carefully on bar charts and cumulative frequency graphs.",
+    "On a cumulative frequency curve, the lower and upper quartiles are at ¼ and ¾ of the total frequency.",
+    "In histograms, frequency density = frequency ÷ class width; use it for every bar.",
+    "For an estimated mean from grouped data, multiply each midpoint by its frequency, add, then divide by the total frequency."
+  ]
+}

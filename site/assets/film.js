@@ -39,6 +39,15 @@
   var bar = document.getElementById("heroLoad");
   var shade = stage.querySelector(".cine-shade");
   var labelsBox = document.getElementById("heroLabels");
+  /* shown while the chosen level's pictures are still downloading: the film waits for them instead of playing over nothing */
+  var waitBox = document.createElement("div"); waitBox.className = "cine-wait"; waitBox.setAttribute("role", "status"); waitBox.hidden = true;
+  if (labelsBox && labelsBox.parentNode) labelsBox.parentNode.appendChild(waitBox);
+  function showWait(fs) {
+    if (!fs) { if (!waitBox.hidden) waitBox.hidden = true; return; }
+    var pct = Math.round(Math.min(1, fs.loaded / Math.ceil(fs.n * 0.5)) * 100);
+    waitBox.innerHTML = '<span class="cine-spin" aria-hidden="true"></span>Loading ' + (level === "ig" ? "IGCSE" : "AS &amp; A Level") + ' subjects… ' + pct + '%<i style="width:' + pct + '%"></i>';
+    waitBox.hidden = false;
+  }
   var tallMQ = matchMedia("(max-aspect-ratio: 11/10)");
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var set = tallMQ.matches ? "t" : "w";
@@ -60,7 +69,7 @@
       while (active < 6 && next < order.length) {
         (function (i) {
           var im = new Image(); active++; im.decoding = "async";
-          im.onload = function () { var done = function () { self.ready[i] = true; self.loaded++; active--; if (onProgress) onProgress(self); kick(); pump(); }; im.decode ? im.decode().then(done, done) : done(); };
+          im.onload = function () { var done = function () { self.ready[i] = true; self.loaded++; active--; if (onProgress) onProgress(self); kick(); pump(); }; var go = function () { im.decode ? im.decode().then(done, done) : done(); }; self.name !== "a" && window.BE_hold ? window.BE_hold().then(go) : go(); };   // ?slow on localhost delays level pictures, to see the waiting pill
           im.onerror = function () { active--; pump(); };
           im.src = self.dir + "/" + pad(i) + ".webp?v=" + FILM_VERSION; self.imgs[i] = im;
         })(order[next++]);
@@ -80,11 +89,13 @@
   function setFor(name) {
     var key = name + "-" + set;
     if (!sets[key]) sets[key] = name === "a" ? new FrameSet(SEQ + set, FA) : new FrameSet(SEQ + set + "-" + name, FB);
+    sets[key].name = name;
     return sets[key];
   }
   function loadA() {
-    setFor("a").load(function (fs) { if (bar) { bar.style.width = (fs.loaded / fs.n * 100).toFixed(1) + "%"; if (fs.loaded === fs.n) { bar.style.opacity = "0"; setTimeout(preloadB, 800); } } });
+    setFor("a").load(function (fs) { if (bar) { bar.style.width = (fs.loaded / fs.n * 100).toFixed(1) + "%"; } if (fs.loaded === fs.n) { if (bar) bar.style.opacity = "0"; if (!preloaded) { preloaded = true; preloadB(); } } });   // first film done: start the level films straight away
   }
+  var preloaded = false;
   function preloadB() { setFor("ig").load(); setFor("al").load(); }
 
   /* ---------- level state ---------- */
@@ -139,7 +150,13 @@
       el.style.transform = "translateY(" + ((1 - o) * (p < a + f ? 28 : -28)).toFixed(1) + "px)";
       el.classList.toggle("on", o > 0.5);
     });
-    document.body.classList.toggle("on-hero", stage.getBoundingClientRect().bottom > 70 && document.body.getAttribute("data-view") === "library");
+    document.body.classList.toggle("on-hero", stage.getBoundingClientRect().bottom > 140 && document.body.getAttribute("data-view") === "library");
+    // keep "Change level" just above the closing heading, whatever the screen height or theme
+    var back = labelsBox.querySelector(".cine-back"), he = document.getElementById("heroEnd");
+    if (back && he) {
+      var box = (back.offsetParent || stage).getBoundingClientRect(), hr = he.getBoundingClientRect();
+      if (hr.height) back.style.bottom = Math.max(0, box.bottom - hr.top + 14).toFixed(0) + "px";
+    }
   }
 
   /* ---------- drawing ---------- */
@@ -176,7 +193,7 @@
     picks.forEach(function (P, s) {
       var b = boxes[s]; if (!b) return;
       var padX = (set === "t" ? 0 : (b[2] - b[0]) * 0.1) * c.w;
-      var L = c.x + b[0] * c.w - padX, R = c.x + b[2] * c.w + padX, T = c.y + b[1] * c.h - 64, B = c.y + b[3] * c.h + 12;
+      var L = c.x + b[0] * c.w - padX, R = c.x + b[2] * c.w + padX, T = Math.max(c.y + b[1] * c.h - 64, 76), B = c.y + b[3] * c.h + 12;
       P.style.left = L.toFixed(1) + "px"; P.style.top = T.toFixed(1) + "px";
       P.style.width = (R - L).toFixed(1) + "px"; P.style.height = (B - T).toFixed(1) + "px";
       P.style.opacity = lo.toFixed(3); P.style.zIndex = (set === "t" && level && s % 2) ? 2 : 1;
@@ -197,9 +214,13 @@
     if (shade) shade.style.opacity = (1 - smooth((pS - 0.62) / 0.2) * 0.75).toFixed(3);
     var atEnd = pS >= END - 0.02;
     if (level && pS < 0.8) leaveLevel();
+    if (pS > 0.55 && !preloaded) { preloaded = true; preloadB(); }   // the level films load only when the student gets near the end
     var again = p !== pS;
     if (level && atEnd) {
       var fsB = setFor(level);
+      var waiting = playStart >= 0 && !rewindStart && !(fsB.loaded >= Math.ceil(fsB.n * 0.5) && fsB.ready[fsB.n - 1]);
+      if (waiting) playStart = now;   // hold at the start until enough pictures are here; each picture that arrives wakes the film again
+      showWait(waiting || (playStart < 0 && !fsB.loaded) ? fsB : null);
       var back = rewindStart ? clamp((now - rewindStart) / PLAY_MS, 0, 1) : 0;
       var t = rewindStart ? 1 - back : playStart < 0 ? 1 : clamp((now - playStart) / PLAY_MS, 0, 1);
       var c = draw(fsB, smooth(t) * (fsB.n - 1)) || draw(setFor("a"), FA - 1);
@@ -207,6 +228,7 @@
       if (rewindStart && back >= 1) leaveLevel();
       else if (rewindStart || t < 1) again = true;
     } else {
+      showWait(null);
       buildPicks();
       var fsA = setFor("a"), fp = clamp(pS / END, 0, 1) * (FA - 1);
       var c2 = draw(fsA, fp);
@@ -254,7 +276,12 @@
     var el = document.getElementById("library"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   });
   var f = document.getElementById("heroCount");
-  fetch("/assets/library.json").then(function (r) { return r.json(); }).then(function (d) {
+  /* the hero numbers come from the library the page already downloads, not a second copy of it */
+  function counts(d) {
     if (f) f.textContent = d.papers.length.toLocaleString("en-US") + " past papers. IGCSE and A Level. Twelve years of sessions.";
-  }).catch(function () {});
+    var facts = document.querySelectorAll(".cine-facts b");   // keep the hero numbers true as the library grows
+    if (facts.length >= 3) { facts[0].textContent = d.papers.length.toLocaleString("en-US"); facts[1].textContent = d.topicals.length.toLocaleString("en-US"); facts[2].textContent = d.subjects.length; }
+  }
+  if (window.BE_lib && window.BE_lib.data()) counts(window.BE_lib.data());
+  else document.addEventListener("be-library", function (e) { counts(e.detail); }, { once: true });
 })();

@@ -37,16 +37,28 @@ def parse(path):
     for m in re.finditer(r'^Component (\d+) (\d+) (.+)$', head, re.M):
         marks = re.findall(NUM, m[3])
         comps[m[1]] = dict(max=int(m[2]), th={g: int(v) for g, v in zip(cgr, marks) if v.isdigit()})
-    ogr = re.search(r'^(?:Option mark after|weighted) ((?:[A-G]\*?(?: |$))+)$', rest, re.M)[1].split()
-    rows = [(m[1], m[2], m[3], m[4]) for m in re.finditer(r'^([A-Z][A-Z0-9]{1,3}) (\d+) ((?:\d+, )*\d+) (.+)$', rest, re.M)]
-    rows += [('+'.join(m[1].split(', ')), m[2], m[1], m[3]) for m in re.finditer(r'^((?:\d+, )*\d+) (\d+) (.+)$', rest, re.M)]
+    # a long component list wraps its last component onto the next line ("AX 260 11, 21, 31, 41, 191 166 ..." then "51")
+    rest = re.sub(r'^((?:[A-Z][A-Z0-9]{1,3}(?: \([A-Z0-9]{2,4}\))? \d+ )?(?:\d+, )+)(.+)\n(\d+)$', r'\1\3 \2', rest, flags=re.M)
+    # 2026 papers split the options into "A Level (linear / staged)" and "AS Level" sections, each with its own grade
+    # header (AS grades are printed in lower case); older papers have one list where AS rows show a dash for A*
+    parts = re.split(r'^Cambridge International (A Level|AS Level).*$', rest, flags=re.M)
+    sections = [(None, parts[0])] + [(parts[i], parts[i + 1]) for i in range(1, len(parts) - 1, 2)]
     opts = []
-    for oid, mx, cl, tail in rows:
-        cs = cl.split(', ')
-        marks = re.findall(NUM, tail)
-        if len(marks) != len(ogr) or not all(c in comps for c in cs):
-            continue   # carried-forward marks and other rows a student can't enter
-        opts.append(dict(id=oid, max=int(mx), comps=cs, th={g: int(v) for g, v in zip(ogr, marks) if v.isdigit()}))
+    for level, body in sections:
+        hm = re.search(r'^(?:Option mark after|weighted) ((?:[A-Ga-g]\*?(?: |$))+)$', body, re.M)
+        if not hm:
+            continue
+        ogr = [g.upper() for g in hm[1].split()]
+        rows = [(m[1], m[2], m[3], m[4]) for m in re.finditer(r'^([A-Z][A-Z0-9]{1,3}(?: \([A-Z0-9]{2,4}\))?) (\d+) ((?:\d+, )*\d+) (.+)$', body, re.M)]
+        rows += [('+'.join(m[1].split(', ')), m[2], m[1], m[3]) for m in re.finditer(r'^((?:\d+, )*\d+) (\d+) (.+)$', body, re.M)]
+        for oid, mx, cl, tail in rows:
+            cs = cl.split(', ')
+            marks = re.findall(NUM, tail)
+            if len(marks) != len(ogr) or not all(c in comps for c in cs):
+                continue   # carried-forward marks and other rows a student can't enter
+            th = {g: int(v) for g, v in zip(ogr, marks) if v.isdigit()}
+            lv = ('AS' if level == 'AS Level' else 'A') if level else ('A' if 'A*' in th else 'AS')
+            opts.append(dict(id=oid, max=int(mx), comps=cs, th=th, lv=lv))
     return comps, opts
 
 
@@ -58,9 +70,17 @@ def main():
         month, year = series.split('-')
         key = KEY[code]
         comps, opts = parse(f)
-        full = max((o['max'] for o in opts), default=0)
+        papers = {n for p in guide.get(key, {}).get('papers', []) for n in re.findall(r'\d', str(p['n']))}
+        if papers:
+            opts = [o for o in opts if all(c[0] in papers for c in o['comps'])]
+        if not key.startswith('ig-'):   # a real AS or A Level route has the usual number of papers; drop odd private-candidate rows
+            for lv in ('A', 'AS'):
+                ns = [len(o['comps']) for o in opts if o['lv'] == lv]
+                if ns:
+                    usual = max(set(ns), key=ns.count)
+                    opts = [o for o in opts if o['lv'] != lv or len(o['comps']) == usual]
         for o in opts:
-            w = weights(guide, key, o['max'] == full or key.startswith('ig-'))
+            w = weights(guide, key, o['lv'] == 'A' or key.startswith('ig-'))
             ws = [w.get(c[0]) for c in o['comps']]
             if not all(ws):   # no weights for these papers: count them by their raw marks
                 ws = [comps[c]['max'] for c in o['comps']]

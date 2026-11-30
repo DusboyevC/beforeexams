@@ -1,0 +1,7399 @@
+[
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/26 Q16",
+  "remove": [
+   "States of Matter"
+  ],
+  "add": [
+   "Nitrogen and Sulfur"
+  ],
+  "why": "asks which reactions give a basic soluble gas (ammonia); nothing about states of matter",
+  "done": [
+   "-States of Matter",
+   "+Nitrogen and Sulfur"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/17 Q22",
+  "remove": [
+   "Group 17"
+  ],
+  "add": [
+   "Hydrocarbons"
+  ],
+  "why": "which organic reaction is fast at room temperature: ethene + bromine is an alkene reaction",
+  "done": [
+   "-Group 17",
+   "+Hydrocarbons"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/26 Q33",
+  "add": [
+   "Halogen Compounds",
+   "Carbonyl Compounds"
+  ],
+  "why": "1-bromopropane + ammonia and propanal + HCN; keeps the mechanism topic",
+  "done": [
+   "+Halogen Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/25 Q38",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "gas volume calculation from a mass",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/21 Q28",
+  "add": [
+   "Carboxylic Acids and Derivatives"
+  ],
+  "why": "which compound gives 2-methylbutanoic acid (nitrile hydrolysis)",
+  "done": [
+   "+Carboxylic Acids and Derivatives"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/O/N/15 Q38",
+  "remove": [
+   "Gas Exchange"
+  ],
+  "add": [
+   "Infectious Diseases"
+  ],
+  "why": "'which group could be a population' is not gas exchange; closest Paper 1 topic is infectious diseases (populations in epidemiology)",
+  "done": [
+   "-Gas Exchange",
+   "+Infectious Diseases"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/25 Q40",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.74)",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/14/O/N/25 Q2",
+  "add": [
+   "The Periodic Table: Chemical Periodicity"
+  ],
+  "why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.84)",
+  "done": [
+   "+The Periodic Table: Chemical Periodicity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/14/O/N/25 Q40",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.78)",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/24 Q40",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.84)",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/24 Q3",
+  "add": [
+   "The Periodic Table: Chemical Periodicity"
+  ],
+  "why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.70)",
+  "done": [
+   "+The Periodic Table: Chemical Periodicity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/23 Q1",
+  "add": [
+   "The Periodic Table: Chemical Periodicity"
+  ],
+  "why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.80)",
+  "done": [
+   "+The Periodic Table: Chemical Periodicity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/22 Q18",
+  "add": [
+   "The Periodic Table: Chemical Periodicity"
+  ],
+  "why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.95)",
+  "done": [
+   "+The Periodic Table: Chemical Periodicity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/20 Q31",
+  "add": [
+   "The Periodic Table: Chemical Periodicity"
+  ],
+  "why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.90)",
+  "done": [
+   "+The Periodic Table: Chemical Periodicity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/16 Q12",
+  "add": [
+   "The Periodic Table: Chemical Periodicity"
+  ],
+  "why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.74)",
+  "done": [
+   "+The Periodic Table: Chemical Periodicity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/17 Q2",
+  "add": [
+   "Analytical Techniques"
+  ],
+  "why": "hand-checked: also tests Analytical Techniques (model 0.82)",
+  "done": [
+   "+Analytical Techniques"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/24 Q19",
+  "add": [
+   "Atomic Structure"
+  ],
+  "why": "hand-checked: also tests Atomic Structure (model 0.84)",
+  "done": [
+   "+Atomic Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/23 Q16",
+  "add": [
+   "Atomic Structure"
+  ],
+  "why": "hand-checked: also tests Atomic Structure (model 0.74)",
+  "done": [
+   "+Atomic Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/23 Q17",
+  "add": [
+   "Atomic Structure"
+  ],
+  "why": "hand-checked: also tests Atomic Structure (model 0.88)",
+  "done": [
+   "+Atomic Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/23 Q17",
+  "add": [
+   "Atomic Structure"
+  ],
+  "why": "hand-checked: also tests Atomic Structure (model 0.84)",
+  "done": [
+   "+Atomic Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/23 Q18",
+  "add": [
+   "Electrochemistry"
+  ],
+  "why": "hand-checked: also tests Electrochemistry (model 0.81)",
+  "done": [
+   "+Electrochemistry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/23 Q22",
+  "add": [
+   "Atomic Structure"
+  ],
+  "why": "hand-checked: also tests Atomic Structure (model 0.89)",
+  "done": [
+   "+Atomic Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/22 Q18",
+  "add": [
+   "Atomic Structure"
+  ],
+  "why": "hand-checked: also tests Atomic Structure (model 0.74)",
+  "done": [
+   "+Atomic Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/22 Q19",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.82)",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/21 Q36",
+  "add": [
+   "Chemical Bonding"
+  ],
+  "why": "hand-checked: also tests Chemical Bonding (model 0.76)",
+  "done": [
+   "+Chemical Bonding"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/18 Q13",
+  "add": [
+   "Atomic Structure"
+  ],
+  "why": "hand-checked: also tests Atomic Structure (model 0.87)",
+  "done": [
+   "+Atomic Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/18 Q12",
+  "add": [
+   "Chemical Bonding"
+  ],
+  "why": "hand-checked: also tests Chemical Bonding (model 0.70)",
+  "done": [
+   "+Chemical Bonding"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/15 Q14",
+  "add": [
+   "Atomic Structure"
+  ],
+  "why": "hand-checked: also tests Atomic Structure (model 0.74)",
+  "done": [
+   "+Atomic Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/25 Q4",
+  "add": [
+   "Atomic Structure"
+  ],
+  "why": "hand-checked: also tests Atomic Structure (model 0.74)",
+  "done": [
+   "+Atomic Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/14/O/N/25 Q4",
+  "add": [
+   "Carboxylic Acids and Derivatives"
+  ],
+  "why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.79)",
+  "done": [
+   "+Carboxylic Acids and Derivatives"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/14/M/J/25 Q20",
+  "add": [
+   "Nitrogen and Sulfur"
+  ],
+  "why": "hand-checked: also tests Nitrogen and Sulfur (model 0.76)",
+  "done": [
+   "+Nitrogen and Sulfur"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/22 Q33",
+  "add": [
+   "Hydroxy Compounds"
+  ],
+  "why": "hand-checked: also tests Hydroxy Compounds (model 0.86)",
+  "done": [
+   "+Hydroxy Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/20 Q2",
+  "add": [
+   "Hydrocarbons"
+  ],
+  "why": "hand-checked: also tests Hydrocarbons (model 0.74)",
+  "done": [
+   "+Hydrocarbons"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/20 Q6",
+  "add": [
+   "Equilibria"
+  ],
+  "why": "hand-checked: also tests Equilibria (model 0.81)",
+  "done": [
+   "+Equilibria"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/17 Q6",
+  "add": [
+   "States of Matter"
+  ],
+  "why": "hand-checked: also tests States of Matter (model 0.74)",
+  "done": [
+   "+States of Matter"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/26 Q34",
+  "add": [
+   "Electrochemistry"
+  ],
+  "why": "hand-checked: also tests Electrochemistry (model 0.72)",
+  "done": [
+   "+Electrochemistry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/25 Q34",
+  "add": [
+   "Organic Synthesis"
+  ],
+  "why": "hand-checked: also tests Organic Synthesis (model 0.75)",
+  "done": [
+   "+Organic Synthesis"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/24 Q26",
+  "add": [
+   "An Introduction to AS Level Organic Chemistry"
+  ],
+  "why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.83)",
+  "done": [
+   "+An Introduction to AS Level Organic Chemistry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/24 Q37",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.79)",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/20 Q22",
+  "add": [
+   "An Introduction to AS Level Organic Chemistry"
+  ],
+  "why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.86)",
+  "done": [
+   "+An Introduction to AS Level Organic Chemistry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/16 Q28",
+  "add": [
+   "Hydroxy Compounds"
+  ],
+  "why": "hand-checked: also tests Hydroxy Compounds (model 0.74)",
+  "done": [
+   "+Hydroxy Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/16 Q40",
+  "add": [
+   "An Introduction to AS Level Organic Chemistry"
+  ],
+  "why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.85)",
+  "done": [
+   "+An Introduction to AS Level Organic Chemistry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/16 Q28",
+  "add": [
+   "An Introduction to AS Level Organic Chemistry"
+  ],
+  "why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.75)",
+  "done": [
+   "+An Introduction to AS Level Organic Chemistry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/16 Q40",
+  "add": [
+   "Hydroxy Compounds"
+  ],
+  "why": "hand-checked: also tests Hydroxy Compounds (model 0.75)",
+  "done": [
+   "+Hydroxy Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/16 Q40",
+  "add": [
+   "Carbonyl Compounds"
+  ],
+  "why": "hand-checked: also tests Carbonyl Compounds (model 0.77)",
+  "done": [
+   "+Carbonyl Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/24 Q30",
+  "add": [
+   "Halogen Compounds"
+  ],
+  "why": "hand-checked: also tests Halogen Compounds (model 0.86)",
+  "done": [
+   "+Halogen Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/24 Q28",
+  "add": [
+   "Hydroxy Compounds"
+  ],
+  "why": "hand-checked: also tests Hydroxy Compounds (model 0.75)",
+  "done": [
+   "+Hydroxy Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/23 Q29",
+  "add": [
+   "Hydrocarbons"
+  ],
+  "why": "hand-checked: also tests Hydrocarbons (model 0.91)",
+  "done": [
+   "+Hydrocarbons"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/16 Q39",
+  "add": [
+   "Hydroxy Compounds"
+  ],
+  "why": "hand-checked: also tests Hydroxy Compounds (model 0.75)",
+  "done": [
+   "+Hydroxy Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/16 Q23",
+  "add": [
+   "Carboxylic Acids and Derivatives"
+  ],
+  "why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.76)",
+  "done": [
+   "+Carboxylic Acids and Derivatives"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/16 Q37",
+  "add": [
+   "Carboxylic Acids and Derivatives"
+  ],
+  "why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.92)",
+  "done": [
+   "+Carboxylic Acids and Derivatives"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/24 Q10",
+  "add": [
+   "Reaction Kinetics"
+  ],
+  "why": "hand-checked: also tests Reaction Kinetics (model 0.93)",
+  "done": [
+   "+Reaction Kinetics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/23 Q5",
+  "add": [
+   "Chemical Bonding"
+  ],
+  "why": "hand-checked: also tests Chemical Bonding (model 0.94)",
+  "done": [
+   "+Chemical Bonding"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/23 Q16",
+  "add": [
+   "Equilibria"
+  ],
+  "why": "hand-checked: also tests Equilibria (model 0.81)",
+  "done": [
+   "+Equilibria"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/22 Q22",
+  "add": [
+   "Group 17"
+  ],
+  "why": "hand-checked: also tests Group 17 (model 0.78)",
+  "done": [
+   "+Group 17"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/22 Q25",
+  "add": [
+   "Group 2"
+  ],
+  "why": "hand-checked: also tests Group 2 (model 0.79)",
+  "done": [
+   "+Group 2"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/22 Q29",
+  "add": [
+   "Electrochemistry"
+  ],
+  "why": "hand-checked: also tests Electrochemistry (model 0.70)",
+  "done": [
+   "+Electrochemistry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/22 Q16",
+  "add": [
+   "Equilibria"
+  ],
+  "why": "hand-checked: also tests Equilibria (model 0.72)",
+  "done": [
+   "+Equilibria"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/21 Q36",
+  "add": [
+   "Group 17"
+  ],
+  "why": "hand-checked: also tests Group 17 (model 0.90)",
+  "done": [
+   "+Group 17"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/21 Q18",
+  "add": [
+   "Group 2"
+  ],
+  "why": "hand-checked: also tests Group 2 (model 0.71)",
+  "done": [
+   "+Group 2"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/20 Q11",
+  "add": [
+   "Reaction Kinetics"
+  ],
+  "why": "hand-checked: also tests Reaction Kinetics (model 0.81)",
+  "done": [
+   "+Reaction Kinetics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/20 Q13",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.74)",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/19 Q17",
+  "add": [
+   "Group 17"
+  ],
+  "why": "hand-checked: also tests Group 17 (model 0.78)",
+  "done": [
+   "+Group 17"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/19 Q34",
+  "add": [
+   "Reaction Kinetics"
+  ],
+  "why": "hand-checked: also tests Reaction Kinetics (model 0.91)",
+  "done": [
+   "+Reaction Kinetics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/18 Q31",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.71)",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/18 Q19",
+  "add": [
+   "Group 2"
+  ],
+  "why": "hand-checked: also tests Group 2 (model 0.74)",
+  "done": [
+   "+Group 2"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/17 Q18",
+  "add": [
+   "Group 17"
+  ],
+  "why": "hand-checked: also tests Group 17 (model 0.83)",
+  "done": [
+   "+Group 17"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/17 Q7",
+  "add": [
+   "Chemical Energetics"
+  ],
+  "why": "hand-checked: also tests Chemical Energetics (model 0.95)",
+  "done": [
+   "+Chemical Energetics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/17 Q18",
+  "add": [
+   "Chemical Bonding"
+  ],
+  "why": "hand-checked: also tests Chemical Bonding (model 0.70)",
+  "done": [
+   "+Chemical Bonding"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/16 Q15",
+  "add": [
+   "Chemical Energetics"
+  ],
+  "why": "hand-checked: also tests Chemical Energetics (model 0.74)",
+  "done": [
+   "+Chemical Energetics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/16 Q4",
+  "add": [
+   "Electrochemistry"
+  ],
+  "why": "hand-checked: also tests Electrochemistry (model 0.87)",
+  "done": [
+   "+Electrochemistry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/15 Q19",
+  "add": [
+   "Group 2"
+  ],
+  "why": "hand-checked: also tests Group 2 (model 0.73)",
+  "done": [
+   "+Group 2"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/15 Q33",
+  "add": [
+   "Electrochemistry"
+  ],
+  "why": "hand-checked: also tests Electrochemistry (model 0.89)",
+  "done": [
+   "+Electrochemistry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/23 Q13",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.78)",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/23 Q8",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.94)",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/20 Q9",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.88)",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/20 Q3",
+  "add": [
+   "Chemical Bonding"
+  ],
+  "why": "hand-checked: also tests Chemical Bonding (model 0.76)",
+  "done": [
+   "+Chemical Bonding"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/16 Q7",
+  "add": [
+   "Chemical Bonding"
+  ],
+  "why": "hand-checked: also tests Chemical Bonding (model 0.91)",
+  "done": [
+   "+Chemical Bonding"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/25 Q19",
+  "add": [
+   "Group 17"
+  ],
+  "why": "hand-checked: also tests Group 17 (model 0.73)",
+  "done": [
+   "+Group 17"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/25 Q14",
+  "add": [
+   "Nitrogen and Sulfur"
+  ],
+  "why": "hand-checked: also tests Nitrogen and Sulfur (model 0.88)",
+  "done": [
+   "+Nitrogen and Sulfur"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/24 Q11",
+  "add": [
+   "Nitrogen and Sulfur"
+  ],
+  "why": "hand-checked: also tests Nitrogen and Sulfur (model 0.79)",
+  "done": [
+   "+Nitrogen and Sulfur"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/24 Q19",
+  "add": [
+   "Group 17"
+  ],
+  "why": "hand-checked: also tests Group 17 (model 0.74)",
+  "done": [
+   "+Group 17"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/23 Q3",
+  "add": [
+   "Nitrogen and Sulfur"
+  ],
+  "why": "hand-checked: also tests Nitrogen and Sulfur (model 0.85)",
+  "done": [
+   "+Nitrogen and Sulfur"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/23 Q14",
+  "add": [
+   "Group 17"
+  ],
+  "why": "hand-checked: also tests Group 17 (model 0.86)",
+  "done": [
+   "+Group 17"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/22 Q12",
+  "add": [
+   "Group 17"
+  ],
+  "why": "hand-checked: also tests Group 17 (model 0.78)",
+  "done": [
+   "+Group 17"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/22 Q23",
+  "add": [
+   "Group 17"
+  ],
+  "why": "hand-checked: also tests Group 17 (model 0.90)",
+  "done": [
+   "+Group 17"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/22 Q11",
+  "add": [
+   "Nitrogen and Sulfur"
+  ],
+  "why": "hand-checked: also tests Nitrogen and Sulfur (model 0.77)",
+  "done": [
+   "+Nitrogen and Sulfur"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/21 Q16",
+  "add": [
+   "Group 17"
+  ],
+  "why": "hand-checked: also tests Group 17 (model 0.80)",
+  "done": [
+   "+Group 17"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/20 Q15",
+  "add": [
+   "The Periodic Table: Chemical Periodicity"
+  ],
+  "why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.74)",
+  "done": [
+   "+The Periodic Table: Chemical Periodicity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/19 Q18",
+  "add": [
+   "Group 17"
+  ],
+  "why": "hand-checked: also tests Group 17 (model 0.71)",
+  "done": [
+   "+Group 17"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/18 Q17",
+  "add": [
+   "Group 17"
+  ],
+  "why": "hand-checked: also tests Group 17 (model 0.81)",
+  "done": [
+   "+Group 17"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/17 Q16",
+  "add": [
+   "Group 17"
+  ],
+  "why": "hand-checked: also tests Group 17 (model 0.88)",
+  "done": [
+   "+Group 17"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/16 Q9",
+  "add": [
+   "Group 17"
+  ],
+  "why": "hand-checked: also tests Group 17 (model 0.91)",
+  "done": [
+   "+Group 17"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/15 Q33",
+  "add": [
+   "Group 17"
+  ],
+  "why": "hand-checked: also tests Group 17 (model 0.76)",
+  "done": [
+   "+Group 17"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/15 Q5",
+  "add": [
+   "Group 2"
+  ],
+  "why": "hand-checked: also tests Group 2 (model 0.81)",
+  "done": [
+   "+Group 2"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/26 Q19",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.84)",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/14/O/N/25 Q18",
+  "add": [
+   "The Periodic Table: Chemical Periodicity"
+  ],
+  "why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.93)",
+  "done": [
+   "+The Periodic Table: Chemical Periodicity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/25 Q21",
+  "add": [
+   "Nitrogen and Sulfur"
+  ],
+  "why": "hand-checked: also tests Nitrogen and Sulfur (model 0.92)",
+  "done": [
+   "+Nitrogen and Sulfur"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/24 Q22",
+  "add": [
+   "Group 17"
+  ],
+  "why": "hand-checked: also tests Group 17 (model 0.85)",
+  "done": [
+   "+Group 17"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/23 Q3",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.85)",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/22 Q8",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.73)",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/22 Q19",
+  "add": [
+   "The Periodic Table: Chemical Periodicity"
+  ],
+  "why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.84)",
+  "done": [
+   "+The Periodic Table: Chemical Periodicity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/21 Q14",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.72)",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/20 Q12",
+  "add": [
+   "Nitrogen and Sulfur"
+  ],
+  "why": "hand-checked: also tests Nitrogen and Sulfur (model 0.95)",
+  "done": [
+   "+Nitrogen and Sulfur"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/20 Q14",
+  "add": [
+   "Atomic Structure"
+  ],
+  "why": "hand-checked: also tests Atomic Structure (model 0.87)",
+  "done": [
+   "+Atomic Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/17 Q11",
+  "add": [
+   "Reaction Kinetics"
+  ],
+  "why": "hand-checked: also tests Reaction Kinetics (model 0.75)",
+  "done": [
+   "+Reaction Kinetics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/16 Q17",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.73)",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/16 Q14",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.70)",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/15 Q13",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.83)",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/26 Q32",
+  "add": [
+   "Hydroxy Compounds"
+  ],
+  "why": "hand-checked: also tests Hydroxy Compounds (model 0.74)",
+  "done": [
+   "+Hydroxy Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/25 Q28",
+  "add": [
+   "Halogen Compounds"
+  ],
+  "why": "hand-checked: also tests Halogen Compounds (model 0.73)",
+  "done": [
+   "+Halogen Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/25 Q35",
+  "add": [
+   "Hydroxy Compounds"
+  ],
+  "why": "hand-checked: also tests Hydroxy Compounds (model 0.89)",
+  "done": [
+   "+Hydroxy Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/24 Q34",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.94)",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/23 Q29",
+  "add": [
+   "Chemical Bonding"
+  ],
+  "why": "hand-checked: also tests Chemical Bonding (model 0.75)",
+  "done": [
+   "+Chemical Bonding"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/21 Q22",
+  "add": [
+   "Halogen Compounds"
+  ],
+  "why": "hand-checked: also tests Halogen Compounds (model 0.77)",
+  "done": [
+   "+Halogen Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/21 Q22",
+  "add": [
+   "Halogen Compounds"
+  ],
+  "why": "hand-checked: also tests Halogen Compounds (model 0.87)",
+  "done": [
+   "+Halogen Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/19 Q22",
+  "add": [
+   "An Introduction to AS Level Organic Chemistry"
+  ],
+  "why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.81)",
+  "done": [
+   "+An Introduction to AS Level Organic Chemistry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/19 Q27",
+  "add": [
+   "Hydroxy Compounds"
+  ],
+  "why": "hand-checked: also tests Hydroxy Compounds (model 0.93)",
+  "done": [
+   "+Hydroxy Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/18 Q37",
+  "add": [
+   "An Introduction to AS Level Organic Chemistry"
+  ],
+  "why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.81)",
+  "done": [
+   "+An Introduction to AS Level Organic Chemistry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/17 Q37",
+  "add": [
+   "Carboxylic Acids and Derivatives"
+  ],
+  "why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.76)",
+  "done": [
+   "+Carboxylic Acids and Derivatives"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/15 Q22",
+  "add": [
+   "Chemical Bonding"
+  ],
+  "why": "hand-checked: also tests Chemical Bonding (model 0.87)",
+  "done": [
+   "+Chemical Bonding"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/21 Q39",
+  "add": [
+   "Hydroxy Compounds"
+  ],
+  "why": "hand-checked: also tests Hydroxy Compounds (model 0.89)",
+  "done": [
+   "+Hydroxy Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/24 Q28",
+  "add": [
+   "Hydrocarbons"
+  ],
+  "why": "hand-checked: also tests Hydrocarbons (model 0.76)",
+  "done": [
+   "+Hydrocarbons"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/24 Q31",
+  "add": [
+   "Halogen Compounds"
+  ],
+  "why": "hand-checked: also tests Halogen Compounds (model 0.81)",
+  "done": [
+   "+Halogen Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/24 Q8",
+  "add": [
+   "Chemical Bonding"
+  ],
+  "why": "hand-checked: also tests Chemical Bonding (model 0.73)",
+  "done": [
+   "+Chemical Bonding"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/22 Q28",
+  "add": [
+   "Carboxylic Acids and Derivatives"
+  ],
+  "why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.80)",
+  "done": [
+   "+Carboxylic Acids and Derivatives"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/21 Q21",
+  "add": [
+   "Hydrocarbons"
+  ],
+  "why": "hand-checked: also tests Hydrocarbons (model 0.72)",
+  "done": [
+   "+Hydrocarbons"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/21 Q20",
+  "add": [
+   "Carboxylic Acids and Derivatives"
+  ],
+  "why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.80)",
+  "done": [
+   "+Carboxylic Acids and Derivatives"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/20 Q24",
+  "add": [
+   "Hydroxy Compounds"
+  ],
+  "why": "hand-checked: also tests Hydroxy Compounds (model 0.73)",
+  "done": [
+   "+Hydroxy Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/20 Q40",
+  "add": [
+   "Carboxylic Acids and Derivatives"
+  ],
+  "why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.82)",
+  "done": [
+   "+Carboxylic Acids and Derivatives"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/18 Q22",
+  "add": [
+   "Hydrocarbons"
+  ],
+  "why": "hand-checked: also tests Hydrocarbons (model 0.82)",
+  "done": [
+   "+Hydrocarbons"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/18 Q26",
+  "add": [
+   "Hydroxy Compounds"
+  ],
+  "why": "hand-checked: also tests Hydroxy Compounds (model 0.75)",
+  "done": [
+   "+Hydroxy Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/18 Q22",
+  "add": [
+   "Carboxylic Acids and Derivatives"
+  ],
+  "why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.73)",
+  "done": [
+   "+Carboxylic Acids and Derivatives"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/18 Q24",
+  "add": [
+   "Hydroxy Compounds"
+  ],
+  "why": "hand-checked: also tests Hydroxy Compounds (model 0.72)",
+  "done": [
+   "+Hydroxy Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/17 Q37",
+  "add": [
+   "Hydrocarbons"
+  ],
+  "why": "hand-checked: also tests Hydrocarbons (model 0.96)",
+  "done": [
+   "+Hydrocarbons"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/25 Q40",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.72)",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/24 Q40",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.74)",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/24 Q31",
+  "add": [
+   "Carbonyl Compounds"
+  ],
+  "why": "hand-checked: also tests Carbonyl Compounds (model 0.73)",
+  "done": [
+   "+Carbonyl Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/23 Q33",
+  "add": [
+   "Carbonyl Compounds"
+  ],
+  "why": "hand-checked: also tests Carbonyl Compounds (model 0.75)",
+  "done": [
+   "+Carbonyl Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/21 Q37",
+  "add": [
+   "Carboxylic Acids and Derivatives"
+  ],
+  "why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.86)",
+  "done": [
+   "+Carboxylic Acids and Derivatives"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/20 Q26",
+  "add": [
+   "Hydrocarbons"
+  ],
+  "why": "hand-checked: also tests Hydrocarbons (model 0.87)",
+  "done": [
+   "+Hydrocarbons"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/19 Q38",
+  "add": [
+   "Carbonyl Compounds"
+  ],
+  "why": "hand-checked: also tests Carbonyl Compounds (model 0.71)",
+  "done": [
+   "+Carbonyl Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/18 Q26",
+  "add": [
+   "Carbonyl Compounds"
+  ],
+  "why": "hand-checked: also tests Carbonyl Compounds (model 0.76)",
+  "done": [
+   "+Carbonyl Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/17 Q27",
+  "add": [
+   "Carbonyl Compounds"
+  ],
+  "why": "hand-checked: also tests Carbonyl Compounds (model 0.88)",
+  "done": [
+   "+Carbonyl Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/16 Q27",
+  "add": [
+   "Carbonyl Compounds"
+  ],
+  "why": "hand-checked: also tests Carbonyl Compounds (model 0.73)",
+  "done": [
+   "+Carbonyl Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/24 Q38",
+  "add": [
+   "Carboxylic Acids and Derivatives"
+  ],
+  "why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.85)",
+  "done": [
+   "+Carboxylic Acids and Derivatives"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/26 Q14",
+  "add": [
+   "Carboxylic Acids and Derivatives"
+  ],
+  "why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.77)",
+  "done": [
+   "+Carboxylic Acids and Derivatives"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/24 Q13",
+  "add": [
+   "Carboxylic Acids and Derivatives"
+  ],
+  "why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.76)",
+  "done": [
+   "+Carboxylic Acids and Derivatives"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/24 Q20",
+  "add": [
+   "The Periodic Table: Chemical Periodicity"
+  ],
+  "why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.76)",
+  "done": [
+   "+The Periodic Table: Chemical Periodicity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/23 Q18",
+  "add": [
+   "The Periodic Table: Chemical Periodicity"
+  ],
+  "why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.98)",
+  "done": [
+   "+The Periodic Table: Chemical Periodicity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/23 Q8",
+  "add": [
+   "Reaction Kinetics"
+  ],
+  "why": "hand-checked: also tests Reaction Kinetics (model 0.76)",
+  "done": [
+   "+Reaction Kinetics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/22 Q13",
+  "add": [
+   "Carboxylic Acids and Derivatives"
+  ],
+  "why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.87)",
+  "done": [
+   "+Carboxylic Acids and Derivatives"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/21 Q31",
+  "add": [
+   "Carboxylic Acids and Derivatives"
+  ],
+  "why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.78)",
+  "done": [
+   "+Carboxylic Acids and Derivatives"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/21 Q9",
+  "add": [
+   "Nitrogen and Sulfur"
+  ],
+  "why": "hand-checked: also tests Nitrogen and Sulfur (model 0.75)",
+  "done": [
+   "+Nitrogen and Sulfur"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/18 Q34",
+  "add": [
+   "Reaction Kinetics"
+  ],
+  "why": "hand-checked: also tests Reaction Kinetics (model 0.77)",
+  "done": [
+   "+Reaction Kinetics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/18 Q10",
+  "add": [
+   "Chemical Energetics"
+  ],
+  "why": "hand-checked: also tests Chemical Energetics (model 0.75)",
+  "done": [
+   "+Chemical Energetics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/18 Q17",
+  "add": [
+   "Group 17"
+  ],
+  "why": "hand-checked: also tests Group 17 (model 0.77)",
+  "done": [
+   "+Group 17"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/18 Q34",
+  "add": [
+   "Nitrogen and Sulfur"
+  ],
+  "why": "hand-checked: also tests Nitrogen and Sulfur (model 0.81)",
+  "done": [
+   "+Nitrogen and Sulfur"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/26 Q30",
+  "add": [
+   "Halogen Compounds"
+  ],
+  "why": "hand-checked: also tests Halogen Compounds (model 0.84)",
+  "done": [
+   "+Halogen Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/26 Q36",
+  "add": [
+   "Chemical Bonding"
+  ],
+  "why": "hand-checked: also tests Chemical Bonding (model 0.80)",
+  "done": [
+   "+Chemical Bonding"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/25 Q33",
+  "add": [
+   "Hydrocarbons"
+  ],
+  "why": "hand-checked: also tests Hydrocarbons (model 0.77)",
+  "done": [
+   "+Hydrocarbons"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/26 Q6",
+  "add": [
+   "Halogen Compounds"
+  ],
+  "why": "hand-checked: also tests Halogen Compounds (model 0.87) [model suggested The Periodic Table: Chemical Periodicity]",
+  "done": [
+   "+Halogen Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/25 Q15",
+  "add": [
+   "Nitrogen and Sulfur"
+  ],
+  "why": "hand-checked: also tests Nitrogen and Sulfur (model 0.82)",
+  "done": [
+   "+Nitrogen and Sulfur"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/24 Q16",
+  "add": [
+   "The Periodic Table: Chemical Periodicity"
+  ],
+  "why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.93)",
+  "done": [
+   "+The Periodic Table: Chemical Periodicity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/23 Q16",
+  "add": [
+   "Chemical Energetics"
+  ],
+  "why": "hand-checked: also tests Chemical Energetics (model 0.82)",
+  "done": [
+   "+Chemical Energetics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/23 Q20",
+  "add": [
+   "The Periodic Table: Chemical Periodicity"
+  ],
+  "why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.85)",
+  "done": [
+   "+The Periodic Table: Chemical Periodicity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/21 Q18",
+  "add": [
+   "Nitrogen and Sulfur"
+  ],
+  "why": "hand-checked: also tests Nitrogen and Sulfur (model 0.82)",
+  "done": [
+   "+Nitrogen and Sulfur"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/18 Q14",
+  "add": [
+   "The Periodic Table: Chemical Periodicity"
+  ],
+  "why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.86)",
+  "done": [
+   "+The Periodic Table: Chemical Periodicity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/18 Q9",
+  "add": [
+   "The Periodic Table: Chemical Periodicity"
+  ],
+  "why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.84)",
+  "done": [
+   "+The Periodic Table: Chemical Periodicity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/18 Q35",
+  "add": [
+   "The Periodic Table: Chemical Periodicity"
+  ],
+  "why": "hand-checked: also tests The Periodic Table: Chemical Periodicity (model 0.90)",
+  "done": [
+   "+The Periodic Table: Chemical Periodicity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/16 Q15",
+  "add": [
+   "Nitrogen and Sulfur"
+  ],
+  "why": "hand-checked: also tests Nitrogen and Sulfur (model 0.76)",
+  "done": [
+   "+Nitrogen and Sulfur"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/15 Q36",
+  "add": [
+   "Nitrogen and Sulfur"
+  ],
+  "why": "hand-checked: also tests Nitrogen and Sulfur (model 0.73)",
+  "done": [
+   "+Nitrogen and Sulfur"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/26 Q22",
+  "add": [
+   "Chemical Bonding"
+  ],
+  "why": "hand-checked: also tests Chemical Bonding (model 0.81)",
+  "done": [
+   "+Chemical Bonding"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/26 Q22",
+  "add": [
+   "Electrochemistry"
+  ],
+  "why": "hand-checked: also tests Electrochemistry (model 0.78)",
+  "done": [
+   "+Electrochemistry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/25 Q22",
+  "add": [
+   "Electrochemistry"
+  ],
+  "why": "hand-checked: also tests Electrochemistry (model 0.92)",
+  "done": [
+   "+Electrochemistry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/25 Q18",
+  "add": [
+   "Chemical Bonding"
+  ],
+  "why": "hand-checked: also tests Chemical Bonding (model 0.73)",
+  "done": [
+   "+Chemical Bonding"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/25 Q17",
+  "add": [
+   "Nitrogen and Sulfur"
+  ],
+  "why": "hand-checked: also tests Nitrogen and Sulfur (model 0.87)",
+  "done": [
+   "+Nitrogen and Sulfur"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/23 Q24",
+  "add": [
+   "Chemical Bonding"
+  ],
+  "why": "hand-checked: also tests Chemical Bonding (model 0.92)",
+  "done": [
+   "+Chemical Bonding"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/20 Q17",
+  "add": [
+   "Group 2"
+  ],
+  "why": "hand-checked: also tests Group 2 (model 0.76)",
+  "done": [
+   "+Group 2"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/20 Q17",
+  "add": [
+   "Nitrogen and Sulfur"
+  ],
+  "why": "hand-checked: also tests Nitrogen and Sulfur (model 0.89)",
+  "done": [
+   "+Nitrogen and Sulfur"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/15 Q18",
+  "add": [
+   "Group 2"
+  ],
+  "why": "hand-checked: also tests Group 2 (model 0.75)",
+  "done": [
+   "+Group 2"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/15 Q18",
+  "add": [
+   "Nitrogen and Sulfur"
+  ],
+  "why": "hand-checked: also tests Nitrogen and Sulfur (model 0.91)",
+  "done": [
+   "+Nitrogen and Sulfur"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/25 Q15",
+  "add": [
+   "Reaction Kinetics"
+  ],
+  "why": "hand-checked: also tests Reaction Kinetics (model 0.83)",
+  "done": [
+   "+Reaction Kinetics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/24 Q10",
+  "add": [
+   "Reaction Kinetics"
+  ],
+  "why": "hand-checked: also tests Reaction Kinetics (model 0.85)",
+  "done": [
+   "+Reaction Kinetics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/22 Q9",
+  "add": [
+   "Reaction Kinetics"
+  ],
+  "why": "hand-checked: also tests Reaction Kinetics (model 0.74)",
+  "done": [
+   "+Reaction Kinetics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/22 Q10",
+  "add": [
+   "Group 2"
+  ],
+  "why": "hand-checked: also tests Group 2 (model 0.71)",
+  "done": [
+   "+Group 2"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/21 Q7",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.77)",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/21 Q8",
+  "add": [
+   "Nitrogen and Sulfur"
+  ],
+  "why": "hand-checked: also tests Nitrogen and Sulfur (model 0.75)",
+  "done": [
+   "+Nitrogen and Sulfur"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/19 Q34",
+  "add": [
+   "Reaction Kinetics"
+  ],
+  "why": "hand-checked: also tests Reaction Kinetics (model 0.71)",
+  "done": [
+   "+Reaction Kinetics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/25 Q14",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.78)",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/25 Q9",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.70)",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/25 Q2",
+  "add": [
+   "Chemical Energetics"
+  ],
+  "why": "hand-checked: also tests Chemical Energetics (model 0.73)",
+  "done": [
+   "+Chemical Energetics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/25 Q13",
+  "add": [
+   "Atoms, Molecules and Stoichiometry"
+  ],
+  "why": "hand-checked: also tests Atoms, Molecules and Stoichiometry (model 0.85)",
+  "done": [
+   "+Atoms, Molecules and Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/14/M/J/25 Q8",
+  "add": [
+   "States of Matter"
+  ],
+  "why": "hand-checked: also tests States of Matter (model 0.74)",
+  "done": [
+   "+States of Matter"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/23 Q19",
+  "add": [
+   "Chemical Energetics"
+  ],
+  "why": "hand-checked: also tests Chemical Energetics (model 0.70)",
+  "done": [
+   "+Chemical Energetics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/22 Q11",
+  "add": [
+   "Electrochemistry"
+  ],
+  "why": "hand-checked: also tests Electrochemistry (model 0.71)",
+  "done": [
+   "+Electrochemistry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/21 Q11",
+  "add": [
+   "Chemical Energetics"
+  ],
+  "why": "hand-checked: also tests Chemical Energetics (model 0.75)",
+  "done": [
+   "+Chemical Energetics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/20 Q34",
+  "add": [
+   "Equilibria"
+  ],
+  "why": "hand-checked: also tests Equilibria (model 0.80)",
+  "done": [
+   "+Equilibria"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/19 Q11",
+  "add": [
+   "Nitrogen and Sulfur"
+  ],
+  "why": "hand-checked: also tests Nitrogen and Sulfur (model 0.82)",
+  "done": [
+   "+Nitrogen and Sulfur"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/25 Q33",
+  "add": [
+   "Chemical Energetics"
+  ],
+  "why": "hand-checked: also tests Chemical Energetics (model 0.76)",
+  "done": [
+   "+Chemical Energetics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/24 Q33",
+  "add": [
+   "Group 17"
+  ],
+  "why": "hand-checked: also tests Group 17 (model 0.87)",
+  "done": [
+   "+Group 17"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/23 Q27",
+  "add": [
+   "Hydrocarbons"
+  ],
+  "why": "hand-checked: also tests Hydrocarbons (model 0.78)",
+  "done": [
+   "+Hydrocarbons"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/22 Q37",
+  "add": [
+   "Hydrocarbons"
+  ],
+  "why": "hand-checked: also tests Hydrocarbons (model 0.74)",
+  "done": [
+   "+Hydrocarbons"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/22 Q26",
+  "add": [
+   "Hydrocarbons"
+  ],
+  "why": "hand-checked: also tests Hydrocarbons (model 0.73)",
+  "done": [
+   "+Hydrocarbons"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/22 Q29",
+  "add": [
+   "Hydroxy Compounds"
+  ],
+  "why": "hand-checked: also tests Hydroxy Compounds (model 0.73)",
+  "done": [
+   "+Hydroxy Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/21 Q24",
+  "add": [
+   "Organic Synthesis"
+  ],
+  "why": "hand-checked: also tests Organic Synthesis (model 0.73)",
+  "done": [
+   "+Organic Synthesis"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/21 Q25",
+  "add": [
+   "Hydrocarbons"
+  ],
+  "why": "hand-checked: also tests Hydrocarbons (model 0.74)",
+  "done": [
+   "+Hydrocarbons"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/16 Q36",
+  "add": [
+   "Hydrocarbons"
+  ],
+  "why": "hand-checked: also tests Hydrocarbons (model 0.80)",
+  "done": [
+   "+Hydrocarbons"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/15 Q25",
+  "add": [
+   "Hydroxy Compounds"
+  ],
+  "why": "hand-checked: also tests Hydroxy Compounds (model 0.79)",
+  "done": [
+   "+Hydroxy Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/15 Q40",
+  "add": [
+   "Hydrocarbons"
+  ],
+  "why": "hand-checked: also tests Hydrocarbons (model 0.93)",
+  "done": [
+   "+Hydrocarbons"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/26 Q33",
+  "add": [
+   "Hydroxy Compounds"
+  ],
+  "why": "hand-checked: also tests Hydroxy Compounds (model 0.84)",
+  "done": [
+   "+Hydroxy Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/26 Q34",
+  "add": [
+   "Hydroxy Compounds"
+  ],
+  "why": "hand-checked: also tests Hydroxy Compounds (model 0.89)",
+  "done": [
+   "+Hydroxy Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/26 Q35",
+  "add": [
+   "Carboxylic Acids and Derivatives"
+  ],
+  "why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.75)",
+  "done": [
+   "+Carboxylic Acids and Derivatives"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/23 Q36",
+  "add": [
+   "Halogen Compounds"
+  ],
+  "why": "hand-checked: also tests Halogen Compounds (model 0.85)",
+  "done": [
+   "+Halogen Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/13/M/J/22 Q35",
+  "add": [
+   "Halogen Compounds"
+  ],
+  "why": "hand-checked: also tests Halogen Compounds (model 0.79)",
+  "done": [
+   "+Halogen Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/M/J/21 Q39",
+  "add": [
+   "Hydroxy Compounds"
+  ],
+  "why": "hand-checked: also tests Hydroxy Compounds (model 0.93)",
+  "done": [
+   "+Hydroxy Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/F/M/21 Q40",
+  "add": [
+   "Carboxylic Acids and Derivatives"
+  ],
+  "why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.80)",
+  "done": [
+   "+Carboxylic Acids and Derivatives"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/20 Q27",
+  "add": [
+   "An Introduction to AS Level Organic Chemistry"
+  ],
+  "why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.95)",
+  "done": [
+   "+An Introduction to AS Level Organic Chemistry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/20 Q38",
+  "add": [
+   "Hydroxy Compounds"
+  ],
+  "why": "hand-checked: also tests Hydroxy Compounds (model 0.97)",
+  "done": [
+   "+Hydroxy Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/19 Q28",
+  "add": [
+   "Carboxylic Acids and Derivatives"
+  ],
+  "why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.73)",
+  "done": [
+   "+Carboxylic Acids and Derivatives"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/19 Q28",
+  "add": [
+   "Hydroxy Compounds"
+  ],
+  "why": "hand-checked: also tests Hydroxy Compounds (model 0.73)",
+  "done": [
+   "+Hydroxy Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/M/J/17 Q39",
+  "add": [
+   "Hydroxy Compounds"
+  ],
+  "why": "hand-checked: also tests Hydroxy Compounds (model 0.72)",
+  "done": [
+   "+Hydroxy Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/15 Q27",
+  "add": [
+   "An Introduction to AS Level Organic Chemistry"
+  ],
+  "why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.74)",
+  "done": [
+   "+An Introduction to AS Level Organic Chemistry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/24 Q39",
+  "add": [
+   "Hydroxy Compounds"
+  ],
+  "why": "hand-checked: also tests Hydroxy Compounds (model 0.78)",
+  "done": [
+   "+Hydroxy Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/22 Q39",
+  "add": [
+   "An Introduction to AS Level Organic Chemistry"
+  ],
+  "why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.70)",
+  "done": [
+   "+An Introduction to AS Level Organic Chemistry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/11/O/N/20 Q40",
+  "add": [
+   "Carboxylic Acids and Derivatives"
+  ],
+  "why": "hand-checked: also tests Carboxylic Acids and Derivatives (model 0.77)",
+  "done": [
+   "+Carboxylic Acids and Derivatives"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 1",
+  "q": "9701/12/O/N/20 Q32",
+  "add": [
+   "Chemical Bonding"
+  ],
+  "why": "hand-checked: also tests Chemical Bonding (model 0.73)",
+  "done": [
+   "+Chemical Bonding"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 2",
+  "q": "9701/22/O/N/23 Q1",
+  "add": [
+   "Atomic Structure"
+  ],
+  "why": "hand-checked: also tests Atomic Structure (model 0.87)",
+  "done": [
+   "+Atomic Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 2",
+  "q": "9701/22/M/J/18 Q1",
+  "add": [
+   "Group 2"
+  ],
+  "why": "hand-checked: also tests Group 2 (model 0.81)",
+  "done": [
+   "+Group 2"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 2",
+  "q": "9701/22/F/M/17 Q1",
+  "add": [
+   "Atomic Structure"
+  ],
+  "why": "hand-checked: also tests Atomic Structure (model 0.73)",
+  "done": [
+   "+Atomic Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 2",
+  "q": "9701/23/M/J/26 Q3",
+  "add": [
+   "Reaction Kinetics"
+  ],
+  "why": "hand-checked: also tests Reaction Kinetics (model 0.77)",
+  "done": [
+   "+Reaction Kinetics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 2",
+  "q": "9701/23/M/J/24 Q2",
+  "add": [
+   "Chemical Energetics"
+  ],
+  "why": "hand-checked: also tests Chemical Energetics (model 0.71)",
+  "done": [
+   "+Chemical Energetics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 2",
+  "q": "9701/23/M/J/23 Q1",
+  "add": [
+   "Atomic Structure"
+  ],
+  "why": "hand-checked: also tests Atomic Structure (model 0.80)",
+  "done": [
+   "+Atomic Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 2",
+  "q": "9701/22/M/J/17 Q4",
+  "add": [
+   "An Introduction to AS Level Organic Chemistry"
+  ],
+  "why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.74)",
+  "done": [
+   "+An Introduction to AS Level Organic Chemistry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 2",
+  "q": "9701/22/O/N/22 Q3",
+  "add": [
+   "An Introduction to AS Level Organic Chemistry"
+  ],
+  "why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.71)",
+  "done": [
+   "+An Introduction to AS Level Organic Chemistry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 2",
+  "q": "9701/21/O/N/17 Q3",
+  "add": [
+   "An Introduction to AS Level Organic Chemistry"
+  ],
+  "why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.74)",
+  "done": [
+   "+An Introduction to AS Level Organic Chemistry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 2",
+  "q": "9701/22/M/J/26 Q4",
+  "add": [
+   "Hydroxy Compounds"
+  ],
+  "why": "hand-checked: also tests Hydroxy Compounds (model 0.71)",
+  "done": [
+   "+Hydroxy Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 2",
+  "q": "9701/21/O/N/19 Q4",
+  "add": [
+   "An Introduction to AS Level Organic Chemistry"
+  ],
+  "why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.78)",
+  "done": [
+   "+An Introduction to AS Level Organic Chemistry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 2",
+  "q": "9701/21/M/J/19 Q5",
+  "add": [
+   "An Introduction to AS Level Organic Chemistry"
+  ],
+  "why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.75)",
+  "done": [
+   "+An Introduction to AS Level Organic Chemistry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 2",
+  "q": "9701/22/M/J/18 Q4",
+  "add": [
+   "An Introduction to AS Level Organic Chemistry"
+  ],
+  "why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.77)",
+  "done": [
+   "+An Introduction to AS Level Organic Chemistry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 2",
+  "q": "9701/23/M/J/18 Q2",
+  "add": [
+   "Hydrocarbons"
+  ],
+  "why": "hand-checked: also tests Hydrocarbons (model 0.77)",
+  "done": [
+   "+Hydrocarbons"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 2",
+  "q": "9701/21/M/J/18 Q4",
+  "add": [
+   "Halogen Compounds"
+  ],
+  "why": "hand-checked: also tests Halogen Compounds (model 0.71)",
+  "done": [
+   "+Halogen Compounds"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 4",
+  "q": "9701/42/O/N/21 Q3",
+  "add": [
+   "Electrochemistry (A Level)"
+  ],
+  "why": "hand-checked: also tests Electrochemistry (A Level) (model 0.78)",
+  "done": [
+   "+Electrochemistry (A Level)"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 4",
+  "q": "9701/41/M/J/22 Q6",
+  "add": [
+   "Analytical Techniques (A Level)"
+  ],
+  "why": "hand-checked: also tests Analytical Techniques (A Level) (model 0.83)",
+  "done": [
+   "+Analytical Techniques (A Level)"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 4",
+  "q": "9701/41/O/N/19 Q8",
+  "add": [
+   "Nitrogen Compounds (A Level)"
+  ],
+  "why": "hand-checked: also tests Nitrogen Compounds (A Level) (model 0.70)",
+  "done": [
+   "+Nitrogen Compounds (A Level)"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 4",
+  "q": "9701/42/F/M/26 Q3",
+  "add": [
+   "Equilibria (A Level)"
+  ],
+  "why": "hand-checked: also tests Equilibria (A Level) (model 0.97)",
+  "done": [
+   "+Equilibria (A Level)"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "chemistry",
+  "group": "Paper 4",
+  "q": "9701/41/M/J/24 Q9",
+  "add": [
+   "Hydrocarbons (A Level)"
+  ],
+  "why": "hand-checked: also tests Hydrocarbons (A Level) (model 0.79)",
+  "done": [
+   "+Hydrocarbons (A Level)"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/11/M/J/26 Q6",
+  "add": [
+   "Nucleic Acids and Protein Synthesis"
+  ],
+  "why": "hand-checked: also tests Nucleic Acids and Protein Synthesis (model 0.87)",
+  "done": [
+   "+Nucleic Acids and Protein Synthesis"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/F/M/22 Q2",
+  "add": [
+   "Transport in Plants"
+  ],
+  "why": "hand-checked: also tests Transport in Plants (model 0.80)",
+  "done": [
+   "+Transport in Plants"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/13/M/J/19 Q3",
+  "add": [
+   "Cell Membranes and Transport"
+  ],
+  "why": "hand-checked: also tests Cell Membranes and Transport (model 0.74)",
+  "done": [
+   "+Cell Membranes and Transport"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/13/M/J/16 Q2",
+  "add": [
+   "Cell Membranes and Transport"
+  ],
+  "why": "hand-checked: also tests Cell Membranes and Transport (model 0.82)",
+  "done": [
+   "+Cell Membranes and Transport"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/F/M/26 Q32",
+  "add": [
+   "Cell Membranes and Transport"
+  ],
+  "why": "hand-checked: also tests Cell Membranes and Transport (model 0.78)",
+  "done": [
+   "+Cell Membranes and Transport"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/M/J/24 Q27",
+  "add": [
+   "Biological Molecules"
+  ],
+  "why": "hand-checked: also tests Biological Molecules (model 0.77)",
+  "done": [
+   "+Biological Molecules"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/13/M/J/24 Q27",
+  "add": [
+   "Cell Structure"
+  ],
+  "why": "hand-checked: also tests Cell Structure (model 0.74)",
+  "done": [
+   "+Cell Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/11/O/N/21 Q27",
+  "add": [
+   "Cell Membranes and Transport"
+  ],
+  "why": "hand-checked: also tests Cell Membranes and Transport (model 0.71)",
+  "done": [
+   "+Cell Membranes and Transport"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/11/M/J/20 Q27",
+  "add": [
+   "Biological Molecules"
+  ],
+  "why": "hand-checked: also tests Biological Molecules (model 0.74)",
+  "done": [
+   "+Biological Molecules"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/13/M/J/17 Q25",
+  "add": [
+   "Cell Membranes and Transport"
+  ],
+  "why": "hand-checked: also tests Cell Membranes and Transport (model 0.73)",
+  "done": [
+   "+Cell Membranes and Transport"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/M/J/24 Q32",
+  "add": [
+   "Transport in Mammals"
+  ],
+  "why": "hand-checked: also tests Transport in Mammals (model 0.92)",
+  "done": [
+   "+Transport in Mammals"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/M/J/23 Q36",
+  "add": [
+   "Transport in Mammals"
+  ],
+  "why": "hand-checked: also tests Transport in Mammals (model 0.93)",
+  "done": [
+   "+Transport in Mammals"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/M/J/19 Q34",
+  "add": [
+   "Transport in Mammals"
+  ],
+  "why": "hand-checked: also tests Transport in Mammals (model 0.75)",
+  "done": [
+   "+Transport in Mammals"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/11/M/J/16 Q33",
+  "add": [
+   "Cell Structure"
+  ],
+  "why": "hand-checked: also tests Cell Structure (model 0.78)",
+  "done": [
+   "+Cell Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/11/M/J/15 Q33",
+  "add": [
+   "Transport in Mammals"
+  ],
+  "why": "hand-checked: also tests Transport in Mammals (model 0.77)",
+  "done": [
+   "+Transport in Mammals"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/O/N/24 Q20",
+  "add": [
+   "Nucleic Acids and Protein Synthesis"
+  ],
+  "why": "hand-checked: also tests Nucleic Acids and Protein Synthesis (model 0.88)",
+  "done": [
+   "+Nucleic Acids and Protein Synthesis"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/13/M/J/23 Q6",
+  "add": [
+   "Cell Structure"
+  ],
+  "why": "hand-checked: also tests Cell Structure (model 0.88)",
+  "done": [
+   "+Cell Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/13/M/J/16 Q18",
+  "add": [
+   "Nucleic Acids and Protein Synthesis"
+  ],
+  "why": "hand-checked: also tests Nucleic Acids and Protein Synthesis (model 0.84)",
+  "done": [
+   "+Nucleic Acids and Protein Synthesis"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/13/M/J/22 Q12",
+  "add": [
+   "Enzymes"
+  ],
+  "why": "hand-checked: also tests Enzymes (model 0.75)",
+  "done": [
+   "+Enzymes"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/F/M/20 Q5",
+  "add": [
+   "Cell Structure"
+  ],
+  "why": "hand-checked: also tests Cell Structure (model 0.90)",
+  "done": [
+   "+Cell Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/11/M/J/17 Q13",
+  "add": [
+   "Cell Structure"
+  ],
+  "why": "hand-checked: also tests Cell Structure (model 0.70)",
+  "done": [
+   "+Cell Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/13/M/J/17 Q3",
+  "add": [
+   "Cell Structure"
+  ],
+  "why": "hand-checked: also tests Cell Structure (model 0.83)",
+  "done": [
+   "+Cell Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/13/O/N/16 Q18",
+  "add": [
+   "The Mitotic Cell Cycle"
+  ],
+  "why": "hand-checked: also tests The Mitotic Cell Cycle (model 0.80)",
+  "done": [
+   "+The Mitotic Cell Cycle"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/13/O/N/15 Q11",
+  "add": [
+   "Biological Molecules"
+  ],
+  "why": "hand-checked: also tests Biological Molecules (model 0.78)",
+  "done": [
+   "+Biological Molecules"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/11/M/J/26 Q4",
+  "add": [
+   "Cell Structure"
+  ],
+  "why": "hand-checked: also tests Cell Structure (model 0.79)",
+  "done": [
+   "+Cell Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/M/J/26 Q1",
+  "add": [
+   "Cell Structure"
+  ],
+  "why": "hand-checked: also tests Cell Structure (model 0.83)",
+  "done": [
+   "+Cell Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/O/N/24 Q10",
+  "add": [
+   "Biological Molecules"
+  ],
+  "why": "hand-checked: also tests Biological Molecules (model 0.73)",
+  "done": [
+   "+Biological Molecules"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/13/M/J/24 Q15",
+  "add": [
+   "Cell Structure"
+  ],
+  "why": "hand-checked: also tests Cell Structure (model 0.74)",
+  "done": [
+   "+Cell Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/F/M/23 Q10",
+  "add": [
+   "Biological Molecules"
+  ],
+  "why": "hand-checked: also tests Biological Molecules (model 0.70)",
+  "done": [
+   "+Biological Molecules"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/13/M/J/22 Q17",
+  "add": [
+   "Biological Molecules"
+  ],
+  "why": "hand-checked: also tests Biological Molecules (model 0.71)",
+  "done": [
+   "+Biological Molecules"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/11/O/N/18 Q34",
+  "add": [
+   "Transport in Mammals"
+  ],
+  "why": "hand-checked: also tests Transport in Mammals (model 0.79)",
+  "done": [
+   "+Transport in Mammals"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/M/J/16 Q31",
+  "add": [
+   "Biological Molecules"
+  ],
+  "why": "hand-checked: also tests Biological Molecules (model 0.73)",
+  "done": [
+   "+Biological Molecules"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/11/M/J/25 Q33",
+  "add": [
+   "Cell Membranes and Transport"
+  ],
+  "why": "hand-checked: also tests Cell Membranes and Transport (model 0.77)",
+  "done": [
+   "+Cell Membranes and Transport"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/M/J/24 Q31",
+  "add": [
+   "Cell Membranes and Transport"
+  ],
+  "why": "hand-checked: also tests Cell Membranes and Transport (model 0.72)",
+  "done": [
+   "+Cell Membranes and Transport"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/13/M/J/22 Q35",
+  "add": [
+   "Gas Exchange"
+  ],
+  "why": "hand-checked: also tests Gas Exchange (model 0.86)",
+  "done": [
+   "+Gas Exchange"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/11/M/J/19 Q36",
+  "add": [
+   "Gas Exchange"
+  ],
+  "why": "hand-checked: also tests Gas Exchange (model 0.83)",
+  "done": [
+   "+Gas Exchange"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/F/M/23 Q39",
+  "add": [
+   "Cell Structure"
+  ],
+  "why": "hand-checked: also tests Cell Structure (model 0.75)",
+  "done": [
+   "+Cell Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/F/M/17 Q25",
+  "add": [
+   "Nucleic Acids and Protein Synthesis"
+  ],
+  "why": "hand-checked: also tests Nucleic Acids and Protein Synthesis (model 0.81)",
+  "done": [
+   "+Nucleic Acids and Protein Synthesis"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/14/O/N/25 Q32",
+  "add": [
+   "Transport in Mammals"
+  ],
+  "why": "hand-checked: also tests Transport in Mammals (model 0.85)",
+  "done": [
+   "+Transport in Mammals"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/F/M/20 Q40",
+  "add": [
+   "Infectious Diseases"
+  ],
+  "why": "hand-checked: also tests Infectious Diseases (model 0.70)",
+  "done": [
+   "+Infectious Diseases"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/F/M/18 Q38",
+  "add": [
+   "Infectious Diseases"
+  ],
+  "why": "hand-checked: also tests Infectious Diseases (model 0.80)",
+  "done": [
+   "+Infectious Diseases"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/11/M/J/25 Q13",
+  "add": [
+   "Enzymes"
+  ],
+  "why": "hand-checked: also tests Enzymes (model 0.83)",
+  "done": [
+   "+Enzymes"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/14/M/J/25 Q25",
+  "add": [
+   "Nucleic Acids and Protein Synthesis"
+  ],
+  "why": "hand-checked: also tests Nucleic Acids and Protein Synthesis (model 0.70)",
+  "done": [
+   "+Nucleic Acids and Protein Synthesis"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/F/M/24 Q11",
+  "add": [
+   "Enzymes"
+  ],
+  "why": "hand-checked: also tests Enzymes (model 0.92)",
+  "done": [
+   "+Enzymes"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/O/N/22 Q12",
+  "add": [
+   "Enzymes"
+  ],
+  "why": "hand-checked: also tests Enzymes (model 0.78)",
+  "done": [
+   "+Enzymes"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/M/J/19 Q12",
+  "add": [
+   "Cell Membranes and Transport"
+  ],
+  "why": "hand-checked: also tests Cell Membranes and Transport (model 0.74)",
+  "done": [
+   "+Cell Membranes and Transport"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/M/J/18 Q6",
+  "add": [
+   "Cell Membranes and Transport"
+  ],
+  "why": "hand-checked: also tests Cell Membranes and Transport (model 0.81)",
+  "done": [
+   "+Cell Membranes and Transport"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/14/O/N/25 Q11",
+  "add": [
+   "Biological Molecules"
+  ],
+  "why": "hand-checked: also tests Biological Molecules (model 0.82)",
+  "done": [
+   "+Biological Molecules"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/M/J/25 Q12",
+  "add": [
+   "Cell Structure"
+  ],
+  "why": "hand-checked: also tests Cell Structure (model 0.73)",
+  "done": [
+   "+Cell Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/13/O/N/24 Q8",
+  "add": [
+   "Biological Molecules"
+  ],
+  "why": "hand-checked: also tests Biological Molecules (model 0.78)",
+  "done": [
+   "+Biological Molecules"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/F/M/23 Q14",
+  "add": [
+   "Nucleic Acids and Protein Synthesis"
+  ],
+  "why": "hand-checked: also tests Nucleic Acids and Protein Synthesis (model 0.83)",
+  "done": [
+   "+Nucleic Acids and Protein Synthesis"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/12/M/J/22 Q11",
+  "add": [
+   "Biological Molecules"
+  ],
+  "why": "hand-checked: also tests Biological Molecules (model 0.78)",
+  "done": [
+   "+Biological Molecules"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/11/M/J/19 Q7",
+  "add": [
+   "Biological Molecules"
+  ],
+  "why": "hand-checked: also tests Biological Molecules (model 0.74)",
+  "done": [
+   "+Biological Molecules"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/11/M/J/18 Q12",
+  "add": [
+   "Biological Molecules"
+  ],
+  "why": "hand-checked: also tests Biological Molecules (model 0.83)",
+  "done": [
+   "+Biological Molecules"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 1",
+  "q": "9700/13/O/N/17 Q16",
+  "add": [
+   "Cell Membranes and Transport"
+  ],
+  "why": "hand-checked: also tests Cell Membranes and Transport (model 0.76)",
+  "done": [
+   "+Cell Membranes and Transport"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 2",
+  "q": "9700/22/O/N/18 Q4",
+  "add": [
+   "Infectious Diseases"
+  ],
+  "why": "hand-checked: also tests Infectious Diseases (model 0.74)",
+  "done": [
+   "+Infectious Diseases"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 2",
+  "q": "9700/22/O/N/15 Q4",
+  "add": [
+   "Transport in Mammals"
+  ],
+  "why": "hand-checked: also tests Transport in Mammals (model 0.78)",
+  "done": [
+   "+Transport in Mammals"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 2",
+  "q": "9700/23/O/N/18 Q1",
+  "add": [
+   "Cell Structure"
+  ],
+  "why": "hand-checked: also tests Cell Structure (model 0.74)",
+  "done": [
+   "+Cell Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 2",
+  "q": "9700/24/M/J/25 Q3",
+  "add": [
+   "Cell Structure"
+  ],
+  "why": "hand-checked: also tests Cell Structure (model 0.90)",
+  "done": [
+   "+Cell Structure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 2",
+  "q": "9700/22/O/N/16 Q3",
+  "add": [
+   "Biological Molecules"
+  ],
+  "why": "hand-checked: also tests Biological Molecules (model 0.76)",
+  "done": [
+   "+Biological Molecules"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 2",
+  "q": "9700/22/O/N/23 Q2",
+  "add": [
+   "Enzymes"
+  ],
+  "why": "hand-checked: also tests Enzymes (model 0.76)",
+  "done": [
+   "+Enzymes"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 2",
+  "q": "9700/22/F/M/19 Q5",
+  "add": [
+   "Cell Membranes and Transport"
+  ],
+  "why": "hand-checked: also tests Cell Membranes and Transport (model 0.75)",
+  "done": [
+   "+Cell Membranes and Transport"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 2",
+  "q": "9700/21/O/N/18 Q2",
+  "add": [
+   "Enzymes"
+  ],
+  "why": "hand-checked: also tests Enzymes (model 0.90)",
+  "done": [
+   "+Enzymes"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 2",
+  "q": "9700/23/O/N/25 Q4",
+  "add": [
+   "Biological Molecules"
+  ],
+  "why": "hand-checked: also tests Biological Molecules (model 0.82)",
+  "done": [
+   "+Biological Molecules"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 2",
+  "q": "9700/21/O/N/19 Q6",
+  "add": [
+   "The Mitotic Cell Cycle"
+  ],
+  "why": "hand-checked: also tests The Mitotic Cell Cycle (model 0.86)",
+  "done": [
+   "+The Mitotic Cell Cycle"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 2",
+  "q": "9700/22/M/J/16 Q6",
+  "add": [
+   "Biological Molecules"
+  ],
+  "why": "hand-checked: also tests Biological Molecules (model 0.82)",
+  "done": [
+   "+Biological Molecules"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 2",
+  "q": "9700/23/O/N/22 Q5",
+  "add": [
+   "Nucleic Acids and Protein Synthesis"
+  ],
+  "why": "hand-checked: also tests Nucleic Acids and Protein Synthesis (model 0.89)",
+  "done": [
+   "+Nucleic Acids and Protein Synthesis"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 2",
+  "q": "9700/23/O/N/21 Q5",
+  "add": [
+   "Immunity"
+  ],
+  "why": "hand-checked: also tests Immunity (model 0.79)",
+  "done": [
+   "+Immunity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 2",
+  "q": "9700/21/O/N/24 Q3",
+  "add": [
+   "Infectious Diseases"
+  ],
+  "why": "hand-checked: also tests Infectious Diseases (model 0.76)",
+  "done": [
+   "+Infectious Diseases"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 2",
+  "q": "9700/23/O/N/23 Q1",
+  "add": [
+   "Infectious Diseases"
+  ],
+  "why": "hand-checked: also tests Infectious Diseases (model 0.76)",
+  "done": [
+   "+Infectious Diseases"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 2",
+  "q": "9700/22/F/M/20 Q5",
+  "add": [
+   "Infectious Diseases"
+  ],
+  "why": "hand-checked: also tests Infectious Diseases (model 0.78)",
+  "done": [
+   "+Infectious Diseases"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 2",
+  "q": "9700/23/O/N/16 Q6",
+  "add": [
+   "Infectious Diseases"
+  ],
+  "why": "hand-checked: also tests Infectious Diseases (model 0.88)",
+  "done": [
+   "+Infectious Diseases"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 3",
+  "q": "9700/32/M/J/19 Q1",
+  "add": [
+   "Biological Molecules"
+  ],
+  "why": "hand-checked: also tests Biological Molecules (model 0.83)",
+  "done": [
+   "+Biological Molecules"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 3",
+  "q": "9700/35/O/N/25 Q1",
+  "add": [
+   "Biological Molecules"
+  ],
+  "why": "hand-checked: also tests Biological Molecules (model 0.87)",
+  "done": [
+   "+Biological Molecules"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 3",
+  "q": "9700/35/O/N/20 Q1",
+  "add": [
+   "Biological Molecules"
+  ],
+  "why": "hand-checked: also tests Biological Molecules (model 0.82)",
+  "done": [
+   "+Biological Molecules"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 4",
+  "q": "9700/43/M/J/20 Q9",
+  "add": [
+   "Selection and Evolution"
+  ],
+  "why": "hand-checked: also tests Selection and Evolution (model 0.83)",
+  "done": [
+   "+Selection and Evolution"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 4",
+  "q": "9700/41/O/N/19 Q6",
+  "add": [
+   "Selection and Evolution"
+  ],
+  "why": "hand-checked: also tests Selection and Evolution (model 0.77)",
+  "done": [
+   "+Selection and Evolution"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 4",
+  "q": "9700/42/F/M/18 Q3",
+  "add": [
+   "Inheritance"
+  ],
+  "why": "hand-checked: also tests Inheritance (model 0.70)",
+  "done": [
+   "+Inheritance"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "biology",
+  "group": "Paper 4",
+  "q": "9700/41/M/J/18 Q2",
+  "add": [
+   "Inheritance"
+  ],
+  "why": "hand-checked: also tests Inheritance (model 0.80)",
+  "done": [
+   "+Inheritance"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/12/O/N/22 Q9",
+  "remove": [
+   "Kinematics"
+  ],
+  "add": [
+   "Dynamics"
+  ],
+  "why": "mass and weight on another planet (W = mg) is dynamics, not kinematics",
+  "done": [
+   "-Kinematics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 1",
+  "q": "9608/13/O/N/21 Q4",
+  "remove": [
+   "Processor fundamentals"
+  ],
+  "add": [
+   "Hardware"
+  ],
+  "why": "drawing a logic circuit: logic gates are in the Hardware topic",
+  "done": [
+   "-Processor fundamentals"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 4",
+  "q": "9618/41/M/J/24 Q3",
+  "remove": [
+   "Hardware and virtual machines"
+  ],
+  "add": [
+   "Data types and structures"
+  ],
+  "why": "a program storing data in a linear queue (1D array)",
+  "done": [
+   "-Hardware and virtual machines"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/11/M/J/26 Q4",
+  "add": [
+   "Forces, density and pressure"
+  ],
+  "why": "hand-checked: also tests Forces, density and pressure (model 0.95)",
+  "done": [
+   "+Forces, density and pressure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/13/M/J/26 Q4",
+  "add": [
+   "Forces, density and pressure"
+  ],
+  "why": "hand-checked: also tests Forces, density and pressure (model 0.88)",
+  "done": [
+   "+Forces, density and pressure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/14/O/N/25 Q3",
+  "add": [
+   "Kinematics"
+  ],
+  "why": "hand-checked: also tests Kinematics (model 0.94)",
+  "done": [
+   "+Kinematics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/12/M/J/25 Q3",
+  "add": [
+   "Forces, density and pressure"
+  ],
+  "why": "hand-checked: also tests Forces, density and pressure (model 0.77)",
+  "done": [
+   "+Forces, density and pressure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/13/M/J/25 Q26",
+  "add": [
+   "Waves"
+  ],
+  "why": "hand-checked: also tests Waves (model 0.76)",
+  "done": [
+   "+Waves"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/11/O/N/23 Q17",
+  "add": [
+   "Work, energy and power"
+  ],
+  "why": "hand-checked: also tests Work, energy and power (model 0.93)",
+  "done": [
+   "+Work, energy and power"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/12/M/J/23 Q4",
+  "add": [
+   "Forces, density and pressure"
+  ],
+  "why": "hand-checked: also tests Forces, density and pressure (model 0.73)",
+  "done": [
+   "+Forces, density and pressure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/11/M/J/22 Q4",
+  "add": [
+   "Forces, density and pressure"
+  ],
+  "why": "hand-checked: also tests Forces, density and pressure (model 0.77)",
+  "done": [
+   "+Forces, density and pressure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/12/F/M/21 Q1",
+  "add": [
+   "Forces, density and pressure"
+  ],
+  "why": "hand-checked: also tests Forces, density and pressure (model 0.84)",
+  "done": [
+   "+Forces, density and pressure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/12/M/J/18 Q15",
+  "add": [
+   "Forces, density and pressure"
+  ],
+  "why": "hand-checked: also tests Forces, density and pressure (model 0.92)",
+  "done": [
+   "+Forces, density and pressure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/13/M/J/18 Q22",
+  "add": [
+   "Waves"
+  ],
+  "why": "hand-checked: also tests Waves (model 0.75)",
+  "done": [
+   "+Waves"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/12/F/M/25 Q12",
+  "add": [
+   "Physical quantities and units"
+  ],
+  "why": "hand-checked: also tests Physical quantities and units (model 0.90)",
+  "done": [
+   "+Physical quantities and units"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/12/M/J/23 Q8",
+  "add": [
+   "Dynamics"
+  ],
+  "why": "hand-checked: also tests Dynamics (model 0.82)",
+  "done": [
+   "+Dynamics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/11/O/N/21 Q16",
+  "add": [
+   "Work, energy and power"
+  ],
+  "why": "hand-checked: also tests Work, energy and power (model 0.74)",
+  "done": [
+   "+Work, energy and power"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/12/M/J/21 Q16",
+  "add": [
+   "Work, energy and power"
+  ],
+  "why": "hand-checked: also tests Work, energy and power (model 0.76)",
+  "done": [
+   "+Work, energy and power"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/13/M/J/18 Q14",
+  "add": [
+   "Work, energy and power"
+  ],
+  "why": "hand-checked: also tests Work, energy and power (model 0.73)",
+  "done": [
+   "+Work, energy and power"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/12/F/M/21 Q9",
+  "add": [
+   "Dynamics"
+  ],
+  "why": "hand-checked: also tests Dynamics (model 0.74)",
+  "done": [
+   "+Dynamics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/12/M/J/18 Q7",
+  "add": [
+   "Dynamics"
+  ],
+  "why": "hand-checked: also tests Dynamics (model 0.79)",
+  "done": [
+   "+Dynamics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/11/M/J/26 Q18",
+  "add": [
+   "Kinematics"
+  ],
+  "why": "hand-checked: also tests Kinematics (model 0.72)",
+  "done": [
+   "+Kinematics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/13/M/J/26 Q17",
+  "add": [
+   "Dynamics"
+  ],
+  "why": "hand-checked: also tests Dynamics (model 0.75)",
+  "done": [
+   "+Dynamics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/13/M/J/24 Q18",
+  "add": [
+   "Dynamics"
+  ],
+  "why": "hand-checked: also tests Dynamics (model 0.80)",
+  "done": [
+   "+Dynamics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/12/M/J/23 Q17",
+  "add": [
+   "Dynamics"
+  ],
+  "why": "hand-checked: also tests Dynamics (model 0.74)",
+  "done": [
+   "+Dynamics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/13/M/J/23 Q17",
+  "add": [
+   "Kinematics"
+  ],
+  "why": "hand-checked: also tests Kinematics (model 0.94)",
+  "done": [
+   "+Kinematics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/11/O/N/21 Q18",
+  "add": [
+   "Dynamics"
+  ],
+  "why": "hand-checked: also tests Dynamics (model 0.75)",
+  "done": [
+   "+Dynamics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/11/M/J/21 Q18",
+  "add": [
+   "Forces, density and pressure"
+  ],
+  "why": "hand-checked: also tests Forces, density and pressure (model 0.74)",
+  "done": [
+   "+Forces, density and pressure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/11/O/N/20 Q8",
+  "add": [
+   "Kinematics"
+  ],
+  "why": "hand-checked: also tests Kinematics (model 0.73)",
+  "done": [
+   "+Kinematics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/12/O/N/18 Q16",
+  "add": [
+   "Forces, density and pressure"
+  ],
+  "why": "hand-checked: also tests Forces, density and pressure (model 0.71)",
+  "done": [
+   "+Forces, density and pressure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/13/O/N/18 Q17",
+  "add": [
+   "Dynamics"
+  ],
+  "why": "hand-checked: also tests Dynamics (model 0.73)",
+  "done": [
+   "+Dynamics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/13/O/N/17 Q17",
+  "add": [
+   "Forces, density and pressure"
+  ],
+  "why": "hand-checked: also tests Forces, density and pressure (model 0.74)",
+  "done": [
+   "+Forces, density and pressure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/12/M/J/17 Q16",
+  "add": [
+   "Kinematics"
+  ],
+  "why": "hand-checked: also tests Kinematics (model 0.85)",
+  "done": [
+   "+Kinematics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/11/O/N/21 Q33",
+  "add": [
+   "Electricity"
+  ],
+  "why": "hand-checked: also tests Electricity (model 0.77)",
+  "done": [
+   "+Electricity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/12/M/J/18 Q37",
+  "add": [
+   "Electricity"
+  ],
+  "why": "hand-checked: also tests Electricity (model 0.91)",
+  "done": [
+   "+Electricity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/11/M/J/26 Q11",
+  "add": [
+   "Forces, density and pressure"
+  ],
+  "why": "hand-checked: also tests Forces, density and pressure (model 0.76)",
+  "done": [
+   "+Forces, density and pressure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/11/M/J/24 Q9",
+  "add": [
+   "Kinematics"
+  ],
+  "why": "hand-checked: also tests Kinematics (model 0.86)",
+  "done": [
+   "+Kinematics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/13/M/J/24 Q8",
+  "add": [
+   "Kinematics"
+  ],
+  "why": "hand-checked: also tests Kinematics (model 0.74)",
+  "done": [
+   "+Kinematics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/11/O/N/22 Q9",
+  "add": [
+   "Kinematics"
+  ],
+  "why": "hand-checked: also tests Kinematics (model 0.80)",
+  "done": [
+   "+Kinematics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/13/O/N/20 Q9",
+  "add": [
+   "Kinematics"
+  ],
+  "why": "hand-checked: also tests Kinematics (model 0.71)",
+  "done": [
+   "+Kinematics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/11/O/N/19 Q6",
+  "add": [
+   "Kinematics"
+  ],
+  "why": "hand-checked: also tests Kinematics (model 0.78)",
+  "done": [
+   "+Kinematics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/13/M/J/18 Q8",
+  "add": [
+   "Kinematics"
+  ],
+  "why": "hand-checked: also tests Kinematics (model 0.77)",
+  "done": [
+   "+Kinematics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/11/M/J/17 Q7",
+  "add": [
+   "Kinematics"
+  ],
+  "why": "hand-checked: also tests Kinematics (model 0.71)",
+  "done": [
+   "+Kinematics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/11/M/J/17 Q8",
+  "add": [
+   "Kinematics"
+  ],
+  "why": "hand-checked: also tests Kinematics (model 0.89)",
+  "done": [
+   "+Kinematics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/11/O/N/16 Q12",
+  "add": [
+   "Forces, density and pressure"
+  ],
+  "why": "hand-checked: also tests Forces, density and pressure (model 0.81)",
+  "done": [
+   "+Forces, density and pressure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/12/O/N/16 Q13",
+  "add": [
+   "Kinematics"
+  ],
+  "why": "hand-checked: also tests Kinematics (model 0.86)",
+  "done": [
+   "+Kinematics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/12/O/N/15 Q10",
+  "add": [
+   "Kinematics"
+  ],
+  "why": "hand-checked: also tests Kinematics (model 0.75)",
+  "done": [
+   "+Kinematics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/11/M/J/15 Q13",
+  "add": [
+   "Forces, density and pressure"
+  ],
+  "why": "hand-checked: also tests Forces, density and pressure (model 0.72)",
+  "done": [
+   "+Forces, density and pressure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/12/M/J/15 Q10",
+  "add": [
+   "Kinematics"
+  ],
+  "why": "hand-checked: also tests Kinematics (model 0.71)",
+  "done": [
+   "+Kinematics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/12/F/M/24 Q19",
+  "add": [
+   "Work, energy and power"
+  ],
+  "why": "hand-checked: also tests Work, energy and power (model 0.77)",
+  "done": [
+   "+Work, energy and power"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/13/O/N/23 Q30",
+  "add": [
+   "Particle physics"
+  ],
+  "why": "hand-checked: also tests Particle physics (model 0.87)",
+  "done": [
+   "+Particle physics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/12/M/J/22 Q32",
+  "add": [
+   "D.C. circuits"
+  ],
+  "why": "hand-checked: also tests D.C. circuits (model 0.86)",
+  "done": [
+   "+D.C. circuits"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/12/O/N/20 Q35",
+  "add": [
+   "D.C. circuits"
+  ],
+  "why": "hand-checked: also tests D.C. circuits (model 0.86)",
+  "done": [
+   "+D.C. circuits"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/13/M/J/19 Q32",
+  "add": [
+   "Physical quantities and units"
+  ],
+  "why": "hand-checked: also tests Physical quantities and units (model 0.81)",
+  "done": [
+   "+Physical quantities and units"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/11/O/N/19 Q22",
+  "add": [
+   "Waves"
+  ],
+  "why": "hand-checked: also tests Waves (model 0.80)",
+  "done": [
+   "+Waves"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/11/O/N/17 Q5",
+  "add": [
+   "Physical quantities and units"
+  ],
+  "why": "hand-checked: also tests Physical quantities and units (model 0.71)",
+  "done": [
+   "+Physical quantities and units"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/13/M/J/15 Q27",
+  "add": [
+   "Waves"
+  ],
+  "why": "hand-checked: also tests Waves (model 0.70)",
+  "done": [
+   "+Waves"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/12/M/J/22 Q13",
+  "add": [
+   "Forces, density and pressure"
+  ],
+  "why": "hand-checked: also tests Forces, density and pressure (model 0.72)",
+  "done": [
+   "+Forces, density and pressure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/13/M/J/18 Q5",
+  "add": [
+   "Physical quantities and units"
+  ],
+  "why": "hand-checked: also tests Physical quantities and units (model 0.84)",
+  "done": [
+   "+Physical quantities and units"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 1",
+  "q": "9702/11/M/J/17 Q21",
+  "add": [
+   "Work, energy and power"
+  ],
+  "why": "hand-checked: also tests Work, energy and power (model 0.77)",
+  "done": [
+   "+Work, energy and power"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 2",
+  "q": "9702/22/O/N/24 Q1",
+  "add": [
+   "Forces, density and pressure"
+  ],
+  "why": "hand-checked: also tests Forces, density and pressure (model 0.89)",
+  "done": [
+   "+Forces, density and pressure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 2",
+  "q": "9702/21/O/N/23 Q1",
+  "add": [
+   "Forces, density and pressure"
+  ],
+  "why": "hand-checked: also tests Forces, density and pressure (model 0.78)",
+  "done": [
+   "+Forces, density and pressure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 2",
+  "q": "9702/23/M/J/21 Q3",
+  "add": [
+   "Deformation of solids"
+  ],
+  "why": "hand-checked: also tests Deformation of solids (model 0.81)",
+  "done": [
+   "+Deformation of solids"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 2",
+  "q": "9702/21/O/N/20 Q2",
+  "add": [
+   "Kinematics"
+  ],
+  "why": "hand-checked: also tests Kinematics (model 0.73)",
+  "done": [
+   "+Kinematics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 2",
+  "q": "9702/23/M/J/19 Q2",
+  "add": [
+   "Kinematics"
+  ],
+  "why": "hand-checked: also tests Kinematics (model 0.78)",
+  "done": [
+   "+Kinematics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 2",
+  "q": "9702/23/M/J/21 Q2",
+  "add": [
+   "Dynamics"
+  ],
+  "why": "hand-checked: also tests Dynamics (model 0.72)",
+  "done": [
+   "+Dynamics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 2",
+  "q": "9702/22/F/M/22 Q6",
+  "add": [
+   "D.C. circuits"
+  ],
+  "why": "hand-checked: also tests D.C. circuits (model 0.91)",
+  "done": [
+   "+D.C. circuits"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 2",
+  "q": "9702/22/O/N/18 Q6",
+  "add": [
+   "D.C. circuits"
+  ],
+  "why": "hand-checked: also tests D.C. circuits (model 0.94)",
+  "done": [
+   "+D.C. circuits"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 2",
+  "q": "9702/23/O/N/22 Q2",
+  "add": [
+   "Kinematics"
+  ],
+  "why": "hand-checked: also tests Kinematics (model 0.82)",
+  "done": [
+   "+Kinematics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 2",
+  "q": "9702/23/M/J/22 Q3",
+  "add": [
+   "Kinematics"
+  ],
+  "why": "hand-checked: also tests Kinematics (model 0.72)",
+  "done": [
+   "+Kinematics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 2",
+  "q": "9702/23/M/J/22 Q3",
+  "add": [
+   "Work, energy and power"
+  ],
+  "why": "hand-checked: also tests Work, energy and power (model 0.75)",
+  "done": [
+   "+Work, energy and power"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 2",
+  "q": "9702/22/F/M/17 Q2",
+  "add": [
+   "Deformation of solids"
+  ],
+  "why": "hand-checked: also tests Deformation of solids (model 0.79)",
+  "done": [
+   "+Deformation of solids"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 2",
+  "q": "9702/22/F/M/24 Q7",
+  "add": [
+   "Electricity"
+  ],
+  "why": "hand-checked: also tests Electricity (model 0.78)",
+  "done": [
+   "+Electricity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 2",
+  "q": "9702/21/O/N/16 Q6",
+  "add": [
+   "Electricity"
+  ],
+  "why": "hand-checked: also tests Electricity (model 0.87)",
+  "done": [
+   "+Electricity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 2",
+  "q": "9702/22/O/N/20 Q3",
+  "add": [
+   "Work, energy and power"
+  ],
+  "why": "hand-checked: also tests Work, energy and power (model 0.84)",
+  "done": [
+   "+Work, energy and power"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 2",
+  "q": "9702/22/O/N/15 Q3",
+  "add": [
+   "Dynamics"
+  ],
+  "why": "hand-checked: also tests Dynamics (model 0.72)",
+  "done": [
+   "+Dynamics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 2",
+  "q": "9702/21/O/N/25 Q4",
+  "add": [
+   "Waves"
+  ],
+  "why": "hand-checked: also tests Waves (model 0.80)",
+  "done": [
+   "+Waves"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 2",
+  "q": "9702/22/F/M/23 Q5",
+  "add": [
+   "Waves"
+  ],
+  "why": "hand-checked: also tests Waves (model 0.81)",
+  "done": [
+   "+Waves"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 2",
+  "q": "9702/23/O/N/20 Q5",
+  "add": [
+   "Waves"
+  ],
+  "why": "hand-checked: also tests Waves (model 0.89)",
+  "done": [
+   "+Waves"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 2",
+  "q": "9702/23/O/N/18 Q4",
+  "add": [
+   "Waves"
+  ],
+  "why": "hand-checked: also tests Waves (model 0.81)",
+  "done": [
+   "+Waves"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 2",
+  "q": "9702/22/M/J/18 Q4",
+  "add": [
+   "Waves"
+  ],
+  "why": "hand-checked: also tests Waves (model 0.94)",
+  "done": [
+   "+Waves"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 2",
+  "q": "9702/22/F/M/18 Q4",
+  "add": [
+   "Waves"
+  ],
+  "why": "hand-checked: also tests Waves (model 0.76)",
+  "done": [
+   "+Waves"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 2",
+  "q": "9702/21/O/N/17 Q3",
+  "add": [
+   "Waves"
+  ],
+  "why": "hand-checked: also tests Waves (model 0.91)",
+  "done": [
+   "+Waves"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 3",
+  "q": "9702/31/M/J/24 Q1",
+  "add": [
+   "Electricity"
+  ],
+  "why": "hand-checked: also tests Electricity (model 0.78)",
+  "done": [
+   "+Electricity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 3",
+  "q": "9702/35/M/J/23 Q1",
+  "add": [
+   "Electricity"
+  ],
+  "why": "hand-checked: also tests Electricity (model 0.73)",
+  "done": [
+   "+Electricity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 3",
+  "q": "9702/31/M/J/17 Q1",
+  "add": [
+   "Electricity"
+  ],
+  "why": "hand-checked: also tests Electricity (model 0.82)",
+  "done": [
+   "+Electricity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 3",
+  "q": "9702/35/O/N/15 Q1",
+  "add": [
+   "Electricity"
+  ],
+  "why": "hand-checked: also tests Electricity (model 0.73)",
+  "done": [
+   "+Electricity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 3",
+  "q": "9702/33/O/N/24 Q1",
+  "add": [
+   "D.C. circuits"
+  ],
+  "why": "hand-checked: also tests D.C. circuits (model 0.89)",
+  "done": [
+   "+D.C. circuits"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 3",
+  "q": "9702/31/O/N/16 Q2",
+  "add": [
+   "D.C. circuits"
+  ],
+  "why": "hand-checked: also tests D.C. circuits (model 0.70)",
+  "done": [
+   "+D.C. circuits"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 3",
+  "q": "9702/33/F/M/17 Q2",
+  "add": [
+   "Forces, density and pressure"
+  ],
+  "why": "hand-checked: also tests Forces, density and pressure (model 0.76)",
+  "done": [
+   "+Forces, density and pressure"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 4",
+  "q": "9702/41/M/J/18 Q5",
+  "add": [
+   "Communication"
+  ],
+  "why": "hand-checked: also tests Communication (model 0.74)",
+  "done": [
+   "+Communication"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 4",
+  "q": "9702/41/M/J/24 Q3",
+  "add": [
+   "Thermodynamics"
+  ],
+  "why": "hand-checked: also tests Thermodynamics (model 0.77)",
+  "done": [
+   "+Thermodynamics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 4",
+  "q": "9702/42/F/M/23 Q2",
+  "add": [
+   "Thermodynamics"
+  ],
+  "why": "hand-checked: also tests Thermodynamics (model 0.71)",
+  "done": [
+   "+Thermodynamics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 4",
+  "q": "9702/41/M/J/21 Q2",
+  "add": [
+   "Thermodynamics"
+  ],
+  "why": "hand-checked: also tests Thermodynamics (model 0.81)",
+  "done": [
+   "+Thermodynamics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 4",
+  "q": "9702/41/O/N/16 Q2",
+  "add": [
+   "Thermodynamics"
+  ],
+  "why": "hand-checked: also tests Thermodynamics (model 0.89)",
+  "done": [
+   "+Thermodynamics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 4",
+  "q": "9702/42/M/J/22 Q3",
+  "add": [
+   "Thermodynamics"
+  ],
+  "why": "hand-checked: also tests Thermodynamics (model 0.76)",
+  "done": [
+   "+Thermodynamics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 4",
+  "q": "9702/42/M/J/26 Q3",
+  "add": [
+   "Ideal gases"
+  ],
+  "why": "hand-checked: also tests Ideal gases (model 0.76)",
+  "done": [
+   "+Ideal gases"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 4",
+  "q": "9702/42/M/J/26 Q3",
+  "add": [
+   "Temperature"
+  ],
+  "why": "hand-checked: also tests Temperature (model 0.72)",
+  "done": [
+   "+Temperature"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 4",
+  "q": "9702/42/F/M/26 Q4",
+  "add": [
+   "Ideal gases"
+  ],
+  "why": "hand-checked: also tests Ideal gases (model 0.88)",
+  "done": [
+   "+Ideal gases"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 4",
+  "q": "9702/42/F/M/24 Q2",
+  "add": [
+   "Ideal gases"
+  ],
+  "why": "hand-checked: also tests Ideal gases (model 0.85)",
+  "done": [
+   "+Ideal gases"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 4",
+  "q": "9702/41/O/N/23 Q2",
+  "add": [
+   "Temperature"
+  ],
+  "why": "hand-checked: also tests Temperature (model 0.80)",
+  "done": [
+   "+Temperature"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 4",
+  "q": "9702/41/M/J/23 Q4",
+  "add": [
+   "Ideal gases"
+  ],
+  "why": "hand-checked: also tests Ideal gases (model 0.90)",
+  "done": [
+   "+Ideal gases"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 4",
+  "q": "9702/41/O/N/18 Q2",
+  "add": [
+   "Ideal gases"
+  ],
+  "why": "hand-checked: also tests Ideal gases (model 0.86)",
+  "done": [
+   "+Ideal gases"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 4",
+  "q": "9702/42/F/M/17 Q2",
+  "add": [
+   "Ideal gases"
+  ],
+  "why": "hand-checked: also tests Ideal gases (model 0.92)",
+  "done": [
+   "+Ideal gases"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "physics",
+  "group": "Paper 5",
+  "q": "9702/51/M/J/25 Q2",
+  "add": [
+   "Electricity"
+  ],
+  "why": "hand-checked: also tests Electricity (model 0.73)",
+  "done": [
+   "+Electricity"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/12/F/M/26 Q3",
+  "add": [
+   "Functions"
+  ],
+  "why": "hand-checked: also tests Functions (model 0.72)",
+  "done": [
+   "+Functions"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/12/M/J/23 Q8",
+  "add": [
+   "Trigonometry"
+  ],
+  "why": "hand-checked: also tests Trigonometry (model 0.79)",
+  "done": [
+   "+Trigonometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/13/M/J/22 Q4",
+  "add": [
+   "Quadratics"
+  ],
+  "why": "hand-checked: also tests Quadratics (model 0.76)",
+  "done": [
+   "+Quadratics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/13/M/J/19 Q1",
+  "add": [
+   "Quadratics"
+  ],
+  "why": "hand-checked: also tests Quadratics (model 0.72)",
+  "done": [
+   "+Quadratics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/12/O/N/18 Q4",
+  "add": [
+   "Trigonometry"
+  ],
+  "why": "hand-checked: also tests Trigonometry (model 0.84)",
+  "done": [
+   "+Trigonometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/12/M/J/16 Q11",
+  "add": [
+   "Quadratics"
+  ],
+  "why": "hand-checked: also tests Quadratics (model 0.76)",
+  "done": [
+   "+Quadratics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/12/M/J/15 Q11",
+  "add": [
+   "Quadratics"
+  ],
+  "why": "hand-checked: also tests Quadratics (model 0.71)",
+  "done": [
+   "+Quadratics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/13/M/J/25 Q7",
+  "add": [
+   "Differentiation"
+  ],
+  "why": "hand-checked: also tests Differentiation (model 0.80)",
+  "done": [
+   "+Differentiation"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/13/O/N/23 Q11",
+  "add": [
+   "Differentiation"
+  ],
+  "why": "hand-checked: also tests Differentiation (model 0.74)",
+  "done": [
+   "+Differentiation"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/11/O/N/22 Q2",
+  "add": [
+   "Differentiation"
+  ],
+  "why": "hand-checked: also tests Differentiation (model 0.73)",
+  "done": [
+   "+Differentiation"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/13/O/N/20 Q2",
+  "add": [
+   "Differentiation"
+  ],
+  "why": "hand-checked: also tests Differentiation (model 0.83)",
+  "done": [
+   "+Differentiation"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/11/O/N/19 Q9",
+  "add": [
+   "Differentiation"
+  ],
+  "why": "hand-checked: also tests Differentiation (model 0.95)",
+  "done": [
+   "+Differentiation"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/11/M/J/19 Q11",
+  "add": [
+   "Differentiation"
+  ],
+  "why": "hand-checked: also tests Differentiation (model 0.86)",
+  "done": [
+   "+Differentiation"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/13/O/N/18 Q8",
+  "add": [
+   "Differentiation"
+  ],
+  "why": "hand-checked: also tests Differentiation (model 0.77)",
+  "done": [
+   "+Differentiation"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/11/O/N/16 Q10",
+  "add": [
+   "Differentiation"
+  ],
+  "why": "hand-checked: also tests Differentiation (model 0.80)",
+  "done": [
+   "+Differentiation"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/12/O/N/16 Q1",
+  "add": [
+   "Differentiation"
+  ],
+  "why": "hand-checked: also tests Differentiation (model 0.89)",
+  "done": [
+   "+Differentiation"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/13/M/J/16 Q3",
+  "add": [
+   "Differentiation"
+  ],
+  "why": "hand-checked: also tests Differentiation (model 0.80)",
+  "done": [
+   "+Differentiation"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/11/M/J/23 Q11",
+  "add": [
+   "Integration"
+  ],
+  "why": "hand-checked: also tests Integration (model 0.82)",
+  "done": [
+   "+Integration"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/12/F/M/23 Q10",
+  "add": [
+   "Integration"
+  ],
+  "why": "hand-checked: also tests Integration (model 0.89)",
+  "done": [
+   "+Integration"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/13/M/J/21 Q2",
+  "add": [
+   "Functions"
+  ],
+  "why": "hand-checked: also tests Functions (model 0.70)",
+  "done": [
+   "+Functions"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/12/F/M/21 Q6",
+  "add": [
+   "Integration"
+  ],
+  "why": "hand-checked: also tests Integration (model 0.81)",
+  "done": [
+   "+Integration"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/13/M/J/20 Q11",
+  "add": [
+   "Integration"
+  ],
+  "why": "hand-checked: also tests Integration (model 0.95)",
+  "done": [
+   "+Integration"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/12/F/M/20 Q1",
+  "add": [
+   "Functions"
+  ],
+  "why": "hand-checked: also tests Functions (model 0.83)",
+  "done": [
+   "+Functions"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/12/F/M/20 Q10",
+  "add": [
+   "Integration"
+  ],
+  "why": "hand-checked: also tests Integration (model 0.72)",
+  "done": [
+   "+Integration"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/11/O/N/19 Q2",
+  "add": [
+   "Functions"
+  ],
+  "why": "hand-checked: also tests Functions (model 0.73)",
+  "done": [
+   "+Functions"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/13/O/N/19 Q8",
+  "add": [
+   "Functions"
+  ],
+  "why": "hand-checked: also tests Functions (model 0.84)",
+  "done": [
+   "+Functions"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/13/O/N/15 Q3",
+  "add": [
+   "Functions"
+  ],
+  "why": "hand-checked: also tests Functions (model 0.77)",
+  "done": [
+   "+Functions"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/13/O/N/15 Q9",
+  "add": [
+   "Integration"
+  ],
+  "why": "hand-checked: also tests Integration (model 0.75)",
+  "done": [
+   "+Integration"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/13/M/J/15 Q10",
+  "add": [
+   "Integration"
+  ],
+  "why": "hand-checked: also tests Integration (model 0.90)",
+  "done": [
+   "+Integration"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/13/M/J/19 Q9",
+  "add": [
+   "Functions"
+  ],
+  "why": "hand-checked: also tests Functions (model 0.77)",
+  "done": [
+   "+Functions"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/11/M/J/15 Q8",
+  "add": [
+   "Functions"
+  ],
+  "why": "hand-checked: also tests Functions (model 0.76)",
+  "done": [
+   "+Functions"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 1",
+  "q": "9709/11/O/N/25 Q10",
+  "add": [
+   "Quadratics"
+  ],
+  "why": "hand-checked: also tests Quadratics (model 0.70)",
+  "done": [
+   "+Quadratics"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 2",
+  "q": "9709/21/O/N/25 Q3",
+  "add": [
+   "Trigonometry"
+  ],
+  "why": "hand-checked: also tests Trigonometry (model 0.80) [model suggested Logarithmic and exponential functions]",
+  "done": [
+   "+Trigonometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 2",
+  "q": "9709/22/M/J/16 Q3",
+  "add": [
+   "Trigonometry"
+  ],
+  "why": "hand-checked: also tests Trigonometry (model 0.82) [model suggested Logarithmic and exponential functions]",
+  "done": [
+   "+Trigonometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 2",
+  "q": "9709/21/O/N/24 Q3",
+  "add": [
+   "Trigonometry"
+  ],
+  "why": "hand-checked: also tests Trigonometry (model 0.76)",
+  "done": [
+   "+Trigonometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 2",
+  "q": "9709/21/M/J/26 Q7",
+  "add": [
+   "Differentiation"
+  ],
+  "why": "hand-checked: also tests Differentiation (model 0.73)",
+  "done": [
+   "+Differentiation"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 2",
+  "q": "9709/22/F/M/25 Q2",
+  "add": [
+   "Differentiation"
+  ],
+  "why": "hand-checked: also tests Differentiation (model 0.94)",
+  "done": [
+   "+Differentiation"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 2",
+  "q": "9709/22/O/N/24 Q2",
+  "add": [
+   "Integration"
+  ],
+  "why": "hand-checked: also tests Integration (model 0.97)",
+  "done": [
+   "+Integration"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 3",
+  "q": "9709/32/M/J/25 Q10",
+  "add": [
+   "Integration"
+  ],
+  "why": "hand-checked: also tests Integration (model 0.73)",
+  "done": [
+   "+Integration"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 3",
+  "q": "9709/32/F/M/25 Q10",
+  "add": [
+   "Integration"
+  ],
+  "why": "hand-checked: also tests Integration (model 0.72)",
+  "done": [
+   "+Integration"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 3",
+  "q": "9709/32/O/N/22 Q10",
+  "add": [
+   "Integration"
+  ],
+  "why": "hand-checked: also tests Integration (model 0.72)",
+  "done": [
+   "+Integration"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 3",
+  "q": "9709/31/O/N/25 Q1",
+  "add": [
+   "Logarithmic and exponential functions"
+  ],
+  "why": "hand-checked: also tests Logarithmic and exponential functions (model 0.96)",
+  "done": [
+   "+Logarithmic and exponential functions"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 3",
+  "q": "9709/31/O/N/17 Q9",
+  "add": [
+   "Differentiation"
+  ],
+  "why": "hand-checked: also tests Differentiation (model 0.73)",
+  "done": [
+   "+Differentiation"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 3",
+  "q": "9709/35/M/J/26 Q6",
+  "add": [
+   "Differentiation"
+  ],
+  "why": "hand-checked: also tests Differentiation (model 0.89)",
+  "done": [
+   "+Differentiation"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 3",
+  "q": "9709/31/O/N/18 Q5",
+  "add": [
+   "Differentiation"
+  ],
+  "why": "hand-checked: also tests Differentiation (model 0.77)",
+  "done": [
+   "+Differentiation"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 3",
+  "q": "9709/32/M/J/18 Q3",
+  "add": [
+   "Differentiation"
+  ],
+  "why": "hand-checked: also tests Differentiation (model 0.78)",
+  "done": [
+   "+Differentiation"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 3",
+  "q": "9709/32/O/N/24 Q11",
+  "add": [
+   "Integration"
+  ],
+  "why": "hand-checked: also tests Integration (model 0.70)",
+  "done": [
+   "+Integration"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 3",
+  "q": "9709/32/O/N/20 Q5",
+  "add": [
+   "Integration"
+  ],
+  "why": "hand-checked: also tests Integration (model 0.83)",
+  "done": [
+   "+Integration"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 3",
+  "q": "9709/33/O/N/15 Q4",
+  "add": [
+   "Numerical solution of equations"
+  ],
+  "why": "hand-checked: also tests Numerical solution of equations (model 0.98)",
+  "done": [
+   "+Numerical solution of equations"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 3",
+  "q": "9709/32/M/J/17 Q10",
+  "add": [
+   "Integration"
+  ],
+  "why": "hand-checked: also tests Integration (model 0.70)",
+  "done": [
+   "+Integration"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 3",
+  "q": "9709/33/M/J/16 Q6",
+  "add": [
+   "Differentiation"
+  ],
+  "why": "hand-checked: also tests Differentiation (model 0.71)",
+  "done": [
+   "+Differentiation"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 4",
+  "q": "9709/43/M/J/24 Q2",
+  "add": [
+   "Newton's laws of motion"
+  ],
+  "why": "hand-checked: also tests Newton's laws of motion (model 0.72)",
+  "done": [
+   "+Newton's laws of motion"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 4",
+  "q": "9709/42/O/N/22 Q2",
+  "add": [
+   "Newton's laws of motion"
+  ],
+  "why": "hand-checked: also tests Newton's laws of motion (model 0.73)",
+  "done": [
+   "+Newton's laws of motion"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 4",
+  "q": "9709/42/F/M/20 Q2",
+  "add": [
+   "Newton's laws of motion"
+  ],
+  "why": "hand-checked: also tests Newton's laws of motion (model 0.72)",
+  "done": [
+   "+Newton's laws of motion"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 4",
+  "q": "9709/41/M/J/19 Q4",
+  "add": [
+   "Newton's laws of motion"
+  ],
+  "why": "hand-checked: also tests Newton's laws of motion (model 0.72)",
+  "done": [
+   "+Newton's laws of motion"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 4",
+  "q": "9709/41/M/J/25 Q1",
+  "add": [
+   "Forces and equilibrium"
+  ],
+  "why": "hand-checked: also tests Forces and equilibrium (model 0.71)",
+  "done": [
+   "+Forces and equilibrium"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 4",
+  "q": "9709/42/F/M/25 Q6",
+  "add": [
+   "Forces and equilibrium"
+  ],
+  "why": "hand-checked: also tests Forces and equilibrium (model 0.82)",
+  "done": [
+   "+Forces and equilibrium"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 4",
+  "q": "9709/42/F/M/23 Q4",
+  "add": [
+   "Energy, work and power"
+  ],
+  "why": "hand-checked: also tests Energy, work and power (model 0.76)",
+  "done": [
+   "+Energy, work and power"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 4",
+  "q": "9709/42/F/M/23 Q6",
+  "add": [
+   "Forces and equilibrium"
+  ],
+  "why": "hand-checked: also tests Forces and equilibrium (model 0.73)",
+  "done": [
+   "+Forces and equilibrium"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 4",
+  "q": "9709/43/O/N/18 Q2",
+  "add": [
+   "Forces and equilibrium"
+  ],
+  "why": "hand-checked: also tests Forces and equilibrium (model 0.75)",
+  "done": [
+   "+Forces and equilibrium"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Mechanics 2",
+  "q": "9709/52/F/M/19 Q4",
+  "add": [
+   "Uniform Motion in a Circle (Mechanics 2)"
+  ],
+  "why": "hand-checked: also tests Uniform Motion in a Circle (Mechanics 2) (model 0.74)",
+  "done": [
+   "+Uniform Motion in a Circle (Mechanics 2)"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 5",
+  "q": "9709/52/O/N/25 Q1",
+  "add": [
+   "Discrete random variables"
+  ],
+  "why": "hand-checked: also tests Discrete random variables (model 0.76)",
+  "done": [
+   "+Discrete random variables"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 5",
+  "q": "9709/52/O/N/22 Q3",
+  "add": [
+   "Discrete random variables"
+  ],
+  "why": "hand-checked: also tests Discrete random variables (model 0.73)",
+  "done": [
+   "+Discrete random variables"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 5",
+  "q": "9709/52/F/M/21 Q1",
+  "add": [
+   "Discrete random variables"
+  ],
+  "why": "hand-checked: also tests Discrete random variables (model 0.76)",
+  "done": [
+   "+Discrete random variables"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 5",
+  "q": "9709/62/O/N/17 Q4",
+  "add": [
+   "Discrete random variables"
+  ],
+  "why": "hand-checked: also tests Discrete random variables (model 0.71)",
+  "done": [
+   "+Discrete random variables"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 5",
+  "q": "9709/62/F/M/16 Q2",
+  "add": [
+   "Discrete random variables"
+  ],
+  "why": "hand-checked: also tests Discrete random variables (model 0.80)",
+  "done": [
+   "+Discrete random variables"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 5",
+  "q": "9709/63/M/J/15 Q4",
+  "add": [
+   "Discrete random variables"
+  ],
+  "why": "hand-checked: also tests Discrete random variables (model 0.72)",
+  "done": [
+   "+Discrete random variables"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 5",
+  "q": "9709/52/O/N/25 Q2",
+  "add": [
+   "Probability"
+  ],
+  "why": "hand-checked: also tests Probability (model 0.70)",
+  "done": [
+   "+Probability"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 5",
+  "q": "9709/53/O/N/25 Q4",
+  "add": [
+   "Probability"
+  ],
+  "why": "hand-checked: also tests Probability (model 0.72)",
+  "done": [
+   "+Probability"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 5",
+  "q": "9709/53/O/N/24 Q2",
+  "add": [
+   "Probability"
+  ],
+  "why": "hand-checked: also tests Probability (model 0.76)",
+  "done": [
+   "+Probability"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 5",
+  "q": "9709/52/M/J/24 Q1",
+  "add": [
+   "Probability"
+  ],
+  "why": "hand-checked: also tests Probability (model 0.71)",
+  "done": [
+   "+Probability"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 5",
+  "q": "9709/52/M/J/23 Q4",
+  "add": [
+   "Probability"
+  ],
+  "why": "hand-checked: also tests Probability (model 0.84)",
+  "done": [
+   "+Probability"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 5",
+  "q": "9709/61/O/N/19 Q2",
+  "add": [
+   "The normal distribution"
+  ],
+  "why": "hand-checked: also tests The normal distribution (model 0.81)",
+  "done": [
+   "+The normal distribution"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 5",
+  "q": "9709/62/O/N/19 Q5",
+  "add": [
+   "Probability"
+  ],
+  "why": "hand-checked: also tests Probability (model 0.72)",
+  "done": [
+   "+Probability"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 5",
+  "q": "9709/61/O/N/18 Q5",
+  "add": [
+   "The normal distribution"
+  ],
+  "why": "hand-checked: also tests The normal distribution (model 0.80)",
+  "done": [
+   "+The normal distribution"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 5",
+  "q": "9709/62/O/N/18 Q6",
+  "add": [
+   "Probability"
+  ],
+  "why": "hand-checked: also tests Probability (model 0.75)",
+  "done": [
+   "+Probability"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 5",
+  "q": "9709/62/F/M/18 Q8",
+  "add": [
+   "The normal distribution"
+  ],
+  "why": "hand-checked: also tests The normal distribution (model 0.71)",
+  "done": [
+   "+The normal distribution"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 5",
+  "q": "9709/62/O/N/15 Q3",
+  "add": [
+   "Probability"
+  ],
+  "why": "hand-checked: also tests Probability (model 0.73)",
+  "done": [
+   "+Probability"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 6",
+  "q": "9709/62/F/M/23 Q4",
+  "add": [
+   "The Poisson distribution"
+  ],
+  "why": "hand-checked: also tests The Poisson distribution (model 0.72)",
+  "done": [
+   "+The Poisson distribution"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "maths",
+  "group": "Paper 6",
+  "q": "9709/72/M/J/19 Q3",
+  "add": [
+   "Sampling and estimation"
+  ],
+  "why": "hand-checked: also tests Sampling and estimation (model 0.81)",
+  "done": [
+   "+Sampling and estimation"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 1",
+  "q": "9608/11/O/N/21 Q8",
+  "add": [
+   "Information representation"
+  ],
+  "why": "hand-checked: also tests Information representation (model 0.74)",
+  "done": [
+   "+Information representation"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 2",
+  "q": "9618/23/M/J/26 Q7",
+  "add": [
+   "Programming"
+  ],
+  "why": "hand-checked: also tests Programming (model 0.78)",
+  "done": [
+   "+Programming"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 2",
+  "q": "9618/23/O/N/25 Q7",
+  "add": [
+   "Computational thinking and problem-solving"
+  ],
+  "why": "hand-checked: also tests Computational thinking and problem-solving (model 0.87)",
+  "done": [
+   "+Computational thinking and problem-solving"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 2",
+  "q": "9618/22/M/J/25 Q2",
+  "add": [
+   "Programming"
+  ],
+  "why": "hand-checked: also tests Programming (model 0.76)",
+  "done": [
+   "+Programming"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 2",
+  "q": "9618/21/M/J/23 Q3",
+  "add": [
+   "Programming"
+  ],
+  "why": "hand-checked: also tests Programming (model 0.81)",
+  "done": [
+   "+Programming"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 2",
+  "q": "9618/23/O/N/22 Q2",
+  "add": [
+   "Software development"
+  ],
+  "why": "hand-checked: also tests Software development (model 0.77)",
+  "done": [
+   "+Software development"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 2",
+  "q": "9608/23/O/N/19 Q1",
+  "add": [
+   "Programming"
+  ],
+  "why": "hand-checked: also tests Programming (model 0.77)",
+  "done": [
+   "+Programming"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 2",
+  "q": "9608/21/M/J/19 Q2",
+  "add": [
+   "Software development"
+  ],
+  "why": "hand-checked: also tests Software development (model 0.71)",
+  "done": [
+   "+Software development"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 2",
+  "q": "9608/23/M/J/16 Q2",
+  "add": [
+   "Programming"
+  ],
+  "why": "hand-checked: also tests Programming (model 0.87)",
+  "done": [
+   "+Programming"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 2",
+  "q": "9608/21/O/N/15 Q2",
+  "add": [
+   "Software development"
+  ],
+  "why": "hand-checked: also tests Software development (model 0.77)",
+  "done": [
+   "+Software development"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 2",
+  "q": "9618/23/M/J/25 Q5",
+  "add": [
+   "Data types and structures"
+  ],
+  "why": "hand-checked: also tests Data types and structures (model 0.81)",
+  "done": [
+   "+Data types and structures"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 2",
+  "q": "9618/22/O/N/23 Q7",
+  "add": [
+   "Data types and structures"
+  ],
+  "why": "hand-checked: also tests Data types and structures (model 0.78)",
+  "done": [
+   "+Data types and structures"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 2",
+  "q": "9618/23/M/J/23 Q2",
+  "add": [
+   "Data types and structures"
+  ],
+  "why": "hand-checked: also tests Data types and structures (model 0.72)",
+  "done": [
+   "+Data types and structures"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 2",
+  "q": "9618/21/M/J/22 Q2",
+  "add": [
+   "Algorithm design and problem-solving"
+  ],
+  "why": "hand-checked: also tests Algorithm design and problem-solving (model 0.81)",
+  "done": [
+   "+Algorithm design and problem-solving"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 2",
+  "q": "9608/23/M/J/19 Q4",
+  "add": [
+   "Algorithm design and problem-solving"
+  ],
+  "why": "hand-checked: also tests Algorithm design and problem-solving (model 0.71)",
+  "done": [
+   "+Algorithm design and problem-solving"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 2",
+  "q": "9608/21/O/N/15 Q3",
+  "add": [
+   "Algorithm design and problem-solving"
+  ],
+  "why": "hand-checked: also tests Algorithm design and problem-solving (model 0.72)",
+  "done": [
+   "+Algorithm design and problem-solving"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 2",
+  "q": "9608/21/O/N/15 Q7",
+  "add": [
+   "Data types and structures"
+  ],
+  "why": "hand-checked: also tests Data types and structures (model 0.81)",
+  "done": [
+   "+Data types and structures"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 2",
+  "q": "9608/22/O/N/15 Q2",
+  "add": [
+   "Algorithm design and problem-solving"
+  ],
+  "why": "hand-checked: also tests Algorithm design and problem-solving (model 0.72)",
+  "done": [
+   "+Algorithm design and problem-solving"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 2",
+  "q": "9608/21/M/J/15 Q4",
+  "add": [
+   "Algorithm design and problem-solving"
+  ],
+  "why": "hand-checked: also tests Algorithm design and problem-solving (model 0.82)",
+  "done": [
+   "+Algorithm design and problem-solving"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 2",
+  "q": "9618/23/M/J/25 Q4",
+  "add": [
+   "Programming"
+  ],
+  "why": "hand-checked: also tests Programming (model 0.77)",
+  "done": [
+   "+Programming"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 2",
+  "q": "9618/21/O/N/23 Q1",
+  "add": [
+   "Programming"
+  ],
+  "why": "hand-checked: also tests Programming (model 0.81)",
+  "done": [
+   "+Programming"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 2",
+  "q": "9608/21/O/N/18 Q3",
+  "add": [
+   "Programming"
+  ],
+  "why": "hand-checked: also tests Programming (model 0.77)",
+  "done": [
+   "+Programming"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 3",
+  "q": "9618/31/M/J/26 Q10",
+  "add": [
+   "Programming"
+  ],
+  "why": "hand-checked: also tests Programming (model 0.75)",
+  "done": [
+   "+Programming"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 3",
+  "q": "9618/32/M/J/25 Q11",
+  "add": [
+   "Programming"
+  ],
+  "why": "hand-checked: also tests Programming (model 0.75)",
+  "done": [
+   "+Programming"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 3",
+  "q": "9618/33/M/J/25 Q12",
+  "add": [
+   "Programming"
+  ],
+  "why": "hand-checked: also tests Programming (model 0.81)",
+  "done": [
+   "+Programming"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 3",
+  "q": "9618/31/O/N/22 Q12",
+  "add": [
+   "Programming"
+  ],
+  "why": "hand-checked: also tests Programming (model 0.77)",
+  "done": [
+   "+Programming"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 3",
+  "q": "9608/31/M/J/15 Q3",
+  "add": [
+   "Further programming"
+  ],
+  "why": "hand-checked: also tests Further programming (model 0.78)",
+  "done": [
+   "+Further programming"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 3",
+  "q": "9608/33/M/J/15 Q4",
+  "add": [
+   "Further programming"
+  ],
+  "why": "hand-checked: also tests Further programming (model 0.73)",
+  "done": [
+   "+Further programming"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 4",
+  "q": "9608/41/O/N/21 Q2",
+  "add": [
+   "Software development"
+  ],
+  "why": "hand-checked: also tests Software development (model 0.77)",
+  "done": [
+   "+Software development"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 4",
+  "q": "9618/42/M/J/26 Q1",
+  "add": [
+   "Further programming"
+  ],
+  "why": "hand-checked: also tests Further programming (model 0.78)",
+  "done": [
+   "+Further programming"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 4",
+  "q": "9618/43/O/N/25 Q3",
+  "add": [
+   "Further programming"
+  ],
+  "why": "hand-checked: also tests Further programming (model 0.78)",
+  "done": [
+   "+Further programming"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 4",
+  "q": "9618/41/M/J/25 Q2",
+  "add": [
+   "Computational thinking and problem-solving"
+  ],
+  "why": "hand-checked: also tests Computational thinking and problem-solving (model 0.73)",
+  "done": [
+   "+Computational thinking and problem-solving"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 4",
+  "q": "9618/43/M/J/25 Q2",
+  "add": [
+   "Further programming"
+  ],
+  "why": "hand-checked: also tests Further programming (model 0.71)",
+  "done": [
+   "+Further programming"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 4",
+  "q": "9618/42/M/J/24 Q1",
+  "add": [
+   "Computational thinking and problem-solving"
+  ],
+  "why": "hand-checked: also tests Computational thinking and problem-solving (model 0.73)",
+  "done": [
+   "+Computational thinking and problem-solving"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 4",
+  "q": "9618/42/O/N/22 Q3",
+  "add": [
+   "Further programming"
+  ],
+  "why": "hand-checked: also tests Further programming (model 0.86)",
+  "done": [
+   "+Further programming"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 4",
+  "q": "9618/41/M/J/21 Q2",
+  "add": [
+   "Further programming"
+  ],
+  "why": "hand-checked: also tests Further programming (model 0.77)",
+  "done": [
+   "+Further programming"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 4",
+  "q": "9618/42/O/N/23 Q2",
+  "add": [
+   "Data types and structures"
+  ],
+  "why": "hand-checked: also tests Data types and structures (model 0.91)",
+  "done": [
+   "+Data types and structures"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 4",
+  "q": "9608/41/O/N/21 Q8",
+  "add": [
+   "Data types and structures"
+  ],
+  "why": "hand-checked: also tests Data types and structures (model 0.71)",
+  "done": [
+   "+Data types and structures"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 4",
+  "q": "9608/41/O/N/18 Q5",
+  "add": [
+   "Data types and structures"
+  ],
+  "why": "hand-checked: also tests Data types and structures (model 0.72)",
+  "done": [
+   "+Data types and structures"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 4",
+  "q": "9608/41/O/N/17 Q2",
+  "add": [
+   "Software development"
+  ],
+  "why": "hand-checked: also tests Software development (model 0.81)",
+  "done": [
+   "+Software development"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 4",
+  "q": "9608/41/O/N/17 Q6",
+  "add": [
+   "Data types and structures"
+  ],
+  "why": "hand-checked: also tests Data types and structures (model 0.83)",
+  "done": [
+   "+Data types and structures"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 4",
+  "q": "9608/42/O/N/19 Q4",
+  "add": [
+   "Algorithm design and problem-solving"
+  ],
+  "why": "hand-checked: also tests Algorithm design and problem-solving (model 0.76)",
+  "done": [
+   "+Algorithm design and problem-solving"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 4",
+  "q": "9608/41/O/N/21 Q7",
+  "add": [
+   "Programming"
+  ],
+  "why": "hand-checked: also tests Programming (model 0.73)",
+  "done": [
+   "+Programming"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "cs",
+  "group": "Paper 4",
+  "q": "9608/42/M/J/20 Q4",
+  "add": [
+   "Programming"
+  ],
+  "why": "hand-checked: also tests Programming (model 0.70)",
+  "done": [
+   "+Programming"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "ig-physics",
+  "group": "Multiple choice (Paper 1 & 2)",
+  "q": "0625/22/F/M/20 Q20",
+  "remove": [
+   "Mass, weight and density"
+  ],
+  "add": [
+   "Transfer of thermal energy"
+  ],
+  "why": "hand-checked: thermal conduction mechanism",
+  "done": [
+   "-Mass, weight and density"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "ig-physics",
+  "group": "Multiple choice (Paper 1 & 2)",
+  "q": "0625/13/M/J/24 Q17",
+  "remove": [
+   "Transfer of thermal energy"
+  ],
+  "add": [
+   "General properties of waves"
+  ],
+  "why": "hand-checked: water waves refraction",
+  "done": [
+   "-Transfer of thermal energy"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "ig-physics",
+  "group": "Multiple choice (Paper 1 & 2)",
+  "q": "0625/13/O/N/18 Q9",
+  "remove": [
+   "Light"
+  ],
+  "add": [
+   "Forces and turning effects"
+  ],
+  "why": "hand-checked: finding centre of mass",
+  "done": [
+   "-Light",
+   "+Forces and turning effects"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "ig-chemistry",
+  "group": "Multiple choice (Paper 1 & 2)",
+  "q": "0620/23/O/N/18 Q24",
+  "remove": [
+   "States of matter"
+  ],
+  "add": [
+   "Metals"
+  ],
+  "why": "hand-checked: decomposition of copper carbonate and reduction with carbon",
+  "done": [
+   "-States of matter",
+   "+Metals"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "ig-chemistry",
+  "group": "Multiple choice (Paper 1 & 2)",
+  "q": "0620/11/M/J/25 Q9",
+  "remove": [
+   "The Periodic Table"
+  ],
+  "add": [
+   "Stoichiometry"
+  ],
+  "why": "hand-checked: formulae of named substances",
+  "done": [
+   "-The Periodic Table",
+   "+Stoichiometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "ig-chemistry",
+  "group": "Practical (Paper 5 & 6)",
+  "q": "0620/53/O/N/16 Q3",
+  "remove": [
+   "States of matter"
+  ],
+  "add": [
+   "Experimental techniques and chemical analysis"
+  ],
+  "why": "hand-checked: plan to separate a mixture",
+  "done": [
+   "-States of matter",
+   "+Experimental techniques and chemical analysis"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "ig-chemistry",
+  "group": "Practical (Paper 5 & 6)",
+  "q": "0620/63/O/N/16 Q4",
+  "remove": [
+   "States of matter"
+  ],
+  "add": [
+   "Experimental techniques and chemical analysis"
+  ],
+  "why": "hand-checked: plan to separate a mixture",
+  "done": [
+   "-States of matter",
+   "+Experimental techniques and chemical analysis"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "ig-maths",
+  "group": "Core (Paper 1 & 3)",
+  "q": "0580/33/O/N/23 Q9",
+  "remove": [
+   "Coordinate geometry"
+  ],
+  "add": [
+   "Trigonometry"
+  ],
+  "why": "hand-checked: semicircle area, Pythagoras and right-angled triangle trigonometry",
+  "done": [
+   "-Coordinate geometry",
+   "+Trigonometry"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "ig-chemistry",
+  "group": "Practical (Paper 5 & 6)",
+  "q": "0620/53/O/N/16 Q3",
+  "add": [
+   "States of matter"
+  ],
+  "why": "keep in States of matter too: it is that practical topic's only question (boiling point / solubility), so removing it would empty the topic",
+  "done": [
+   "+States of matter"
+  ],
+  "date": "2026-11-28"
+ },
+ {
+  "key": "ig-chemistry",
+  "group": "Practical (Paper 5 & 6)",
+  "q": "0620/63/O/N/16 Q4",
+  "add": [
+   "States of matter"
+  ],
+  "why": "keep in States of matter too: it is that practical topic's only question (boiling point / solubility), so removing it would empty the topic",
+  "done": [
+   "+States of matter"
+  ],
+  "date": "2026-11-28"
+ }
+]

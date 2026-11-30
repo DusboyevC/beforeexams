@@ -1,0 +1,893 @@
+[
+{
+"key": "chemistry",
+"group": "Paper 2",
+"q": "9701/22/O/N/23 Q1",
+"add": [
+"Atomic Structure"
+],
+"why": "hand-checked: also tests Atomic Structure (model 0.87)"
+},
+{
+"key": "chemistry",
+"group": "Paper 2",
+"q": "9701/22/M/J/18 Q1",
+"add": [
+"Group 2"
+],
+"why": "hand-checked: also tests Group 2 (model 0.81)"
+},
+{
+"key": "chemistry",
+"group": "Paper 2",
+"q": "9701/22/F/M/17 Q1",
+"add": [
+"Atomic Structure"
+],
+"why": "hand-checked: also tests Atomic Structure (model 0.73)"
+},
+{
+"key": "chemistry",
+"group": "Paper 2",
+"q": "9701/23/M/J/26 Q3",
+"add": [
+"Reaction Kinetics"
+],
+"why": "hand-checked: also tests Reaction Kinetics (model 0.77)"
+},
+{
+"key": "chemistry",
+"group": "Paper 2",
+"q": "9701/23/M/J/24 Q2",
+"add": [
+"Chemical Energetics"
+],
+"why": "hand-checked: also tests Chemical Energetics (model 0.71)"
+},
+{
+"key": "chemistry",
+"group": "Paper 2",
+"q": "9701/23/M/J/23 Q1",
+"add": [
+"Atomic Structure"
+],
+"why": "hand-checked: also tests Atomic Structure (model 0.80)"
+},
+{
+"key": "chemistry",
+"group": "Paper 2",
+"q": "9701/22/M/J/17 Q4",
+"add": [
+"An Introduction to AS Level Organic Chemistry"
+],
+"why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.74)"
+},
+{
+"key": "chemistry",
+"group": "Paper 2",
+"q": "9701/22/O/N/22 Q3",
+"add": [
+"An Introduction to AS Level Organic Chemistry"
+],
+"why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.71)"
+},
+{
+"key": "chemistry",
+"group": "Paper 2",
+"q": "9701/21/O/N/17 Q3",
+"add": [
+"An Introduction to AS Level Organic Chemistry"
+],
+"why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.74)"
+},
+{
+"key": "chemistry",
+"group": "Paper 2",
+"q": "9701/22/M/J/26 Q4",
+"add": [
+"Hydroxy Compounds"
+],
+"why": "hand-checked: also tests Hydroxy Compounds (model 0.71)"
+},
+{
+"key": "chemistry",
+"group": "Paper 2",
+"q": "9701/21/O/N/19 Q4",
+"add": [
+"An Introduction to AS Level Organic Chemistry"
+],
+"why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.78)"
+},
+{
+"key": "chemistry",
+"group": "Paper 2",
+"q": "9701/21/M/J/19 Q5",
+"add": [
+"An Introduction to AS Level Organic Chemistry"
+],
+"why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.75)"
+},
+{
+"key": "chemistry",
+"group": "Paper 2",
+"q": "9701/22/M/J/18 Q4",
+"add": [
+"An Introduction to AS Level Organic Chemistry"
+],
+"why": "hand-checked: also tests An Introduction to AS Level Organic Chemistry (model 0.77)"
+},
+{
+"key": "chemistry",
+"group": "Paper 2",
+"q": "9701/23/M/J/18 Q2",
+"add": [
+"Hydrocarbons"
+],
+"why": "hand-checked: also tests Hydrocarbons (model 0.77)"
+},
+{
+"key": "chemistry",
+"group": "Paper 2",
+"q": "9701/21/M/J/18 Q4",
+"add": [
+"Halogen Compounds"
+],
+"why": "hand-checked: also tests Halogen Compounds (model 0.71)"
+},
+{
+"key": "chemistry",
+"group": "Paper 4",
+"q": "9701/42/O/N/21 Q3",
+"add": [
+"Electrochemistry (A Level)"
+],
+"why": "hand-checked: also tests Electrochemistry (A Level) (model 0.78)"
+},
+{
+"key": "chemistry",
+"group": "Paper 4",
+"q": "9701/41/M/J/22 Q6",
+"add": [
+"Analytical Techniques (A Level)"
+],
+"why": "hand-checked: also tests Analytical Techniques (A Level) (model 0.83)"
+},
+{
+"key": "chemistry",
+"group": "Paper 4",
+"q": "9701/41/O/N/19 Q8",
+"add": [
+"Nitrogen Compounds (A Level)"
+],
+"why": "hand-checked: also tests Nitrogen Compounds (A Level) (model 0.70)"
+},
+{
+"key": "chemistry",
+"group": "Paper 4",
+"q": "9701/42/F/M/26 Q3",
+"add": [
+"Equilibria (A Level)"
+],
+"why": "hand-checked: also tests Equilibria (A Level) (model 0.97)"
+},
+{
+"key": "chemistry",
+"group": "Paper 4",
+"q": "9701/41/M/J/24 Q9",
+"add": [
+"Hydrocarbons (A Level)"
+],
+"why": "hand-checked: also tests Hydrocarbons (A Level) (model 0.79)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/11/M/J/26 Q6",
+"add": [
+"Nucleic Acids and Protein Synthesis"
+],
+"why": "hand-checked: also tests Nucleic Acids and Protein Synthesis (model 0.87)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/12/F/M/22 Q2",
+"add": [
+"Transport in Plants"
+],
+"why": "hand-checked: also tests Transport in Plants (model 0.80)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/13/M/J/19 Q3",
+"add": [
+"Cell Membranes and Transport"
+],
+"why": "hand-checked: also tests Cell Membranes and Transport (model 0.74)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/13/M/J/16 Q2",
+"add": [
+"Cell Membranes and Transport"
+],
+"why": "hand-checked: also tests Cell Membranes and Transport (model 0.82)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/12/F/M/26 Q32",
+"add": [
+"Cell Membranes and Transport"
+],
+"why": "hand-checked: also tests Cell Membranes and Transport (model 0.78)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/12/M/J/24 Q27",
+"add": [
+"Biological Molecules"
+],
+"why": "hand-checked: also tests Biological Molecules (model 0.77)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/13/M/J/24 Q27",
+"add": [
+"Cell Structure"
+],
+"why": "hand-checked: also tests Cell Structure (model 0.74)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/11/O/N/21 Q27",
+"add": [
+"Cell Membranes and Transport"
+],
+"why": "hand-checked: also tests Cell Membranes and Transport (model 0.71)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/11/M/J/20 Q27",
+"add": [
+"Biological Molecules"
+],
+"why": "hand-checked: also tests Biological Molecules (model 0.74)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/13/M/J/17 Q25",
+"add": [
+"Cell Membranes and Transport"
+],
+"why": "hand-checked: also tests Cell Membranes and Transport (model 0.73)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/12/M/J/24 Q32",
+"add": [
+"Transport in Mammals"
+],
+"why": "hand-checked: also tests Transport in Mammals (model 0.92)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/12/M/J/23 Q36",
+"add": [
+"Transport in Mammals"
+],
+"why": "hand-checked: also tests Transport in Mammals (model 0.93)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/12/M/J/19 Q34",
+"add": [
+"Transport in Mammals"
+],
+"why": "hand-checked: also tests Transport in Mammals (model 0.75)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/11/M/J/16 Q33",
+"add": [
+"Cell Structure"
+],
+"why": "hand-checked: also tests Cell Structure (model 0.78)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/11/M/J/15 Q33",
+"add": [
+"Transport in Mammals"
+],
+"why": "hand-checked: also tests Transport in Mammals (model 0.77)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/12/O/N/24 Q20",
+"add": [
+"Nucleic Acids and Protein Synthesis"
+],
+"why": "hand-checked: also tests Nucleic Acids and Protein Synthesis (model 0.88)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/13/M/J/23 Q6",
+"add": [
+"Cell Structure"
+],
+"why": "hand-checked: also tests Cell Structure (model 0.88)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/13/M/J/16 Q18",
+"add": [
+"Nucleic Acids and Protein Synthesis"
+],
+"why": "hand-checked: also tests Nucleic Acids and Protein Synthesis (model 0.84)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/13/M/J/22 Q12",
+"add": [
+"Enzymes"
+],
+"why": "hand-checked: also tests Enzymes (model 0.75)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/12/F/M/20 Q5",
+"add": [
+"Cell Structure"
+],
+"why": "hand-checked: also tests Cell Structure (model 0.90)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/11/M/J/17 Q13",
+"add": [
+"Cell Structure"
+],
+"why": "hand-checked: also tests Cell Structure (model 0.70)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/13/M/J/17 Q3",
+"add": [
+"Cell Structure"
+],
+"why": "hand-checked: also tests Cell Structure (model 0.83)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/13/O/N/16 Q18",
+"add": [
+"The Mitotic Cell Cycle"
+],
+"why": "hand-checked: also tests The Mitotic Cell Cycle (model 0.80)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/13/O/N/15 Q11",
+"add": [
+"Biological Molecules"
+],
+"why": "hand-checked: also tests Biological Molecules (model 0.78)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/11/M/J/26 Q4",
+"add": [
+"Cell Structure"
+],
+"why": "hand-checked: also tests Cell Structure (model 0.79)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/12/M/J/26 Q1",
+"add": [
+"Cell Structure"
+],
+"why": "hand-checked: also tests Cell Structure (model 0.83)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/12/O/N/24 Q10",
+"add": [
+"Biological Molecules"
+],
+"why": "hand-checked: also tests Biological Molecules (model 0.73)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/13/M/J/24 Q15",
+"add": [
+"Cell Structure"
+],
+"why": "hand-checked: also tests Cell Structure (model 0.74)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/12/F/M/23 Q10",
+"add": [
+"Biological Molecules"
+],
+"why": "hand-checked: also tests Biological Molecules (model 0.70)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/13/M/J/22 Q17",
+"add": [
+"Biological Molecules"
+],
+"why": "hand-checked: also tests Biological Molecules (model 0.71)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/11/O/N/18 Q34",
+"add": [
+"Transport in Mammals"
+],
+"why": "hand-checked: also tests Transport in Mammals (model 0.79)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/12/M/J/16 Q31",
+"add": [
+"Biological Molecules"
+],
+"why": "hand-checked: also tests Biological Molecules (model 0.73)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/11/M/J/25 Q33",
+"add": [
+"Cell Membranes and Transport"
+],
+"why": "hand-checked: also tests Cell Membranes and Transport (model 0.77)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/12/M/J/24 Q31",
+"add": [
+"Cell Membranes and Transport"
+],
+"why": "hand-checked: also tests Cell Membranes and Transport (model 0.72)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/13/M/J/22 Q35",
+"add": [
+"Gas Exchange"
+],
+"why": "hand-checked: also tests Gas Exchange (model 0.86)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/11/M/J/19 Q36",
+"add": [
+"Gas Exchange"
+],
+"why": "hand-checked: also tests Gas Exchange (model 0.83)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/12/F/M/23 Q39",
+"add": [
+"Cell Structure"
+],
+"why": "hand-checked: also tests Cell Structure (model 0.75)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/12/F/M/17 Q25",
+"add": [
+"Nucleic Acids and Protein Synthesis"
+],
+"why": "hand-checked: also tests Nucleic Acids and Protein Synthesis (model 0.81)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/14/O/N/25 Q32",
+"add": [
+"Transport in Mammals"
+],
+"why": "hand-checked: also tests Transport in Mammals (model 0.85)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/12/F/M/20 Q40",
+"add": [
+"Infectious Diseases"
+],
+"why": "hand-checked: also tests Infectious Diseases (model 0.70)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/12/F/M/18 Q38",
+"add": [
+"Infectious Diseases"
+],
+"why": "hand-checked: also tests Infectious Diseases (model 0.80)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/11/M/J/25 Q13",
+"add": [
+"Enzymes"
+],
+"why": "hand-checked: also tests Enzymes (model 0.83)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/14/M/J/25 Q25",
+"add": [
+"Nucleic Acids and Protein Synthesis"
+],
+"why": "hand-checked: also tests Nucleic Acids and Protein Synthesis (model 0.70)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/12/F/M/24 Q11",
+"add": [
+"Enzymes"
+],
+"why": "hand-checked: also tests Enzymes (model 0.92)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/12/O/N/22 Q12",
+"add": [
+"Enzymes"
+],
+"why": "hand-checked: also tests Enzymes (model 0.78)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/12/M/J/19 Q12",
+"add": [
+"Cell Membranes and Transport"
+],
+"why": "hand-checked: also tests Cell Membranes and Transport (model 0.74)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/12/M/J/18 Q6",
+"add": [
+"Cell Membranes and Transport"
+],
+"why": "hand-checked: also tests Cell Membranes and Transport (model 0.81)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/14/O/N/25 Q11",
+"add": [
+"Biological Molecules"
+],
+"why": "hand-checked: also tests Biological Molecules (model 0.82)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/12/M/J/25 Q12",
+"add": [
+"Cell Structure"
+],
+"why": "hand-checked: also tests Cell Structure (model 0.73)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/13/O/N/24 Q8",
+"add": [
+"Biological Molecules"
+],
+"why": "hand-checked: also tests Biological Molecules (model 0.78)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/12/F/M/23 Q14",
+"add": [
+"Nucleic Acids and Protein Synthesis"
+],
+"why": "hand-checked: also tests Nucleic Acids and Protein Synthesis (model 0.83)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/12/M/J/22 Q11",
+"add": [
+"Biological Molecules"
+],
+"why": "hand-checked: also tests Biological Molecules (model 0.78)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/11/M/J/19 Q7",
+"add": [
+"Biological Molecules"
+],
+"why": "hand-checked: also tests Biological Molecules (model 0.74)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/11/M/J/18 Q12",
+"add": [
+"Biological Molecules"
+],
+"why": "hand-checked: also tests Biological Molecules (model 0.83)"
+},
+{
+"key": "biology",
+"group": "Paper 1",
+"q": "9700/13/O/N/17 Q16",
+"add": [
+"Cell Membranes and Transport"
+],
+"why": "hand-checked: also tests Cell Membranes and Transport (model 0.76)"
+},
+{
+"key": "biology",
+"group": "Paper 2",
+"q": "9700/22/O/N/18 Q4",
+"add": [
+"Infectious Diseases"
+],
+"why": "hand-checked: also tests Infectious Diseases (model 0.74)"
+},
+{
+"key": "biology",
+"group": "Paper 2",
+"q": "9700/22/O/N/15 Q4",
+"add": [
+"Transport in Mammals"
+],
+"why": "hand-checked: also tests Transport in Mammals (model 0.78)"
+},
+{
+"key": "biology",
+"group": "Paper 2",
+"q": "9700/23/O/N/18 Q1",
+"add": [
+"Cell Structure"
+],
+"why": "hand-checked: also tests Cell Structure (model 0.74)"
+},
+{
+"key": "biology",
+"group": "Paper 2",
+"q": "9700/24/M/J/25 Q3",
+"add": [
+"Cell Structure"
+],
+"why": "hand-checked: also tests Cell Structure (model 0.90)"
+},
+{
+"key": "biology",
+"group": "Paper 2",
+"q": "9700/22/O/N/16 Q3",
+"add": [
+"Biological Molecules"
+],
+"why": "hand-checked: also tests Biological Molecules (model 0.76)"
+},
+{
+"key": "biology",
+"group": "Paper 2",
+"q": "9700/22/O/N/23 Q2",
+"add": [
+"Enzymes"
+],
+"why": "hand-checked: also tests Enzymes (model 0.76)"
+},
+{
+"key": "biology",
+"group": "Paper 2",
+"q": "9700/22/F/M/19 Q5",
+"add": [
+"Cell Membranes and Transport"
+],
+"why": "hand-checked: also tests Cell Membranes and Transport (model 0.75)"
+},
+{
+"key": "biology",
+"group": "Paper 2",
+"q": "9700/21/O/N/18 Q2",
+"add": [
+"Enzymes"
+],
+"why": "hand-checked: also tests Enzymes (model 0.90)"
+},
+{
+"key": "biology",
+"group": "Paper 2",
+"q": "9700/23/O/N/25 Q4",
+"add": [
+"Biological Molecules"
+],
+"why": "hand-checked: also tests Biological Molecules (model 0.82)"
+},
+{
+"key": "biology",
+"group": "Paper 2",
+"q": "9700/21/O/N/19 Q6",
+"add": [
+"The Mitotic Cell Cycle"
+],
+"why": "hand-checked: also tests The Mitotic Cell Cycle (model 0.86)"
+},
+{
+"key": "biology",
+"group": "Paper 2",
+"q": "9700/22/M/J/16 Q6",
+"add": [
+"Biological Molecules"
+],
+"why": "hand-checked: also tests Biological Molecules (model 0.82)"
+},
+{
+"key": "biology",
+"group": "Paper 2",
+"q": "9700/23/O/N/22 Q5",
+"add": [
+"Nucleic Acids and Protein Synthesis"
+],
+"why": "hand-checked: also tests Nucleic Acids and Protein Synthesis (model 0.89)"
+},
+{
+"key": "biology",
+"group": "Paper 2",
+"q": "9700/23/O/N/21 Q5",
+"add": [
+"Immunity"
+],
+"why": "hand-checked: also tests Immunity (model 0.79)"
+},
+{
+"key": "biology",
+"group": "Paper 2",
+"q": "9700/21/O/N/24 Q3",
+"add": [
+"Infectious Diseases"
+],
+"why": "hand-checked: also tests Infectious Diseases (model 0.76)"
+},
+{
+"key": "biology",
+"group": "Paper 2",
+"q": "9700/23/O/N/23 Q1",
+"add": [
+"Infectious Diseases"
+],
+"why": "hand-checked: also tests Infectious Diseases (model 0.76)"
+},
+{
+"key": "biology",
+"group": "Paper 2",
+"q": "9700/22/F/M/20 Q5",
+"add": [
+"Infectious Diseases"
+],
+"why": "hand-checked: also tests Infectious Diseases (model 0.78)"
+},
+{
+"key": "biology",
+"group": "Paper 2",
+"q": "9700/23/O/N/16 Q6",
+"add": [
+"Infectious Diseases"
+],
+"why": "hand-checked: also tests Infectious Diseases (model 0.88)"
+},
+{
+"key": "biology",
+"group": "Paper 3",
+"q": "9700/32/M/J/19 Q1",
+"add": [
+"Biological Molecules"
+],
+"why": "hand-checked: also tests Biological Molecules (model 0.83)"
+},
+{
+"key": "biology",
+"group": "Paper 3",
+"q": "9700/35/O/N/25 Q1",
+"add": [
+"Biological Molecules"
+],
+"why": "hand-checked: also tests Biological Molecules (model 0.87)"
+},
+{
+"key": "biology",
+"group": "Paper 3",
+"q": "9700/35/O/N/20 Q1",
+"add": [
+"Biological Molecules"
+],
+"why": "hand-checked: also tests Biological Molecules (model 0.82)"
+},
+{
+"key": "biology",
+"group": "Paper 4",
+"q": "9700/43/M/J/20 Q9",
+"add": [
+"Selection and Evolution"
+],
+"why": "hand-checked: also tests Selection and Evolution (model 0.83)"
+},
+{
+"key": "biology",
+"group": "Paper 4",
+"q": "9700/41/O/N/19 Q6",
+"add": [
+"Selection and Evolution"
+],
+"why": "hand-checked: also tests Selection and Evolution (model 0.77)"
+},
+{
+"key": "biology",
+"group": "Paper 4",
+"q": "9700/42/F/M/18 Q3",
+"add": [
+"Inheritance"
+],
+"why": "hand-checked: also tests Inheritance (model 0.70)"
+},
+{
+"key": "biology",
+"group": "Paper 4",
+"q": "9700/41/M/J/18 Q2",
+"add": [
+"Inheritance"
+],
+"why": "hand-checked: also tests Inheritance (model 0.80)"
+}
+]

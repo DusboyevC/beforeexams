@@ -1,0 +1,2036 @@
+[
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/11/M/J/26 Q4",
+"add": [
+"Forces, density and pressure"
+],
+"why": "hand-checked: also tests Forces, density and pressure (model 0.95)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/13/M/J/26 Q4",
+"add": [
+"Forces, density and pressure"
+],
+"why": "hand-checked: also tests Forces, density and pressure (model 0.88)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/14/O/N/25 Q3",
+"add": [
+"Kinematics"
+],
+"why": "hand-checked: also tests Kinematics (model 0.94)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/12/M/J/25 Q3",
+"add": [
+"Forces, density and pressure"
+],
+"why": "hand-checked: also tests Forces, density and pressure (model 0.77)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/13/M/J/25 Q26",
+"add": [
+"Waves"
+],
+"why": "hand-checked: also tests Waves (model 0.76)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/11/O/N/23 Q17",
+"add": [
+"Work, energy and power"
+],
+"why": "hand-checked: also tests Work, energy and power (model 0.93)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/12/M/J/23 Q4",
+"add": [
+"Forces, density and pressure"
+],
+"why": "hand-checked: also tests Forces, density and pressure (model 0.73)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/11/M/J/22 Q4",
+"add": [
+"Forces, density and pressure"
+],
+"why": "hand-checked: also tests Forces, density and pressure (model 0.77)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/12/F/M/21 Q1",
+"add": [
+"Forces, density and pressure"
+],
+"why": "hand-checked: also tests Forces, density and pressure (model 0.84)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/12/M/J/18 Q15",
+"add": [
+"Forces, density and pressure"
+],
+"why": "hand-checked: also tests Forces, density and pressure (model 0.92)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/13/M/J/18 Q22",
+"add": [
+"Waves"
+],
+"why": "hand-checked: also tests Waves (model 0.75)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/12/F/M/25 Q12",
+"add": [
+"Physical quantities and units"
+],
+"why": "hand-checked: also tests Physical quantities and units (model 0.90)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/12/M/J/23 Q8",
+"add": [
+"Dynamics"
+],
+"why": "hand-checked: also tests Dynamics (model 0.82)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/11/O/N/21 Q16",
+"add": [
+"Work, energy and power"
+],
+"why": "hand-checked: also tests Work, energy and power (model 0.74)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/12/M/J/21 Q16",
+"add": [
+"Work, energy and power"
+],
+"why": "hand-checked: also tests Work, energy and power (model 0.76)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/13/M/J/18 Q14",
+"add": [
+"Work, energy and power"
+],
+"why": "hand-checked: also tests Work, energy and power (model 0.73)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/12/F/M/21 Q9",
+"add": [
+"Dynamics"
+],
+"why": "hand-checked: also tests Dynamics (model 0.74)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/12/M/J/18 Q7",
+"add": [
+"Dynamics"
+],
+"why": "hand-checked: also tests Dynamics (model 0.79)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/11/M/J/26 Q18",
+"add": [
+"Kinematics"
+],
+"why": "hand-checked: also tests Kinematics (model 0.72)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/13/M/J/26 Q17",
+"add": [
+"Dynamics"
+],
+"why": "hand-checked: also tests Dynamics (model 0.75)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/13/M/J/24 Q18",
+"add": [
+"Dynamics"
+],
+"why": "hand-checked: also tests Dynamics (model 0.80)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/12/M/J/23 Q17",
+"add": [
+"Dynamics"
+],
+"why": "hand-checked: also tests Dynamics (model 0.74)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/13/M/J/23 Q17",
+"add": [
+"Kinematics"
+],
+"why": "hand-checked: also tests Kinematics (model 0.94)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/11/O/N/21 Q18",
+"add": [
+"Dynamics"
+],
+"why": "hand-checked: also tests Dynamics (model 0.75)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/11/M/J/21 Q18",
+"add": [
+"Forces, density and pressure"
+],
+"why": "hand-checked: also tests Forces, density and pressure (model 0.74)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/11/O/N/20 Q8",
+"add": [
+"Kinematics"
+],
+"why": "hand-checked: also tests Kinematics (model 0.73)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/12/O/N/18 Q16",
+"add": [
+"Forces, density and pressure"
+],
+"why": "hand-checked: also tests Forces, density and pressure (model 0.71)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/13/O/N/18 Q17",
+"add": [
+"Dynamics"
+],
+"why": "hand-checked: also tests Dynamics (model 0.73)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/13/O/N/17 Q17",
+"add": [
+"Forces, density and pressure"
+],
+"why": "hand-checked: also tests Forces, density and pressure (model 0.74)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/12/M/J/17 Q16",
+"add": [
+"Kinematics"
+],
+"why": "hand-checked: also tests Kinematics (model 0.85)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/11/O/N/21 Q33",
+"add": [
+"Electricity"
+],
+"why": "hand-checked: also tests Electricity (model 0.77)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/12/M/J/18 Q37",
+"add": [
+"Electricity"
+],
+"why": "hand-checked: also tests Electricity (model 0.91)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/11/M/J/26 Q11",
+"add": [
+"Forces, density and pressure"
+],
+"why": "hand-checked: also tests Forces, density and pressure (model 0.76)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/11/M/J/24 Q9",
+"add": [
+"Kinematics"
+],
+"why": "hand-checked: also tests Kinematics (model 0.86)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/13/M/J/24 Q8",
+"add": [
+"Kinematics"
+],
+"why": "hand-checked: also tests Kinematics (model 0.74)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/11/O/N/22 Q9",
+"add": [
+"Kinematics"
+],
+"why": "hand-checked: also tests Kinematics (model 0.80)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/13/O/N/20 Q9",
+"add": [
+"Kinematics"
+],
+"why": "hand-checked: also tests Kinematics (model 0.71)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/11/O/N/19 Q6",
+"add": [
+"Kinematics"
+],
+"why": "hand-checked: also tests Kinematics (model 0.78)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/13/M/J/18 Q8",
+"add": [
+"Kinematics"
+],
+"why": "hand-checked: also tests Kinematics (model 0.77)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/11/M/J/17 Q7",
+"add": [
+"Kinematics"
+],
+"why": "hand-checked: also tests Kinematics (model 0.71)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/11/M/J/17 Q8",
+"add": [
+"Kinematics"
+],
+"why": "hand-checked: also tests Kinematics (model 0.89)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/11/O/N/16 Q12",
+"add": [
+"Forces, density and pressure"
+],
+"why": "hand-checked: also tests Forces, density and pressure (model 0.81)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/12/O/N/16 Q13",
+"add": [
+"Kinematics"
+],
+"why": "hand-checked: also tests Kinematics (model 0.86)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/12/O/N/15 Q10",
+"add": [
+"Kinematics"
+],
+"why": "hand-checked: also tests Kinematics (model 0.75)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/11/M/J/15 Q13",
+"add": [
+"Forces, density and pressure"
+],
+"why": "hand-checked: also tests Forces, density and pressure (model 0.72)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/12/M/J/15 Q10",
+"add": [
+"Kinematics"
+],
+"why": "hand-checked: also tests Kinematics (model 0.71)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/12/F/M/24 Q19",
+"add": [
+"Work, energy and power"
+],
+"why": "hand-checked: also tests Work, energy and power (model 0.77)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/13/O/N/23 Q30",
+"add": [
+"Particle physics"
+],
+"why": "hand-checked: also tests Particle physics (model 0.87)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/12/M/J/22 Q32",
+"add": [
+"D.C. circuits"
+],
+"why": "hand-checked: also tests D.C. circuits (model 0.86)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/12/O/N/20 Q35",
+"add": [
+"D.C. circuits"
+],
+"why": "hand-checked: also tests D.C. circuits (model 0.86)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/13/M/J/19 Q32",
+"add": [
+"Physical quantities and units"
+],
+"why": "hand-checked: also tests Physical quantities and units (model 0.81)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/11/O/N/19 Q22",
+"add": [
+"Waves"
+],
+"why": "hand-checked: also tests Waves (model 0.80)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/11/O/N/17 Q5",
+"add": [
+"Physical quantities and units"
+],
+"why": "hand-checked: also tests Physical quantities and units (model 0.71)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/13/M/J/15 Q27",
+"add": [
+"Waves"
+],
+"why": "hand-checked: also tests Waves (model 0.70)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/12/M/J/22 Q13",
+"add": [
+"Forces, density and pressure"
+],
+"why": "hand-checked: also tests Forces, density and pressure (model 0.72)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/13/M/J/18 Q5",
+"add": [
+"Physical quantities and units"
+],
+"why": "hand-checked: also tests Physical quantities and units (model 0.84)"
+},
+{
+"key": "physics",
+"group": "Paper 1",
+"q": "9702/11/M/J/17 Q21",
+"add": [
+"Work, energy and power"
+],
+"why": "hand-checked: also tests Work, energy and power (model 0.77)"
+},
+{
+"key": "physics",
+"group": "Paper 2",
+"q": "9702/22/O/N/24 Q1",
+"add": [
+"Forces, density and pressure"
+],
+"why": "hand-checked: also tests Forces, density and pressure (model 0.89)"
+},
+{
+"key": "physics",
+"group": "Paper 2",
+"q": "9702/21/O/N/23 Q1",
+"add": [
+"Forces, density and pressure"
+],
+"why": "hand-checked: also tests Forces, density and pressure (model 0.78)"
+},
+{
+"key": "physics",
+"group": "Paper 2",
+"q": "9702/23/M/J/21 Q3",
+"add": [
+"Deformation of solids"
+],
+"why": "hand-checked: also tests Deformation of solids (model 0.81)"
+},
+{
+"key": "physics",
+"group": "Paper 2",
+"q": "9702/21/O/N/20 Q2",
+"add": [
+"Kinematics"
+],
+"why": "hand-checked: also tests Kinematics (model 0.73)"
+},
+{
+"key": "physics",
+"group": "Paper 2",
+"q": "9702/23/M/J/19 Q2",
+"add": [
+"Kinematics"
+],
+"why": "hand-checked: also tests Kinematics (model 0.78)"
+},
+{
+"key": "physics",
+"group": "Paper 2",
+"q": "9702/23/M/J/21 Q2",
+"add": [
+"Dynamics"
+],
+"why": "hand-checked: also tests Dynamics (model 0.72)"
+},
+{
+"key": "physics",
+"group": "Paper 2",
+"q": "9702/22/F/M/22 Q6",
+"add": [
+"D.C. circuits"
+],
+"why": "hand-checked: also tests D.C. circuits (model 0.91)"
+},
+{
+"key": "physics",
+"group": "Paper 2",
+"q": "9702/22/O/N/18 Q6",
+"add": [
+"D.C. circuits"
+],
+"why": "hand-checked: also tests D.C. circuits (model 0.94)"
+},
+{
+"key": "physics",
+"group": "Paper 2",
+"q": "9702/23/O/N/22 Q2",
+"add": [
+"Kinematics"
+],
+"why": "hand-checked: also tests Kinematics (model 0.82)"
+},
+{
+"key": "physics",
+"group": "Paper 2",
+"q": "9702/23/M/J/22 Q3",
+"add": [
+"Kinematics"
+],
+"why": "hand-checked: also tests Kinematics (model 0.72)"
+},
+{
+"key": "physics",
+"group": "Paper 2",
+"q": "9702/23/M/J/22 Q3",
+"add": [
+"Work, energy and power"
+],
+"why": "hand-checked: also tests Work, energy and power (model 0.75)"
+},
+{
+"key": "physics",
+"group": "Paper 2",
+"q": "9702/22/F/M/17 Q2",
+"add": [
+"Deformation of solids"
+],
+"why": "hand-checked: also tests Deformation of solids (model 0.79)"
+},
+{
+"key": "physics",
+"group": "Paper 2",
+"q": "9702/22/F/M/24 Q7",
+"add": [
+"Electricity"
+],
+"why": "hand-checked: also tests Electricity (model 0.78)"
+},
+{
+"key": "physics",
+"group": "Paper 2",
+"q": "9702/21/O/N/16 Q6",
+"add": [
+"Electricity"
+],
+"why": "hand-checked: also tests Electricity (model 0.87)"
+},
+{
+"key": "physics",
+"group": "Paper 2",
+"q": "9702/22/O/N/20 Q3",
+"add": [
+"Work, energy and power"
+],
+"why": "hand-checked: also tests Work, energy and power (model 0.84)"
+},
+{
+"key": "physics",
+"group": "Paper 2",
+"q": "9702/22/O/N/15 Q3",
+"add": [
+"Dynamics"
+],
+"why": "hand-checked: also tests Dynamics (model 0.72)"
+},
+{
+"key": "physics",
+"group": "Paper 2",
+"q": "9702/21/O/N/25 Q4",
+"add": [
+"Waves"
+],
+"why": "hand-checked: also tests Waves (model 0.80)"
+},
+{
+"key": "physics",
+"group": "Paper 2",
+"q": "9702/22/F/M/23 Q5",
+"add": [
+"Waves"
+],
+"why": "hand-checked: also tests Waves (model 0.81)"
+},
+{
+"key": "physics",
+"group": "Paper 2",
+"q": "9702/23/O/N/20 Q5",
+"add": [
+"Waves"
+],
+"why": "hand-checked: also tests Waves (model 0.89)"
+},
+{
+"key": "physics",
+"group": "Paper 2",
+"q": "9702/23/O/N/18 Q4",
+"add": [
+"Waves"
+],
+"why": "hand-checked: also tests Waves (model 0.81)"
+},
+{
+"key": "physics",
+"group": "Paper 2",
+"q": "9702/22/M/J/18 Q4",
+"add": [
+"Waves"
+],
+"why": "hand-checked: also tests Waves (model 0.94)"
+},
+{
+"key": "physics",
+"group": "Paper 2",
+"q": "9702/22/F/M/18 Q4",
+"add": [
+"Waves"
+],
+"why": "hand-checked: also tests Waves (model 0.76)"
+},
+{
+"key": "physics",
+"group": "Paper 2",
+"q": "9702/21/O/N/17 Q3",
+"add": [
+"Waves"
+],
+"why": "hand-checked: also tests Waves (model 0.91)"
+},
+{
+"key": "physics",
+"group": "Paper 3",
+"q": "9702/31/M/J/24 Q1",
+"add": [
+"Electricity"
+],
+"why": "hand-checked: also tests Electricity (model 0.78)"
+},
+{
+"key": "physics",
+"group": "Paper 3",
+"q": "9702/35/M/J/23 Q1",
+"add": [
+"Electricity"
+],
+"why": "hand-checked: also tests Electricity (model 0.73)"
+},
+{
+"key": "physics",
+"group": "Paper 3",
+"q": "9702/31/M/J/17 Q1",
+"add": [
+"Electricity"
+],
+"why": "hand-checked: also tests Electricity (model 0.82)"
+},
+{
+"key": "physics",
+"group": "Paper 3",
+"q": "9702/35/O/N/15 Q1",
+"add": [
+"Electricity"
+],
+"why": "hand-checked: also tests Electricity (model 0.73)"
+},
+{
+"key": "physics",
+"group": "Paper 3",
+"q": "9702/33/O/N/24 Q1",
+"add": [
+"D.C. circuits"
+],
+"why": "hand-checked: also tests D.C. circuits (model 0.89)"
+},
+{
+"key": "physics",
+"group": "Paper 3",
+"q": "9702/31/O/N/16 Q2",
+"add": [
+"D.C. circuits"
+],
+"why": "hand-checked: also tests D.C. circuits (model 0.70)"
+},
+{
+"key": "physics",
+"group": "Paper 3",
+"q": "9702/33/F/M/17 Q2",
+"add": [
+"Forces, density and pressure"
+],
+"why": "hand-checked: also tests Forces, density and pressure (model 0.76)"
+},
+{
+"key": "physics",
+"group": "Paper 4",
+"q": "9702/41/M/J/18 Q5",
+"add": [
+"Communication"
+],
+"why": "hand-checked: also tests Communication (model 0.74)"
+},
+{
+"key": "physics",
+"group": "Paper 4",
+"q": "9702/41/M/J/24 Q3",
+"add": [
+"Thermodynamics"
+],
+"why": "hand-checked: also tests Thermodynamics (model 0.77)"
+},
+{
+"key": "physics",
+"group": "Paper 4",
+"q": "9702/42/F/M/23 Q2",
+"add": [
+"Thermodynamics"
+],
+"why": "hand-checked: also tests Thermodynamics (model 0.71)"
+},
+{
+"key": "physics",
+"group": "Paper 4",
+"q": "9702/41/M/J/21 Q2",
+"add": [
+"Thermodynamics"
+],
+"why": "hand-checked: also tests Thermodynamics (model 0.81)"
+},
+{
+"key": "physics",
+"group": "Paper 4",
+"q": "9702/41/O/N/16 Q2",
+"add": [
+"Thermodynamics"
+],
+"why": "hand-checked: also tests Thermodynamics (model 0.89)"
+},
+{
+"key": "physics",
+"group": "Paper 4",
+"q": "9702/42/M/J/22 Q3",
+"add": [
+"Thermodynamics"
+],
+"why": "hand-checked: also tests Thermodynamics (model 0.76)"
+},
+{
+"key": "physics",
+"group": "Paper 4",
+"q": "9702/42/M/J/26 Q3",
+"add": [
+"Ideal gases"
+],
+"why": "hand-checked: also tests Ideal gases (model 0.76)"
+},
+{
+"key": "physics",
+"group": "Paper 4",
+"q": "9702/42/M/J/26 Q3",
+"add": [
+"Temperature"
+],
+"why": "hand-checked: also tests Temperature (model 0.72)"
+},
+{
+"key": "physics",
+"group": "Paper 4",
+"q": "9702/42/F/M/26 Q4",
+"add": [
+"Ideal gases"
+],
+"why": "hand-checked: also tests Ideal gases (model 0.88)"
+},
+{
+"key": "physics",
+"group": "Paper 4",
+"q": "9702/42/F/M/24 Q2",
+"add": [
+"Ideal gases"
+],
+"why": "hand-checked: also tests Ideal gases (model 0.85)"
+},
+{
+"key": "physics",
+"group": "Paper 4",
+"q": "9702/41/O/N/23 Q2",
+"add": [
+"Temperature"
+],
+"why": "hand-checked: also tests Temperature (model 0.80)"
+},
+{
+"key": "physics",
+"group": "Paper 4",
+"q": "9702/41/M/J/23 Q4",
+"add": [
+"Ideal gases"
+],
+"why": "hand-checked: also tests Ideal gases (model 0.90)"
+},
+{
+"key": "physics",
+"group": "Paper 4",
+"q": "9702/41/O/N/18 Q2",
+"add": [
+"Ideal gases"
+],
+"why": "hand-checked: also tests Ideal gases (model 0.86)"
+},
+{
+"key": "physics",
+"group": "Paper 4",
+"q": "9702/42/F/M/17 Q2",
+"add": [
+"Ideal gases"
+],
+"why": "hand-checked: also tests Ideal gases (model 0.92)"
+},
+{
+"key": "physics",
+"group": "Paper 5",
+"q": "9702/51/M/J/25 Q2",
+"add": [
+"Electricity"
+],
+"why": "hand-checked: also tests Electricity (model 0.73)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/12/F/M/26 Q3",
+"add": [
+"Functions"
+],
+"why": "hand-checked: also tests Functions (model 0.72)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/12/M/J/23 Q8",
+"add": [
+"Trigonometry"
+],
+"why": "hand-checked: also tests Trigonometry (model 0.79)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/13/M/J/22 Q4",
+"add": [
+"Quadratics"
+],
+"why": "hand-checked: also tests Quadratics (model 0.76)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/13/M/J/19 Q1",
+"add": [
+"Quadratics"
+],
+"why": "hand-checked: also tests Quadratics (model 0.72)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/12/O/N/18 Q4",
+"add": [
+"Trigonometry"
+],
+"why": "hand-checked: also tests Trigonometry (model 0.84)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/12/M/J/16 Q11",
+"add": [
+"Quadratics"
+],
+"why": "hand-checked: also tests Quadratics (model 0.76)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/12/M/J/15 Q11",
+"add": [
+"Quadratics"
+],
+"why": "hand-checked: also tests Quadratics (model 0.71)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/13/M/J/25 Q7",
+"add": [
+"Differentiation"
+],
+"why": "hand-checked: also tests Differentiation (model 0.80)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/13/O/N/23 Q11",
+"add": [
+"Differentiation"
+],
+"why": "hand-checked: also tests Differentiation (model 0.74)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/11/O/N/22 Q2",
+"add": [
+"Differentiation"
+],
+"why": "hand-checked: also tests Differentiation (model 0.73)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/13/O/N/20 Q2",
+"add": [
+"Differentiation"
+],
+"why": "hand-checked: also tests Differentiation (model 0.83)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/11/O/N/19 Q9",
+"add": [
+"Differentiation"
+],
+"why": "hand-checked: also tests Differentiation (model 0.95)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/11/M/J/19 Q11",
+"add": [
+"Differentiation"
+],
+"why": "hand-checked: also tests Differentiation (model 0.86)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/13/O/N/18 Q8",
+"add": [
+"Differentiation"
+],
+"why": "hand-checked: also tests Differentiation (model 0.77)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/11/O/N/16 Q10",
+"add": [
+"Differentiation"
+],
+"why": "hand-checked: also tests Differentiation (model 0.80)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/12/O/N/16 Q1",
+"add": [
+"Differentiation"
+],
+"why": "hand-checked: also tests Differentiation (model 0.89)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/13/M/J/16 Q3",
+"add": [
+"Differentiation"
+],
+"why": "hand-checked: also tests Differentiation (model 0.80)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/11/M/J/23 Q11",
+"add": [
+"Integration"
+],
+"why": "hand-checked: also tests Integration (model 0.82)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/12/F/M/23 Q10",
+"add": [
+"Integration"
+],
+"why": "hand-checked: also tests Integration (model 0.89)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/13/M/J/21 Q2",
+"add": [
+"Functions"
+],
+"why": "hand-checked: also tests Functions (model 0.70)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/12/F/M/21 Q6",
+"add": [
+"Integration"
+],
+"why": "hand-checked: also tests Integration (model 0.81)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/13/M/J/20 Q11",
+"add": [
+"Integration"
+],
+"why": "hand-checked: also tests Integration (model 0.95)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/12/F/M/20 Q1",
+"add": [
+"Functions"
+],
+"why": "hand-checked: also tests Functions (model 0.83)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/12/F/M/20 Q10",
+"add": [
+"Integration"
+],
+"why": "hand-checked: also tests Integration (model 0.72)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/11/O/N/19 Q2",
+"add": [
+"Functions"
+],
+"why": "hand-checked: also tests Functions (model 0.73)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/13/O/N/19 Q8",
+"add": [
+"Functions"
+],
+"why": "hand-checked: also tests Functions (model 0.84)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/13/O/N/15 Q3",
+"add": [
+"Functions"
+],
+"why": "hand-checked: also tests Functions (model 0.77)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/13/O/N/15 Q9",
+"add": [
+"Integration"
+],
+"why": "hand-checked: also tests Integration (model 0.75)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/13/M/J/15 Q10",
+"add": [
+"Integration"
+],
+"why": "hand-checked: also tests Integration (model 0.90)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/13/M/J/19 Q9",
+"add": [
+"Functions"
+],
+"why": "hand-checked: also tests Functions (model 0.77)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/11/M/J/15 Q8",
+"add": [
+"Functions"
+],
+"why": "hand-checked: also tests Functions (model 0.76)"
+},
+{
+"key": "maths",
+"group": "Paper 1",
+"q": "9709/11/O/N/25 Q10",
+"add": [
+"Quadratics"
+],
+"why": "hand-checked: also tests Quadratics (model 0.70)"
+},
+{
+"key": "maths",
+"group": "Paper 2",
+"q": "9709/21/O/N/25 Q3",
+"add": [
+"Trigonometry"
+],
+"why": "hand-checked: also tests Trigonometry (model 0.80) [model suggested Logarithmic and exponential functions]"
+},
+{
+"key": "maths",
+"group": "Paper 2",
+"q": "9709/22/M/J/16 Q3",
+"add": [
+"Trigonometry"
+],
+"why": "hand-checked: also tests Trigonometry (model 0.82) [model suggested Logarithmic and exponential functions]"
+},
+{
+"key": "maths",
+"group": "Paper 2",
+"q": "9709/21/O/N/24 Q3",
+"add": [
+"Trigonometry"
+],
+"why": "hand-checked: also tests Trigonometry (model 0.76)"
+},
+{
+"key": "maths",
+"group": "Paper 2",
+"q": "9709/21/M/J/26 Q7",
+"add": [
+"Differentiation"
+],
+"why": "hand-checked: also tests Differentiation (model 0.73)"
+},
+{
+"key": "maths",
+"group": "Paper 2",
+"q": "9709/22/F/M/25 Q2",
+"add": [
+"Differentiation"
+],
+"why": "hand-checked: also tests Differentiation (model 0.94)"
+},
+{
+"key": "maths",
+"group": "Paper 2",
+"q": "9709/22/O/N/24 Q2",
+"add": [
+"Integration"
+],
+"why": "hand-checked: also tests Integration (model 0.97)"
+},
+{
+"key": "maths",
+"group": "Paper 3",
+"q": "9709/32/M/J/25 Q10",
+"add": [
+"Integration"
+],
+"why": "hand-checked: also tests Integration (model 0.73)"
+},
+{
+"key": "maths",
+"group": "Paper 3",
+"q": "9709/32/F/M/25 Q10",
+"add": [
+"Integration"
+],
+"why": "hand-checked: also tests Integration (model 0.72)"
+},
+{
+"key": "maths",
+"group": "Paper 3",
+"q": "9709/32/O/N/22 Q10",
+"add": [
+"Integration"
+],
+"why": "hand-checked: also tests Integration (model 0.72)"
+},
+{
+"key": "maths",
+"group": "Paper 3",
+"q": "9709/31/O/N/25 Q1",
+"add": [
+"Logarithmic and exponential functions"
+],
+"why": "hand-checked: also tests Logarithmic and exponential functions (model 0.96)"
+},
+{
+"key": "maths",
+"group": "Paper 3",
+"q": "9709/31/O/N/17 Q9",
+"add": [
+"Differentiation"
+],
+"why": "hand-checked: also tests Differentiation (model 0.73)"
+},
+{
+"key": "maths",
+"group": "Paper 3",
+"q": "9709/35/M/J/26 Q6",
+"add": [
+"Differentiation"
+],
+"why": "hand-checked: also tests Differentiation (model 0.89)"
+},
+{
+"key": "maths",
+"group": "Paper 3",
+"q": "9709/31/O/N/18 Q5",
+"add": [
+"Differentiation"
+],
+"why": "hand-checked: also tests Differentiation (model 0.77)"
+},
+{
+"key": "maths",
+"group": "Paper 3",
+"q": "9709/32/M/J/18 Q3",
+"add": [
+"Differentiation"
+],
+"why": "hand-checked: also tests Differentiation (model 0.78)"
+},
+{
+"key": "maths",
+"group": "Paper 3",
+"q": "9709/32/O/N/24 Q11",
+"add": [
+"Integration"
+],
+"why": "hand-checked: also tests Integration (model 0.70)"
+},
+{
+"key": "maths",
+"group": "Paper 3",
+"q": "9709/32/O/N/20 Q5",
+"add": [
+"Integration"
+],
+"why": "hand-checked: also tests Integration (model 0.83)"
+},
+{
+"key": "maths",
+"group": "Paper 3",
+"q": "9709/33/O/N/15 Q4",
+"add": [
+"Numerical solution of equations"
+],
+"why": "hand-checked: also tests Numerical solution of equations (model 0.98)"
+},
+{
+"key": "maths",
+"group": "Paper 3",
+"q": "9709/32/M/J/17 Q10",
+"add": [
+"Integration"
+],
+"why": "hand-checked: also tests Integration (model 0.70)"
+},
+{
+"key": "maths",
+"group": "Paper 3",
+"q": "9709/33/M/J/16 Q6",
+"add": [
+"Differentiation"
+],
+"why": "hand-checked: also tests Differentiation (model 0.71)"
+},
+{
+"key": "maths",
+"group": "Paper 4",
+"q": "9709/43/M/J/24 Q2",
+"add": [
+"Newton's laws of motion"
+],
+"why": "hand-checked: also tests Newton's laws of motion (model 0.72)"
+},
+{
+"key": "maths",
+"group": "Paper 4",
+"q": "9709/42/O/N/22 Q2",
+"add": [
+"Newton's laws of motion"
+],
+"why": "hand-checked: also tests Newton's laws of motion (model 0.73)"
+},
+{
+"key": "maths",
+"group": "Paper 4",
+"q": "9709/42/F/M/20 Q2",
+"add": [
+"Newton's laws of motion"
+],
+"why": "hand-checked: also tests Newton's laws of motion (model 0.72)"
+},
+{
+"key": "maths",
+"group": "Paper 4",
+"q": "9709/41/M/J/19 Q4",
+"add": [
+"Newton's laws of motion"
+],
+"why": "hand-checked: also tests Newton's laws of motion (model 0.72)"
+},
+{
+"key": "maths",
+"group": "Paper 4",
+"q": "9709/41/M/J/25 Q1",
+"add": [
+"Forces and equilibrium"
+],
+"why": "hand-checked: also tests Forces and equilibrium (model 0.71)"
+},
+{
+"key": "maths",
+"group": "Paper 4",
+"q": "9709/42/F/M/25 Q6",
+"add": [
+"Forces and equilibrium"
+],
+"why": "hand-checked: also tests Forces and equilibrium (model 0.82)"
+},
+{
+"key": "maths",
+"group": "Paper 4",
+"q": "9709/42/F/M/23 Q4",
+"add": [
+"Energy, work and power"
+],
+"why": "hand-checked: also tests Energy, work and power (model 0.76)"
+},
+{
+"key": "maths",
+"group": "Paper 4",
+"q": "9709/42/F/M/23 Q6",
+"add": [
+"Forces and equilibrium"
+],
+"why": "hand-checked: also tests Forces and equilibrium (model 0.73)"
+},
+{
+"key": "maths",
+"group": "Paper 4",
+"q": "9709/43/O/N/18 Q2",
+"add": [
+"Forces and equilibrium"
+],
+"why": "hand-checked: also tests Forces and equilibrium (model 0.75)"
+},
+{
+"key": "maths",
+"group": "Mechanics 2",
+"q": "9709/52/F/M/19 Q4",
+"add": [
+"Uniform Motion in a Circle (Mechanics 2)"
+],
+"why": "hand-checked: also tests Uniform Motion in a Circle (Mechanics 2) (model 0.74)"
+},
+{
+"key": "maths",
+"group": "Paper 5",
+"q": "9709/52/O/N/25 Q1",
+"add": [
+"Discrete random variables"
+],
+"why": "hand-checked: also tests Discrete random variables (model 0.76)"
+},
+{
+"key": "maths",
+"group": "Paper 5",
+"q": "9709/52/O/N/22 Q3",
+"add": [
+"Discrete random variables"
+],
+"why": "hand-checked: also tests Discrete random variables (model 0.73)"
+},
+{
+"key": "maths",
+"group": "Paper 5",
+"q": "9709/52/F/M/21 Q1",
+"add": [
+"Discrete random variables"
+],
+"why": "hand-checked: also tests Discrete random variables (model 0.76)"
+},
+{
+"key": "maths",
+"group": "Paper 5",
+"q": "9709/62/O/N/17 Q4",
+"add": [
+"Discrete random variables"
+],
+"why": "hand-checked: also tests Discrete random variables (model 0.71)"
+},
+{
+"key": "maths",
+"group": "Paper 5",
+"q": "9709/62/F/M/16 Q2",
+"add": [
+"Discrete random variables"
+],
+"why": "hand-checked: also tests Discrete random variables (model 0.80)"
+},
+{
+"key": "maths",
+"group": "Paper 5",
+"q": "9709/63/M/J/15 Q4",
+"add": [
+"Discrete random variables"
+],
+"why": "hand-checked: also tests Discrete random variables (model 0.72)"
+},
+{
+"key": "maths",
+"group": "Paper 5",
+"q": "9709/52/O/N/25 Q2",
+"add": [
+"Probability"
+],
+"why": "hand-checked: also tests Probability (model 0.70)"
+},
+{
+"key": "maths",
+"group": "Paper 5",
+"q": "9709/53/O/N/25 Q4",
+"add": [
+"Probability"
+],
+"why": "hand-checked: also tests Probability (model 0.72)"
+},
+{
+"key": "maths",
+"group": "Paper 5",
+"q": "9709/53/O/N/24 Q2",
+"add": [
+"Probability"
+],
+"why": "hand-checked: also tests Probability (model 0.76)"
+},
+{
+"key": "maths",
+"group": "Paper 5",
+"q": "9709/52/M/J/24 Q1",
+"add": [
+"Probability"
+],
+"why": "hand-checked: also tests Probability (model 0.71)"
+},
+{
+"key": "maths",
+"group": "Paper 5",
+"q": "9709/52/M/J/23 Q4",
+"add": [
+"Probability"
+],
+"why": "hand-checked: also tests Probability (model 0.84)"
+},
+{
+"key": "maths",
+"group": "Paper 5",
+"q": "9709/61/O/N/19 Q2",
+"add": [
+"The normal distribution"
+],
+"why": "hand-checked: also tests The normal distribution (model 0.81)"
+},
+{
+"key": "maths",
+"group": "Paper 5",
+"q": "9709/62/O/N/19 Q5",
+"add": [
+"Probability"
+],
+"why": "hand-checked: also tests Probability (model 0.72)"
+},
+{
+"key": "maths",
+"group": "Paper 5",
+"q": "9709/61/O/N/18 Q5",
+"add": [
+"The normal distribution"
+],
+"why": "hand-checked: also tests The normal distribution (model 0.80)"
+},
+{
+"key": "maths",
+"group": "Paper 5",
+"q": "9709/62/O/N/18 Q6",
+"add": [
+"Probability"
+],
+"why": "hand-checked: also tests Probability (model 0.75)"
+},
+{
+"key": "maths",
+"group": "Paper 5",
+"q": "9709/62/F/M/18 Q8",
+"add": [
+"The normal distribution"
+],
+"why": "hand-checked: also tests The normal distribution (model 0.71)"
+},
+{
+"key": "maths",
+"group": "Paper 5",
+"q": "9709/62/O/N/15 Q3",
+"add": [
+"Probability"
+],
+"why": "hand-checked: also tests Probability (model 0.73)"
+},
+{
+"key": "maths",
+"group": "Paper 6",
+"q": "9709/62/F/M/23 Q4",
+"add": [
+"The Poisson distribution"
+],
+"why": "hand-checked: also tests The Poisson distribution (model 0.72)"
+},
+{
+"key": "maths",
+"group": "Paper 6",
+"q": "9709/72/M/J/19 Q3",
+"add": [
+"Sampling and estimation"
+],
+"why": "hand-checked: also tests Sampling and estimation (model 0.81)"
+},
+{
+"key": "cs",
+"group": "Paper 1",
+"q": "9608/11/O/N/21 Q8",
+"add": [
+"Information representation"
+],
+"why": "hand-checked: also tests Information representation (model 0.74)"
+},
+{
+"key": "cs",
+"group": "Paper 2",
+"q": "9618/23/M/J/26 Q7",
+"add": [
+"Programming"
+],
+"why": "hand-checked: also tests Programming (model 0.78)"
+},
+{
+"key": "cs",
+"group": "Paper 2",
+"q": "9618/23/O/N/25 Q7",
+"add": [
+"Computational thinking and problem-solving"
+],
+"why": "hand-checked: also tests Computational thinking and problem-solving (model 0.87)"
+},
+{
+"key": "cs",
+"group": "Paper 2",
+"q": "9618/22/M/J/25 Q2",
+"add": [
+"Programming"
+],
+"why": "hand-checked: also tests Programming (model 0.76)"
+},
+{
+"key": "cs",
+"group": "Paper 2",
+"q": "9618/21/M/J/23 Q3",
+"add": [
+"Programming"
+],
+"why": "hand-checked: also tests Programming (model 0.81)"
+},
+{
+"key": "cs",
+"group": "Paper 2",
+"q": "9618/23/O/N/22 Q2",
+"add": [
+"Software development"
+],
+"why": "hand-checked: also tests Software development (model 0.77)"
+},
+{
+"key": "cs",
+"group": "Paper 2",
+"q": "9608/23/O/N/19 Q1",
+"add": [
+"Programming"
+],
+"why": "hand-checked: also tests Programming (model 0.77)"
+},
+{
+"key": "cs",
+"group": "Paper 2",
+"q": "9608/21/M/J/19 Q2",
+"add": [
+"Software development"
+],
+"why": "hand-checked: also tests Software development (model 0.71)"
+},
+{
+"key": "cs",
+"group": "Paper 2",
+"q": "9608/23/M/J/16 Q2",
+"add": [
+"Programming"
+],
+"why": "hand-checked: also tests Programming (model 0.87)"
+},
+{
+"key": "cs",
+"group": "Paper 2",
+"q": "9608/21/O/N/15 Q2",
+"add": [
+"Software development"
+],
+"why": "hand-checked: also tests Software development (model 0.77)"
+},
+{
+"key": "cs",
+"group": "Paper 2",
+"q": "9618/23/M/J/25 Q5",
+"add": [
+"Data types and structures"
+],
+"why": "hand-checked: also tests Data types and structures (model 0.81)"
+},
+{
+"key": "cs",
+"group": "Paper 2",
+"q": "9618/22/O/N/23 Q7",
+"add": [
+"Data types and structures"
+],
+"why": "hand-checked: also tests Data types and structures (model 0.78)"
+},
+{
+"key": "cs",
+"group": "Paper 2",
+"q": "9618/23/M/J/23 Q2",
+"add": [
+"Data types and structures"
+],
+"why": "hand-checked: also tests Data types and structures (model 0.72)"
+},
+{
+"key": "cs",
+"group": "Paper 2",
+"q": "9618/21/M/J/22 Q2",
+"add": [
+"Algorithm design and problem-solving"
+],
+"why": "hand-checked: also tests Algorithm design and problem-solving (model 0.81)"
+},
+{
+"key": "cs",
+"group": "Paper 2",
+"q": "9608/23/M/J/19 Q4",
+"add": [
+"Algorithm design and problem-solving"
+],
+"why": "hand-checked: also tests Algorithm design and problem-solving (model 0.71)"
+},
+{
+"key": "cs",
+"group": "Paper 2",
+"q": "9608/21/O/N/15 Q3",
+"add": [
+"Algorithm design and problem-solving"
+],
+"why": "hand-checked: also tests Algorithm design and problem-solving (model 0.72)"
+},
+{
+"key": "cs",
+"group": "Paper 2",
+"q": "9608/21/O/N/15 Q7",
+"add": [
+"Data types and structures"
+],
+"why": "hand-checked: also tests Data types and structures (model 0.81)"
+},
+{
+"key": "cs",
+"group": "Paper 2",
+"q": "9608/22/O/N/15 Q2",
+"add": [
+"Algorithm design and problem-solving"
+],
+"why": "hand-checked: also tests Algorithm design and problem-solving (model 0.72)"
+},
+{
+"key": "cs",
+"group": "Paper 2",
+"q": "9608/21/M/J/15 Q4",
+"add": [
+"Algorithm design and problem-solving"
+],
+"why": "hand-checked: also tests Algorithm design and problem-solving (model 0.82)"
+},
+{
+"key": "cs",
+"group": "Paper 2",
+"q": "9618/23/M/J/25 Q4",
+"add": [
+"Programming"
+],
+"why": "hand-checked: also tests Programming (model 0.77)"
+},
+{
+"key": "cs",
+"group": "Paper 2",
+"q": "9618/21/O/N/23 Q1",
+"add": [
+"Programming"
+],
+"why": "hand-checked: also tests Programming (model 0.81)"
+},
+{
+"key": "cs",
+"group": "Paper 2",
+"q": "9608/21/O/N/18 Q3",
+"add": [
+"Programming"
+],
+"why": "hand-checked: also tests Programming (model 0.77)"
+},
+{
+"key": "cs",
+"group": "Paper 3",
+"q": "9618/31/M/J/26 Q10",
+"add": [
+"Programming"
+],
+"why": "hand-checked: also tests Programming (model 0.75)"
+},
+{
+"key": "cs",
+"group": "Paper 3",
+"q": "9618/32/M/J/25 Q11",
+"add": [
+"Programming"
+],
+"why": "hand-checked: also tests Programming (model 0.75)"
+},
+{
+"key": "cs",
+"group": "Paper 3",
+"q": "9618/33/M/J/25 Q12",
+"add": [
+"Programming"
+],
+"why": "hand-checked: also tests Programming (model 0.81)"
+},
+{
+"key": "cs",
+"group": "Paper 3",
+"q": "9618/31/O/N/22 Q12",
+"add": [
+"Programming"
+],
+"why": "hand-checked: also tests Programming (model 0.77)"
+},
+{
+"key": "cs",
+"group": "Paper 3",
+"q": "9608/31/M/J/15 Q3",
+"add": [
+"Further programming"
+],
+"why": "hand-checked: also tests Further programming (model 0.78)"
+},
+{
+"key": "cs",
+"group": "Paper 3",
+"q": "9608/33/M/J/15 Q4",
+"add": [
+"Further programming"
+],
+"why": "hand-checked: also tests Further programming (model 0.73)"
+},
+{
+"key": "cs",
+"group": "Paper 4",
+"q": "9608/41/O/N/21 Q2",
+"add": [
+"Software development"
+],
+"why": "hand-checked: also tests Software development (model 0.77)"
+},
+{
+"key": "cs",
+"group": "Paper 4",
+"q": "9618/42/M/J/26 Q1",
+"add": [
+"Further programming"
+],
+"why": "hand-checked: also tests Further programming (model 0.78)"
+},
+{
+"key": "cs",
+"group": "Paper 4",
+"q": "9618/43/O/N/25 Q3",
+"add": [
+"Further programming"
+],
+"why": "hand-checked: also tests Further programming (model 0.78)"
+},
+{
+"key": "cs",
+"group": "Paper 4",
+"q": "9618/41/M/J/25 Q2",
+"add": [
+"Computational thinking and problem-solving"
+],
+"why": "hand-checked: also tests Computational thinking and problem-solving (model 0.73)"
+},
+{
+"key": "cs",
+"group": "Paper 4",
+"q": "9618/43/M/J/25 Q2",
+"add": [
+"Further programming"
+],
+"why": "hand-checked: also tests Further programming (model 0.71)"
+},
+{
+"key": "cs",
+"group": "Paper 4",
+"q": "9618/42/M/J/24 Q1",
+"add": [
+"Computational thinking and problem-solving"
+],
+"why": "hand-checked: also tests Computational thinking and problem-solving (model 0.73)"
+},
+{
+"key": "cs",
+"group": "Paper 4",
+"q": "9618/42/O/N/22 Q3",
+"add": [
+"Further programming"
+],
+"why": "hand-checked: also tests Further programming (model 0.86)"
+},
+{
+"key": "cs",
+"group": "Paper 4",
+"q": "9618/41/M/J/21 Q2",
+"add": [
+"Further programming"
+],
+"why": "hand-checked: also tests Further programming (model 0.77)"
+},
+{
+"key": "cs",
+"group": "Paper 4",
+"q": "9618/42/O/N/23 Q2",
+"add": [
+"Data types and structures"
+],
+"why": "hand-checked: also tests Data types and structures (model 0.91)"
+},
+{
+"key": "cs",
+"group": "Paper 4",
+"q": "9608/41/O/N/21 Q8",
+"add": [
+"Data types and structures"
+],
+"why": "hand-checked: also tests Data types and structures (model 0.71)"
+},
+{
+"key": "cs",
+"group": "Paper 4",
+"q": "9608/41/O/N/18 Q5",
+"add": [
+"Data types and structures"
+],
+"why": "hand-checked: also tests Data types and structures (model 0.72)"
+},
+{
+"key": "cs",
+"group": "Paper 4",
+"q": "9608/41/O/N/17 Q2",
+"add": [
+"Software development"
+],
+"why": "hand-checked: also tests Software development (model 0.81)"
+},
+{
+"key": "cs",
+"group": "Paper 4",
+"q": "9608/41/O/N/17 Q6",
+"add": [
+"Data types and structures"
+],
+"why": "hand-checked: also tests Data types and structures (model 0.83)"
+},
+{
+"key": "cs",
+"group": "Paper 4",
+"q": "9608/42/O/N/19 Q4",
+"add": [
+"Algorithm design and problem-solving"
+],
+"why": "hand-checked: also tests Algorithm design and problem-solving (model 0.76)"
+},
+{
+"key": "cs",
+"group": "Paper 4",
+"q": "9608/41/O/N/21 Q7",
+"add": [
+"Programming"
+],
+"why": "hand-checked: also tests Programming (model 0.73)"
+},
+{
+"key": "cs",
+"group": "Paper 4",
+"q": "9608/42/M/J/20 Q4",
+"add": [
+"Programming"
+],
+"why": "hand-checked: also tests Programming (model 0.70)"
+}
+]

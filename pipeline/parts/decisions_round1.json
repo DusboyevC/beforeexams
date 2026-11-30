@@ -1,0 +1,12 @@
+[
+ {"key": "chemistry", "group": "Paper 1", "q": "9701/11/M/J/26 Q16", "remove": ["States of Matter"], "add": ["Nitrogen and Sulfur"], "why": "asks which reactions give a basic soluble gas (ammonia); nothing about states of matter"},
+ {"key": "chemistry", "group": "Paper 1", "q": "9701/11/O/N/17 Q22", "remove": ["Group 17"], "add": ["Hydrocarbons"], "why": "which organic reaction is fast at room temperature: ethene + bromine is an alkene reaction"},
+ {"key": "chemistry", "group": "Paper 1", "q": "9701/11/O/N/15 Q40", "add": ["Carboxylic Acids and Derivatives"], "why": "hydrolysis of propanamide (an acid derivative); keeps Nitrogen Compounds"},
+ {"key": "chemistry", "group": "Paper 1", "q": "9701/13/M/J/26 Q33", "add": ["Halogen Compounds", "Carbonyl Compounds"], "why": "1-bromopropane + ammonia and propanal + HCN; keeps the mechanism topic"},
+ {"key": "chemistry", "group": "Paper 1", "q": "9701/12/O/N/25 Q38", "add": ["Atoms, Molecules and Stoichiometry"], "why": "gas volume calculation from a mass"},
+ {"key": "chemistry", "group": "Paper 1", "q": "9701/13/M/J/21 Q28", "add": ["Carboxylic Acids and Derivatives"], "why": "which compound gives 2-methylbutanoic acid (nitrile hydrolysis)"},
+ {"key": "biology", "group": "Paper 1", "q": "9700/12/O/N/15 Q38", "remove": ["Gas Exchange"], "add": ["Infectious Diseases"], "why": "'which group could be a population' is not gas exchange; closest Paper 1 topic is infectious diseases (populations in epidemiology)"},
+ {"key": "biology", "group": "Paper 3", "q": "9700/31/O/N/21 Q1", "add": ["Biological Molecules"], "why": "testing a urine model for protein (biuret)"},
+ {"key": "biology", "group": "Paper 3", "q": "9700/31/O/N/25 Q1", "add": ["Enzymes"], "why": "measures hydrogen peroxide breakdown (catalase)"},
+ {"key": "biology", "group": "Paper 5", "q": "9700/53/O/N/15 Q1", "add": ["Enzymes"], "why": "planning an investigation into amylases"}
+]

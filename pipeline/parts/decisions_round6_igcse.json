@@ -1,0 +1,10 @@
+[
+{"key":"ig-physics","group":"Multiple choice (Paper 1 & 2)","q":"0625/22/F/M/20 Q20","remove":["Mass, weight and density"],"add":["Transfer of thermal energy"],"why":"hand-checked: thermal conduction mechanism"},
+{"key":"ig-physics","group":"Multiple choice (Paper 1 & 2)","q":"0625/13/M/J/24 Q17","remove":["Transfer of thermal energy"],"add":["General properties of waves"],"why":"hand-checked: water waves refraction"},
+{"key":"ig-physics","group":"Multiple choice (Paper 1 & 2)","q":"0625/13/O/N/18 Q9","remove":["Light"],"add":["Forces and turning effects"],"why":"hand-checked: finding centre of mass"},
+{"key":"ig-chemistry","group":"Multiple choice (Paper 1 & 2)","q":"0620/23/O/N/18 Q24","remove":["States of matter"],"add":["Metals"],"why":"hand-checked: decomposition of copper carbonate and reduction with carbon"},
+{"key":"ig-chemistry","group":"Multiple choice (Paper 1 & 2)","q":"0620/11/M/J/25 Q9","remove":["The Periodic Table"],"add":["Stoichiometry"],"why":"hand-checked: formulae of named substances"},
+{"key":"ig-chemistry","group":"Practical (Paper 5 & 6)","q":"0620/53/O/N/16 Q3","remove":["States of matter"],"add":["Experimental techniques and chemical analysis"],"why":"hand-checked: plan to separate a mixture"},
+{"key":"ig-chemistry","group":"Practical (Paper 5 & 6)","q":"0620/63/O/N/16 Q4","remove":["States of matter"],"add":["Experimental techniques and chemical analysis"],"why":"hand-checked: plan to separate a mixture"},
+{"key":"ig-maths","group":"Core (Paper 1 & 3)","q":"0580/33/O/N/23 Q9","remove":["Coordinate geometry"],"add":["Trigonometry"],"why":"hand-checked: semicircle area, Pythagoras and right-angled triangle trigonometry"}
+]

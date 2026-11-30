@@ -1,2 +1,15 @@
+# Security headers for every page. The script list is exact: this site's own files plus the two code CDNs.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://beforeexams-papers-03c3c7.pages.dev https://wdaqehcljcazcymkscao.supabase.co https://*.googleusercontent.com; connect-src 'self' https://wdaqehcljcazcymkscao.supabase.co wss://wdaqehcljcazcymkscao.supabase.co https://beforeexams-papers-03c3c7.pages.dev https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; frame-src 'self' blob: https://beforeexams-papers-03c3c7.pages.dev; worker-src 'self' blob: https://cdnjs.cloudflare.com; media-src 'self' blob: https://beforeexams-papers-03c3c7.pages.dev; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+
 /assets/*
   Cache-Control: public, max-age=300
+
+/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8

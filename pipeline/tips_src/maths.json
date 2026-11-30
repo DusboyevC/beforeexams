@@ -1,0 +1,213 @@
+{
+  "_practical": [],
+  "Circular measure": [
+    "Work in radians: arc length = rθ and sector area = ½r²θ.",
+    "The perimeter of a sector includes the two radii as well as the arc.",
+    "When showing a given answer, keep intermediate values to at least 4 significant figures.",
+    "Include π when finding the circumference of semicircles."
+  ],
+  "Coordinate geometry": [
+    "The perpendicular bisector needs both the midpoint and the negative reciprocal gradient.",
+    "Read the centre of a circle carefully from (x − a)² + (y − b)² = r²: the signs are opposite.",
+    "Use every piece of information given; one condition usually isn't enough for two unknowns.",
+    "Check whether a point is an endpoint or the midpoint before using it."
+  ],
+  "Differentiation": [
+    "Use the chain rule for composite functions, multiplying by the derivative of the inside.",
+    "At a stationary point, dy/dx = 0; use d²y/dx² to classify it.",
+    "When integrating back to find y, include + c and use the given point to find it.",
+    "Find the equation of the curve, not a straight line, when the question gives dy/dx."
+  ],
+  "Functions": [
+    "Write the range in terms of f(x) or y, not x, with the correct (strict or not) inequality.",
+    "Describe transformations fully: translations need a vector, stretches need a factor and a direction (parallel to the x- or y-axis).",
+    "y = f(2x) is a stretch by factor ½ parallel to the x-axis, not factor 2.",
+    "For an inverse function, swap x and y, rearrange, and state its domain."
+  ],
+  "Integration": [
+    "Use the reverse chain rule: divide by the new power and by the coefficient of x.",
+    "Include + c for indefinite integrals.",
+    "Integrate with respect to the right variable (x, not a constant like k).",
+    "For areas, check whether the region is above or below the x-axis and use the right limits."
+  ],
+  "Quadratics": [
+    "Show the factorisation or formula step; an answer alone may not get full credit.",
+    "Quadratic inequalities need an interval or two inequalities, not just the critical values.",
+    "Use a substitution (such as u = x²) for disguised quadratics and remember to solve back for x.",
+    "For a line and curve, set them equal and use the discriminant for tangency or no intersection."
+  ],
+  "Series": [
+    "A geometric series only has a sum to infinity if |r| < 1; check your r makes sense.",
+    "Read whether the question wants a term or a sum.",
+    "Find all possible values, including negative solutions, when the question says 'possible values'.",
+    "In binomial expansions, keep track of signs and powers of the constant term."
+  ],
+  "Trigonometry": [
+    "Use identities correctly (cos 2θ = 1 − 2 sin²θ) and watch the signs.",
+    "When square-rooting, include ±, then find all solutions in the range.",
+    "Form a three-term quadratic in sin θ or cos θ and solve it before finding angles.",
+    "In y = a sin(bx), read a and b from the graph carefully (½ is not 2) and include π where needed."
+  ],
+  "Vectors (pre-2020 Paper 1)": [
+    "Form vectors by subtracting position vectors: AB = OB − OA.",
+    "A unit vector is the vector divided by its magnitude.",
+    "Consider both square roots when solving for a magnitude.",
+    "Keep full values to avoid rounding errors."
+  ],
+  "Algebra": [
+    "Use 'hence' questions: build on the previous part.",
+    "Show enough working in long division and partial fractions to support your answer.",
+    "Check any conditions given (like a < b) before substituting values.",
+    "Expand binomials with negative or fractional powers carefully, including all coefficients."
+  ],
+  "Logarithmic and exponential functions": [
+    "Recognise equations like 9ˣ − 3ˣ − 12 = 0 as quadratics in 3ˣ.",
+    "Give the precision asked for: 3 significant figures and 3 decimal places are different.",
+    "Rearrange ln y = ln k + n ln x to find the gradient and intercept of a straight-line graph.",
+    "Reject a negative solution only when it is impossible (for example 3ˣ cannot be negative)."
+  ],
+  "Numerical solution of equations": [
+    "Use radians in iterations involving trigonometric functions.",
+    "Write down each iteration to the precision required, including the final ones.",
+    "Show a sign change in a suitable interval to locate a root.",
+    "Sketch graphs with correct intercepts to show the number of roots."
+  ],
+  "Complex numbers": [
+    "In Argand diagrams, arg(z − u) is measured from the point u, not the origin.",
+    "|z − a| = |z − b| is the perpendicular bisector of the line joining a and b.",
+    "Shade exactly the region the inequalities describe.",
+    "Use x + iy when the question involves z and z*, and equate real and imaginary parts."
+  ],
+  "Differential equations": [
+    "Separate variables, integrate both sides, and include one constant.",
+    "Keep minus signs and coefficients when integrating.",
+    "Use the boundary condition to find the constant, and simplify fully to give x in terms of t.",
+    "Check exponentiation carefully when removing logarithms."
+  ],
+  "Vectors": [
+    "Use the scalar product of direction vectors to find angles between lines.",
+    "A vector equation of a line is written r = a + λb.",
+    "To show lines are skew, show they're not parallel and don't intersect.",
+    "Use the correct direction (sign) when building vectors from given lengths."
+  ],
+  "Energy, work and power": [
+    "Give answers to 3 significant figures unless told otherwise.",
+    "Change in kinetic energy is ½m(v² − u²), not ½m(v − u)².",
+    "Work done against friction is friction × distance; don't add a force to an energy.",
+    "Find the correct change in height for potential energy."
+  ],
+  "Forces and equilibrium": [
+    "Resolve forces carefully, with the right components (sin or cos) and signs.",
+    "Include all forces in the normal reaction, such as components of applied forces.",
+    "Give μ to 3 significant figures.",
+    "Read whether motion is on a horizontal surface or an inclined plane."
+  ],
+  "Kinematics of motion in a straight line": [
+    "Distance and displacement differ when the particle changes direction; split the integral at v = 0.",
+    "Choose a positive direction and keep signs consistent in ½gt².",
+    "Use the correct initial velocity for each stage of the motion.",
+    "Show valid working even when you reach a given answer."
+  ],
+  "Momentum": [
+    "Momentum is a vector: subtract momenta of particles moving in opposite directions.",
+    "Use the right sign for a particle that rebounds.",
+    "Give answers to 3 significant figures.",
+    "Track velocities carefully between collisions."
+  ],
+  "Newton's laws of motion": [
+    "Write separate equations for each particle in connected systems.",
+    "In energy methods, include every term: PE lost + work by the engine = KE gained + work against resistance.",
+    "Avoid premature rounding; give answers to 3 significant figures.",
+    "Velocity–time graphs for constant acceleration are straight lines; label the axes."
+  ],
+  "Discrete random variables": [
+    "Var(X) = E(X²) − [E(X)]²: square the outcomes, not the probabilities.",
+    "Give answers to 3 significant figures, not 3 decimal places.",
+    "List all outcomes systematically before finding probabilities.",
+    "Probabilities in a distribution add up to 1; use that to find unknowns."
+  ],
+  "Equilibrium of a Rigid Body (Mechanics 2)": [
+    "Use volumes for solids and areas for laminas when finding centres of mass.",
+    "Use the correct radius for removed parts.",
+    "Use Pythagoras to combine distances when needed.",
+    "Take moments about a sensible point to reduce unknowns."
+  ],
+  "Hooke's Law (Mechanics 2)": [
+    "T = λx / L uses the extension x, not the stretched length.",
+    "Greatest speed occurs at the equilibrium position.",
+    "Use the radius of the horizontal circle (for example L sin 60°), not the string length.",
+    "Use correct limits in energy calculations."
+  ],
+  "Linear Motion under a Variable Force (Mechanics 2)": [
+    "Use a = v dv/dx or a = dv/dt depending on the variables given.",
+    "Use the correct limits for each integral.",
+    "Solve the final equation completely.",
+    "Check units and signs of forces."
+  ],
+  "Motion of a Projectile (Mechanics 2)": [
+    "Direction of motion uses tan θ = vᵧ / vₓ, not y / x.",
+    "Use components: vₓ = V cos α, vᵧ = V sin α − gt.",
+    "Eliminate t correctly to find the trajectory equation.",
+    "State the direction as well as the speed."
+  ],
+  "Permutations and combinations": [
+    "Multiply combinations for independent choices; add only for separate scenarios.",
+    "Use permutations when order matters (people swapping places) and combinations when it doesn't.",
+    "List every scenario when splitting into cases.",
+    "Check whether repeated items need dividing out."
+  ],
+  "Probability": [
+    "Give answers to 3 significant figures (0.0160, not 0.016).",
+    "Include all possible scenarios and multiply by the number of arrangements.",
+    "Round, don't truncate.",
+    "Use tree diagrams or tables to keep conditional probabilities clear."
+  ],
+  "Representation of data": [
+    "Use class boundaries and midpoints correctly for continuous data.",
+    "Cumulative frequency graphs are plotted at upper class boundaries.",
+    "Use real-life context: for example, a length can't be negative.",
+    "Use frequency, not cumulative frequency, when calculating the mean."
+  ],
+  "The normal distribution": [
+    "Standardise using the standard deviation, not the variance.",
+    "Use enough figures in z-values and probabilities to get a 3 significant figure answer, and keep trailing zeros (0.930).",
+    "Apply continuity corrections correctly when approximating discrete distributions.",
+    "Draw a sketch to check which side of the mean the area is."
+  ],
+  "Continuous random variables": [
+    "Find the line equation for the pdf with the right gradient sign and intercept.",
+    "Var(X) = E(X²) − [E(X)]²: subtract the mean squared.",
+    "Use the right limits, and use 1 − integral if you integrate the other region.",
+    "Total area under a pdf is 1."
+  ],
+  "Hypothesis tests": [
+    "Always state H₀ and H₁ with the parameter.",
+    "Use the right distribution (Binomial, Poisson or normal approximation) with the correct parameters.",
+    "For a lower-tail test, calculate P(X ≤ value), not 1 minus it.",
+    "Compare with the significance level and conclude in context."
+  ],
+  "Linear combinations of random variables": [
+    "Var(aX + bY) = a²Var(X) + b²Var(Y): square the coefficients and always add variances.",
+    "Use the standard deviation correctly when finding the variance (1.5² not 1.5).",
+    "Sketch to check whether the probability is more or less than 0.5.",
+    "Define the combination (such as X − 3Y) before calculating."
+  ],
+  "Sampling and estimation": [
+    "Confidence intervals use mean ± z × σ/√n.",
+    "Use the correct z-value for the confidence level.",
+    "Avoid premature rounding of the mean.",
+    "Centre the interval on the sample estimate in the right units."
+  ],
+  "The Poisson distribution": [
+    "Add means for combined Poisson variables (λ = 5.1 + 2.5).",
+    "Include every term in P(X ≤ n), and use 1 − … for 'more than'.",
+    "Approximate with the normal distribution N(λ, λ) when appropriate, with a continuity correction.",
+    "Scale λ to the time period in the question."
+  ],
+  "Uniform Motion in a Circle (Mechanics 2)": [
+    "Acceleration towards the centre is v²/r or rω²; use the radius of the circle the particle actually moves in.",
+    "Resolve tension into horizontal and vertical components for conical pendulums.",
+    "Convert revolutions per minute to radians per second before using ω.",
+    "Give answers to 3 significant figures."
+  ]
+}

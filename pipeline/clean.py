@@ -287,7 +287,7 @@ def main(args, fonts=False):
     tot = fails = 0
     changed = open(os.path.join(HERE_DIR, 'changed_files.txt'), 'a', encoding='utf8')
     import multiprocessing
-    with multiprocessing.Pool(min(4, os.cpu_count() or 1)) as pool:
+    with multiprocessing.Pool(3) as pool:
         results = pool.imap_unordered(one_fonts if fonts else one, files, chunksize=4)
         for i, (f, (c, fl), err) in enumerate(results, 1):
             if err:

@@ -1,0 +1,6 @@
+[
+ {"key": "physics", "group": "Paper 1", "q": "9702/12/O/N/22 Q9", "remove": ["Kinematics"], "add": ["Dynamics"], "why": "mass and weight on another planet (W = mg) is dynamics, not kinematics"},
+ {"key": "cs", "group": "Paper 1", "q": "9608/13/O/N/21 Q4", "remove": ["Processor fundamentals"], "add": ["Hardware"], "why": "drawing a logic circuit: logic gates are in the Hardware topic"},
+ {"key": "cs", "group": "Paper 4", "q": "9618/41/M/J/24 Q3", "remove": ["Hardware and virtual machines"], "add": ["Data types and structures"], "why": "a program storing data in a linear queue (1D array)"},
+ {"key": "maths", "group": "Paper 3", "q": "9709/33/M/J/24 Q9", "add": ["Differential equations"], "why": "rate of change of a container's volume leads to a differential equation; keeps Differentiation"}
+]

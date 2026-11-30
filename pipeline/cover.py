@@ -3,9 +3,11 @@ from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.colors import Color
+import os
 import io
 
-pdfmetrics.registerFont(TTFont('Choco', 'C:/Users/user/Downloads/BeforeExams-project/pipeline/fonts/Chococooky.ttf'))
+FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts')
+pdfmetrics.registerFont(TTFont('Choco', os.path.join(FONTS, 'Chococooky.ttf')))
 W, H = 595.2756, 841.8898
 GREEN = Color(74 / 255, 158 / 255, 124 / 255)
 DGREEN = Color(46 / 255, 110 / 255, 84 / 255)
@@ -55,7 +57,7 @@ def make_cover(title, subject_line, syllabus, papers, years, nq):
     c.setFillColor(GREEN)
     c.circle(cx, cy, 87, stroke=0, fill=1)
     # logo
-    c.drawImage('C:/Users/user/Downloads/BeforeExams-project/pipeline/fonts/logo_icon.png', 48, H - 78, width=34, height=32, mask='auto')
+    c.drawImage(os.path.join(FONTS, 'logo_icon.png'), 48, H - 78, width=34, height=32, mask='auto')
     c.setFont('Choco', 21)
     c.setFillColor(BLACK)
     c.drawString(96, H - 70, 'Before')
@@ -109,4 +111,4 @@ def make_cover(title, subject_line, syllabus, papers, years, nq):
 
 
 if __name__ == '__main__':
-    open('C:/Users/user/Downloads/BeforeExams-project/pipeline/ex/cover_test.pdf', 'wb').write(make_cover('Forces, Density and Pressure', 'A-Level Physics', '9702', 'Paper 1', '[2015 – 2026]', 377))
+    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ex', 'cover_test.pdf'), 'wb').write(make_cover('Forces, Density and Pressure', 'A-Level Physics', '9702', 'Paper 1', '[2015 – 2026]', 377))

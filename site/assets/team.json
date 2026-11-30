@@ -1,0 +1,30 @@
+{
+  "note": "About page team. Put real names, roles and links here. photo: a file in /assets (portrait, at least 600x750 looks sharp); leave empty for initials. Links are shown only when filled in.",
+  "groups": [
+    {
+      "title": "Founders",
+      "members": [
+        {
+          "name": "Chingizxon Dusboyev",
+          "role": "",
+          "photo": "/assets/team-dusboyevc.webp",
+          "telegram": "dusboyevc",
+          "instagram": "dusboyevc",
+          "linkedin": "dusboyevc",
+          "github": "",
+          "email": "dusboyevc@gmail.com"
+        },
+        {
+          "name": "Ramziddin Fayzullayev",
+          "role": "",
+          "photo": "/assets/magnetars.webp",
+          "telegram": "",
+          "instagram": "",
+          "linkedin": "",
+          "github": "",
+          "email": ""
+        }
+      ]
+    }
+  ]
+}

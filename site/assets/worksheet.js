@@ -126,20 +126,31 @@
 
   var MCQ_SUBJECTS = ["ig-biology", "ig-chemistry", "ig-physics", "biology", "chemistry", "physics"];
   /* practise = true shows the same picker for online multiple choice practice: multiple choice topics only, no PDF options */
+  /* practice page: shortcuts to questions answered wrong before and starred questions */
+  function reviewBox() {
+    var M = window.BE_marks; if (!M) return '';
+    var lib = window.BE_lib, mcq = function (k) { return M.list(k).filter(function (m) { return m.d && m.d.mcq && lib.byId(m.d.topic); }).length; };
+    var w = mcq("wrong"), st = mcq("star");
+    if (!w && !st) return '';
+    return '<section class="panel st-box ws-review"><h2>Pick up where you need it</h2><div class="ws-review-row">' +
+      (w ? '<a class="mini primary" href="#/practice?review=wrong">Try again: ' + w + (w === 1 ? ' question' : ' questions') + ' you got wrong</a>' : '') +
+      (st ? '<a class="mini" href="#/practice?review=star">' + window.BE_practice.STAR + ' Starred: ' + st + '</a>' : '') + '</div></section>';
+  }
   function view(app, params, practise) {
     var lib = L(), subjects = lib.data().subjects.filter(function (s) { return topicsOf(s.key).length && (!practise || MCQ_SUBJECTS.indexOf(s.key) >= 0); });
     var last = (lib.store("be-last") || "").match(/subject=([a-z-]+)/), has = function (k) { return subjects.some(function (s) { return s.key === k; }); };
     var key = has(params.get("subject")) ? params.get("subject") : last && has(last[1]) ? last[1] : subjects[0].key;
     document.body.setAttribute("data-glow", key.replace(/^ig-/, ""));
     app.innerHTML = '<main class="page"><div class="wrap ws">' +
-      '<p class="label-caps eyebrow">' + (practise ? "Multiple choice practice" : "Worksheet maker") + '</p>' +
       '<h1 class="hero">' + (practise ? "Practise multiple choice online." : "Make your own worksheet.") + '</h1>' +
       '<p class="lede">' + (practise ? 'Pick topics and years, then answer the questions on screen. Each answer is marked straight away and you get your score at the end.' : 'Pick topics and years, then choose what goes in. You get one PDF, numbered from 1, ready to print or share.') + '</p>' +
+      (practise ? reviewBox() : '') +
       '<section class="panel st-box"><div class="ws-step"><span class="ws-n">1</span><h2>Subject</h2></div>' +
-        '<select class="field ws-subject" id="wsSubject">' + subjects.map(function (s) { return '<option value="' + s.key + '"' + (s.key === key ? " selected" : "") + '>' + esc((lib.levelOf(s) === "ig" ? "IGCSE " : "A Level ") + s.name + " " + s.code) + '</option>'; }).join("") + '</select></section>' +
+        '<select class="field ws-subject" id="wsSubject" aria-label="Subject">' + subjects.map(function (s) { return '<option value="' + s.key + '"' + (s.key === key ? " selected" : "") + '>' + esc((lib.levelOf(s) === "ig" ? "IGCSE " : "A Level ") + s.name + " " + s.code) + '</option>'; }).join("") + '</select></section>' +
       '<section class="panel st-box"><div class="ws-step"><span class="ws-n">2</span><h2>Topics</h2><span class="ws-count" id="wsTopicCount"></span></div><div id="wsTopics"></div></section>' +
       '<section class="panel st-box"><div class="ws-step"><span class="ws-n">3</span><h2>Years</h2><button class="auth-link" id="wsAllYears" type="button">Select all</button></div><div class="ws-years" id="wsYears"></div></section>' +
-      '<section class="panel st-box"><div class="ws-step"><span class="ws-n">4</span><h2>' + (practise ? "How many questions" : "What goes in") + '</h2></div><div class="ws-opts' + (practise ? ' ws-one' : '') + '">' +
+      '<section class="panel st-box"><div class="ws-step"><span class="ws-n">4</span><h2>' + (practise ? "Difficulty and how many" : "What goes in") + '</h2></div><div class="ws-opts' + (practise ? ' ws-two' : '') + '">' +
+        (practise ? '<label><span>Difficulty <small>from examiner reports</small></span><select class="field" id="wsDiff"><option value="">All levels</option><option value="e">Easy</option><option value="m">Medium</option><option value="h">Hard</option></select></label>' : '') +
         (practise ? '' : '<label><span>Contents</span><select class="field" id="wsMode"><option value="both">Questions and mark schemes</option><option value="q">Questions only</option><option value="m">Mark schemes only</option></select></label>' +
         '<label><span>Order</span><select class="field" id="wsOrder"><option value="shuffle">Shuffled</option><option value="order">By topic, newest year first</option></select></label>') +
         '<label><span>' + (practise ? "Questions" : "How many questions") + ' <small id="wsMax"></small></span><span class="ws-num"><input class="field" id="wsCount" type="number" inputmode="numeric" min="1" step="1" value="20" placeholder="All"><button class="mini" id="wsAll" type="button">All</button></span></label>' +
@@ -194,6 +205,17 @@
       sync();
     }
     function stateKey() { return "be-ws-" + (practise ? "p-" : "") + key; }
+    var pageMaps = {}, diffMaps = {};
+    function levelCount(list, lv) {
+      return Promise.all(list.map(function (r) {
+        var subj = (lib.byId(r.tid) || {}).subject;
+        pageMaps[r.tid] = pageMaps[r.tid] || fetch("/assets/pages/" + r.tid + ".json").then(function (x) { return x.json(); }).catch(function () { delete pageMaps[r.tid]; return {}; });
+        diffMaps[subj] = diffMaps[subj] || fetch("/assets/diff/" + subj + ".json").then(function (x) { return x.ok ? x.json() : {}; }).catch(function () { delete diffMaps[subj]; return {}; });
+        return Promise.all([pageMaps[r.tid], diffMaps[subj]]).then(function (v) {
+          return ((v[0][r.year] || {}).a || []).filter(function (a) { return a && /^[A-D]$/.test(a[2]) && v[1][a[1]] === lv; }).length;
+        });
+      })).then(function (ns) { return ns.reduce(function (a, b) { return a + b; }, 0); });
+    }
     function count(max) { var v = Math.floor(+$("wsCount").value); return v >= 1 ? Math.min(v, max) : 0; }   // 0 means all
     function picked() { return topics.filter(function (t) { return chosen[t.id]; }); }
     function rows() {
@@ -213,16 +235,29 @@
         var boxes = [].slice.call($("wsTopics").querySelectorAll('input[data-c="' + b.dataset.all + '"]'));
         b.textContent = boxes.every(function (x) { return x.checked; }) ? "Deselect all" : "Select all";
       });
-      var r = rows(), q = r.reduce(function (a, x) { return a + (x.count || 0); }, 0), want = count(q);
-      $("wsCount").max = q || ""; $("wsMax").textContent = q ? "(1 to " + q + ")" : "";
+      var r = rows(), q = r.reduce(function (a, x) { return a + (x.count || 0); }, 0);
+      var lv = practise && $("wsDiff") ? $("wsDiff").value : "", LV = { e: "easy", m: "medium", h: "hard" };
+      function show(q) {
+        var want = count(q);
+        $("wsCount").max = q || ""; $("wsMax").textContent = q ? "(1 to " + q + ")" : "";
+        $("wsSummary").textContent = !picked().length ? "Pick at least one topic." : !r.length ? "Pick at least one year." :
+          q === 0 && lv ? "No " + LV[lv] + " questions here. Examiners only comment on some questions: pick more topics or years, or All levels." :
+          (want && want < q ? want + " of " + q : q) + (lv ? " " + LV[lv] : "") + " questions from " + picked().length + (picked().length === 1 ? " topic" : " topics");
+        if (practise) $("wsPractise").disabled = !r.length || (lv && q === 0);
+      }
       $("wsTopicCount").textContent = picked().length ? picked().length + " picked" : "";
-      $("wsSummary").textContent = !picked().length ? "Pick at least one topic." : !r.length ? "Pick at least one year." : (want && want < q ? want + " of " + q : q) + " questions from " + picked().length + (picked().length === 1 ? " topic" : " topics");
+      if (!(lv && r.length)) show(q);
+      else { $("wsSummary").textContent = "Counting " + LV[lv] + " questions…"; if (practise) $("wsPractise").disabled = true; }
+      if (lv && r.length) {   // count only the questions at the chosen level (labels from examiner reports)
+        var ticket = sync.n = (sync.n || 0) + 1;
+        $("wsMax").textContent = "(counting…)";
+        levelCount(r, lv).then(function (n) { if (ticket === sync.n) show(n); });
+      }
       $("wsMake").disabled = !r.length;
-      if (practise) $("wsPractise").disabled = !r.length;
       $("wsErr").textContent = r.length > MAX_PDFS ? "That is " + r.length + " year PDFs. Pick up to " + MAX_PDFS + " at once, with fewer topics or years." : "";
       if (r.length > MAX_PDFS) $("wsMake").disabled = true;
       lib.store(stateKey(), JSON.stringify({ t: Object.keys(chosen), y: years }));
-      if (!practise) Promise.all(picked().map(isMcq)).then(function (v) { $("wsPractise").hidden = !v.some(Boolean); });
+      if (!practise) Promise.all(picked().map(isMcq)).then(function (v) { var b = $("wsPractise"); if (b) b.hidden = !v.some(Boolean); });
     }
     $("wsSubject").addEventListener("change", function () { key = $("wsSubject").value; document.body.setAttribute("data-glow", key.replace(/^ig-/, "")); drawTopics(); });
     $("wsAllYears").addEventListener("click", function () {
@@ -232,15 +267,16 @@
       sync();
     });
     $("wsCount").addEventListener("input", sync);
+    if ($("wsDiff")) $("wsDiff").addEventListener("change", sync);
     $("wsCount").addEventListener("change", function () { var max = +$("wsCount").max; if (max && +$("wsCount").value > max) $("wsCount").value = max; if ($("wsCount").value !== "" && +$("wsCount").value < 1) $("wsCount").value = 1; sync(); });
     $("wsAll").addEventListener("click", function () { $("wsCount").value = ""; sync(); });
     $("wsPractise").addEventListener("click", function () {
       var ys = Object.keys(years).length ? rows().map(function (r) { return r.year; }).filter(function (y, i, a) { return a.indexOf(y) === i; }) : [];
-      location.hash = "#/practice?t=" + picked().map(function (t) { return t.id; }).join(",") + (ys.length ? "&y=" + ys.join(",") : "") + "&n=" + (count(Infinity) || 500);
+      location.hash = "#/practice?t=" + picked().map(function (t) { return t.id; }).join(",") + (ys.length ? "&y=" + ys.join(",") : "") + "&n=" + (count(Infinity) || 500) + ($("wsDiff") && $("wsDiff").value ? "&d=" + $("wsDiff").value : "");
     });
     $("wsMake").addEventListener("click", function () {
       var list = rows(), mode = $("wsMode").value, shuffled = $("wsOrder").value === "shuffle", want = count(Infinity), btn = $("wsMake");
-      btn.disabled = true; $("wsErr").textContent = "";
+      BE_busy(btn, true); $("wsErr").textContent = "";
       var status = function (t) { $("wsStatus").textContent = t; };
       status("Getting the questions ready…");
       Promise.all(list.map(function (r) {
@@ -262,13 +298,13 @@
           var a = document.createElement("a"), url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
           a.href = url; a.download = "Worksheet - " + s.name + " - " + units.length + " questions" + { both: "", q: " (questions only)", m: " (mark schemes only)" }[mode] + ".pdf";
           document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
-          status("Done. Your worksheet has " + units.length + " questions.");
+          status("Done. Your worksheet has " + units.length + " questions."); window.BE_admin && window.BE_admin.track("worksheet_made");
         });
       }).catch(function (e) {
         status("");
         if (e && e.message === "login") { var g = $("wsGate"); g.className = "panel st-box"; lib.gateBox(g, function () { g.innerHTML = ""; g.className = ""; $("wsMake").click(); }); g.scrollIntoView({ block: "center" }); }
-        else $("wsErr").textContent = "The worksheet could not be made just now. Check your connection and try again.";
-      }).then(function () { btn.disabled = !rows().length; });
+        else window.BE_net.tell($("wsErr"), "The worksheet could not be made just now. Try again in a minute.");
+      }).then(function () { BE_busy(btn, false); btn.disabled = !rows().length; });
     });
     drawTopics();
   }

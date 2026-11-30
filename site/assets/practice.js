@@ -12,6 +12,10 @@
       document.head.appendChild(s);
     });
   }
+  var STAR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
+  var diffs = {};   // site/assets/diff/<subject>.json: question label -> e | m | h (from examiner reports, pipeline/difficulty.py)
+  function diffOf(subject) { return diffs[subject] = diffs[subject] || fetch("/assets/diff/" + subject + ".json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { delete diffs[subject]; return {}; }); }
+  var LEVEL = { e: "Easy", m: "Medium", h: "Hard" };
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
   /* every multiple choice question on the "x" pages of a year PDF: the page, the area above its answer line, the answer */
@@ -49,17 +53,25 @@
   }
 
   function view(app, id, params) {
-    var lib = L(), ids = id ? [id] : (params.get("t") || "").split(",").filter(function (x) { return lib.byId(x); }), p = lib.byId(ids[0]);
+    var lib = L(), review = !id && /^(wrong|star)$/.test(params.get("review") || "") ? params.get("review") : null;
+    var saved = review ? window.BE_marks.list(review).filter(function (m) { return m.d && m.d.mcq && lib.byId(m.d.topic); }) : [];
+    var ids = review ? saved.map(function (m) { return m.d.topic; }).filter(function (x, i, a) { return a.indexOf(x) === i; }) : id ? [id] : (params.get("t") || "").split(",").filter(function (x) { return lib.byId(x); });
+    var p = lib.byId(ids[0]);
+    if (review && !p) {
+      app.innerHTML = '<main class="page"><div class="wrap practice"><a class="back" href="#/practice">' + lib.icon("back") + ' Practice</a><div class="panel empty"><h3>' + (review === "wrong" ? "Nothing to review" : "No starred questions yet") + '</h3><p>' + (review === "wrong" ? "Questions you answer wrong in practice show up here, so you can try them again later." : "Tap the star on any practice question to keep it here.") + '</p></div></div></main>' + lib.footer();
+      return;
+    }
     if (!p) { window.BE_worksheet.view(app, params, true); return; }
-    var name = ids.length > 1 ? "Mixed practice, " + ids.length + " topics" : lib.baseName(p);
-    var rows = [].concat.apply([], ids.map(function (x) { return lib.topicRows(lib.topicGroup(lib.byId(x))); }));
-    var back = id ? "#/topic/" + id : "#/practice?subject=" + p.subject;
+    var name = review ? (review === "wrong" ? "Questions to try again" : "Starred questions") : ids.length > 1 ? "Mixed practice, " + ids.length + " topics" : lib.baseName(p);
+    var rows = [].concat.apply([], ids.map(function (x) { return lib.topicRows(lib.topicGroup(lib.byId(x))).map(function (r) { var c = {}; for (var k in r) c[k] = r[k]; c.topic = x; return c; }); }));
+    var back = review ? "#/practice" : id ? "#/topic/" + id : "#/practice?subject=" + p.subject;
     var want = (params.get("y") || "").split(",").filter(Boolean);
-    var picked = rows.filter(function (r) { return r.tid && (!want.length || want.indexOf(String(r.year)) >= 0); });
+    var wantSrc = {}; saved.forEach(function (m) { wantSrc[m.d.topic + "|" + m.d.year + "|" + m.d.src] = 1; });
+    var picked = rows.filter(function (r) { return r.tid && (review ? saved.some(function (m) { return m.d.topic === r.topic && String(m.d.year) === String(r.year); }) : !want.length || want.indexOf(String(r.year)) >= 0); });
     var yearsLabel = lib.yearsText(picked.map(function (r) { return r.year; }).filter(function (y, i, a) { return a.indexOf(y) === i; })).replace(/^\[|\]$/g, "");   // saved with the score
     document.body.setAttribute("data-glow", p.subject.replace(/^ig-/, ""));
     app.innerHTML = '<main class="page"><div class="wrap practice"><a class="back" href="' + back + '">' + lib.icon("back") + ' ' + esc(id ? name : "Back to picking topics") + '</a>' +
-      '<div id="prBox"><p class="lede">Getting the questions ready…</p></div></div></main>' + lib.footer();
+      '<div id="prBox">' + BE_skel("question", "Getting the questions ready…", true) + '</div></div></main>' + lib.footer();
     window.scrollTo(0, 0);
     var box = document.getElementById("prBox");
     var maps = {};
@@ -67,32 +79,51 @@
       return Promise.all([
         window.BE_auth ? window.BE_auth.signedUrl(r.path, lib.fileUrl(r.path)) : lib.fileUrl(r.path),
         maps[r.tid] || (maps[r.tid] = fetch("/assets/pages/" + r.tid + ".json").then(function (x) { return x.json(); }))
-      ]).then(function (v) { return questionsOf(v[1][r.year] || { p: "", s: {}, a: [] }, v[0]); });
+      ]).then(function (v) {
+        return questionsOf(v[1][r.year] || { p: "", s: {}, a: [] }, v[0]).map(function (q) { q.topic = r.topic; q.year = r.year; q.subject = lib.byId(r.topic).subject; return q; })
+          .filter(function (q) { return !review || wantSrc[q.topic + "|" + q.year + "|" + q.src]; });
+      });
     })).then(function (lists) {
-      var all = shuffle([].concat.apply([], lists));
+      var all = [].concat.apply([], lists), subs = all.map(function (q) { return q.subject; }).filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+      return Promise.all(subs.map(diffOf)).then(function (maps) {
+        var m = {}; maps.forEach(function (x) { for (var k in x) m[k] = x[k]; });
+        all.forEach(function (q) { q.level = m[q.src] || ""; });
+        var want = params.get("d");
+        return want ? all.filter(function (q) { return q.level === want; }) : all;
+      });
+    }).then(function (all) {
+      all = shuffle(all);
+      if (!all.length && params.get("d")) { box.innerHTML = '<div class="panel empty"><h3>No ' + LEVEL[params.get("d")].toLowerCase() + ' questions here</h3><p>Examiners only comment on some questions. Pick more topics or years, or choose All levels.</p></div>'; return; }
       if (!all.length) { box.innerHTML = '<div class="panel empty"><h3>No multiple choice questions here</h3><p>Practice works on multiple choice topics. Pick another topic or year.</p></div>'; return; }
-      start(all.slice(0, Math.min(all.length, +params.get("n") || 20)), all.length);
+      start(all.slice(0, Math.min(all.length, review ? 40 : +params.get("n") || 20)), all.length);
     }).catch(function (e) {
       if (e && e.message === "login") { box.innerHTML = '<section class="panel st-box"></section>'; lib.gateBox(box.firstChild, function () { lib.render(); }); return; }
-      box.innerHTML = '<div class="panel empty"><h3>The questions could not load</h3><p>Check your connection and try again.</p></div>';
+      box.innerHTML = '<div class="panel empty"><h3>The questions could not load</h3><p></p><button class="mini primary" type="button">Try again</button></div>';
+      box.querySelector("button").addEventListener("click", function () { lib.render(); });
+      window.BE_net.tell(box.querySelector("p"));
     });
 
     function start(qs, pool) {
       var at = 0, right = 0, wrong = [], answered = 0, began = Date.now();
       function show() {
         var q = qs[at];
-        box.innerHTML = '<div class="pr-top"><span class="label-caps">Question ' + (at + 1) + ' of ' + qs.length + '</span><span class="pr-score">' + right + ' correct</span><button class="mini pr-stop" id="prStop" type="button">Finish and save</button></div>' +
+        box.innerHTML = '<div class="pr-top"><span class="label-caps">Question ' + (at + 1) + ' of ' + qs.length + '</span><span class="pr-score">' + right + ' correct</span><button class="pr-star" id="prStar" type="button" aria-pressed="false">' + STAR + '<span>Star</span></button><button class="mini pr-stop" id="prStop" type="button">Finish and save</button></div>' +
           '<div class="pr-bar"><i style="width:' + (at / qs.length * 100) + '%"></i></div>' +
-          '<section class="panel pr-card">' + (L().sourceText(q.src) ? '<p class="pr-src">' + esc(L().sourceText(q.src)) + '</p>' : '') + '<div class="pr-q" id="prQ"><p class="lede">Loading…</p></div>' +
-          '<div class="pr-opts">' + "ABCD".split("").map(function (o) { return '<button type="button" class="pr-opt" data-o="' + o + '">' + o + '</button>'; }).join("") + '</div>' +
+          '<section class="panel pr-card">' + (L().sourceText(q.src) || q.level ? '<p class="pr-src">' + (q.level ? '<span class="lvl lvl-' + q.level + '" title="From the Cambridge examiner report">' + LEVEL[q.level] + '</span> ' : '') + esc(L().sourceText(q.src)) + '</p>' : '') + '<div class="pr-q" id="prQ">' + BE_skel("question", "Loading the question…", true) + '</div>' +
+          '<div class="pr-opts">' + "ABCD".split("").map(function (o) { return '<button type="button" class="pr-opt dot-btn" data-o="' + o + '" aria-label="' + o + '">' + (window.BE_dotGlyph ? window.BE_dotGlyph(o, 22) : o) + '</button>'; }).join("") + '</div>' +
           '<p class="pr-msg" id="prMsg" role="status"></p><p class="pr-keys">Tip: press A, B, C or D on your keyboard, then Enter.</p><div class="pr-next"><span class="pr-src">' + esc(q.src) + '</span><button class="mini primary" id="prNext" type="button" hidden>' + (at + 1 < qs.length ? "Next question" : "See my score") + '</button></div></section>';
+        var star = document.getElementById("prStar"), mk = function () { return { topic: q.topic, year: q.year, src: q.src, page: q.page, subject: q.subject, mcq: 1 }; };
+        var paintStar = function () { var on = window.BE_marks.has("star", q.src); star.setAttribute("aria-pressed", on); star.lastChild.textContent = on ? "Starred" : "Star"; star.title = on ? "Remove from starred questions" : "Keep this question in your starred list"; };
+        paintStar(); star.addEventListener("click", function () { window.BE_marks.toggle("star", q.src, mk()); paintStar(); });
         draw(q, document.getElementById("prQ")).catch(function () { document.getElementById("prQ").innerHTML = '<p class="st-error">This question could not be shown.</p>'; });
         box.querySelectorAll(".pr-opt").forEach(function (b) {
           b.addEventListener("click", function () {
             if (box.querySelector(".pr-opt[disabled]")) return;
             var ok = b.dataset.o === q.answer;
-            answered++;
+            answered++; window.BE_admin && window.BE_admin.track("question_answered");
+            if (q.subject && q.topic) window.BE_admin && window.BE_admin.track("ans:" + (ok ? "right" : "wrong") + ":" + q.subject + ":" + q.topic);   // accuracy by subject and topic, counts only
             if (ok) right++; else wrong.push(q);
+            if (ok) window.BE_marks.remove("wrong", q.src); else window.BE_marks.set("wrong", q.src, { topic: q.topic, year: q.year, src: q.src, subject: q.subject, mcq: 1 });   // kept to try again later
             box.querySelectorAll(".pr-opt").forEach(function (x) { x.disabled = true; if (x.dataset.o === q.answer) x.classList.add("good"); });
             if (!ok) { b.classList.add("bad"); lib.shake(b); }
             document.getElementById("prMsg").textContent = ok ? "Correct." : "Not quite. The answer is " + q.answer + ".";
@@ -117,20 +148,23 @@
       });
       function done() {
         if (!answered) { lib.render(); return; }   // stopped before answering anything: nothing to score
+        window.BE_admin && window.BE_admin.track("practice_finished");
         var total = answered, pct = Math.round(right / total * 100), mins = Math.max(1, Math.round((Date.now() - began) / 6e4));
         box.innerHTML = '<section class="panel pr-done"><div class="pr-ring" style="--p:' + pct + '"><b>' + pct + '%</b></div><div><h2>' + right + ' out of ' + total + ' correct</h2>' +
           '<p class="st-note">' + mins + ' min · ' + esc(name) + (total < qs.length ? ' · finished early, ' + total + ' of ' + qs.length + ' answered' : pool > qs.length ? ' · ' + qs.length + ' of ' + pool + ' questions, picked at random' : '') + '</p>' +
-          '<p class="pr-saved" id="prSaved"></p><div class="pr-actions"><button class="mini primary" id="prAgain" type="button">Practise again</button><a class="mini" href="' + back + '">' + (id ? "Back to the topic" : "Pick other topics") + '</a></div></div></section>' +
+          '<p class="pr-saved" id="prSaved"></p><div class="pr-actions">' + (wrong.length ? '<button class="mini primary" id="prRetry" type="button">Retry the ' + wrong.length + ' you got wrong</button>' : '') + '<button class="mini' + (wrong.length ? '' : ' primary') + '" id="prAgain" type="button">Practise again</button><a class="mini" href="' + back + '">' + (id ? "Back to the topic" : "Pick other topics") + '</a></div></div></section>' +
           (wrong.length ? '<h3 class="pr-h">Questions to look at again</h3>' + wrong.map(function (q, i) { return '<section class="panel pr-card"><div class="pr-q" data-w="' + i + '"></div><p class="pr-msg no">Answer: ' + q.answer + ' · ' + esc(q.src) + '</p></section>'; }).join("") : '');
         document.getElementById("prAgain").addEventListener("click", function () { lib.render(); });
+        var retry = document.getElementById("prRetry"); if (retry) retry.addEventListener("click", function () { start(shuffle(wrong.slice()), wrong.length); window.scrollTo(0, 0); });
         box.querySelectorAll("[data-w]").forEach(function (el) { draw(wrong[+el.dataset.w], el); });
         var u = window.BE_auth && window.BE_auth.user();
-        if (u) window.BE_auth.db("scores").insert({ subject: p.subject, kind: "topical", item_id: ids[0], label: name + " · " + yearsLabel + " (online practice)", marks: right, total: total, minutes: mins, taken_on: new Date().toISOString().slice(0, 10) })
+        if (!u && window.BE_nudge) setTimeout(function () { window.BE_nudge("practice", "Nice round! Make a free account to save scores like this and see your weakest topics over time."); }, 900);
+        if (u && !review) window.BE_auth.db("scores").insert({ subject: p.subject, kind: "topical", item_id: ids[0], label: name + " · " + yearsLabel + " (online practice)", marks: right, total: total, minutes: mins, taken_on: new Date().toISOString().slice(0, 10) })
           .then(function (r) { document.getElementById("prSaved").textContent = r.error ? "" : "Saved to your account."; window.BE_study.reset(); });
         window.scrollTo(0, 0);
       }
       show();
     }
   }
-  window.BE_practice = { view: view };
+  window.BE_practice = { view: view, STAR: STAR, questionsOf: questionsOf, draw: draw, loadPdfjs: loadPdfjs };   // questionsOf and draw are shared with the Question of the Day (qotd.js)
 })();

@@ -1,0 +1,6 @@
+{
+"hits": {},
+"errors": {
+"cut_expected.txt": "PdfError('cut_expected.txt: unable to find trailer dictionary while recovering damaged file')"
+}
+}
