@@ -68,3 +68,6 @@ site/assets/explain/
 site/assets/qotd/
 # scratch files
 pipeline/swap_*.txt
+
+# owner guide is kept in Downloads, not in the repo
+OWNER_GUIDE.md

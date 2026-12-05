@@ -20,10 +20,6 @@ Live site: https://beforexams.netlify.app
 - `notes_src/`: source files for the revision notes
 - `supabase_*.sql`: database setup for accounts, scores and admin stats
 
-## Owner guide
-
-How to preview, fix, build, deploy and commit: see [OWNER_GUIDE.md](OWNER_GUIDE.md).
-
 ## Notes
 
 Exam papers and syllabus files are not in this repository. BeforeExams is an independent project and is not affiliated with Cambridge.
