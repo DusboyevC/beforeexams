@@ -44,12 +44,15 @@
         window.BE_marks.toggle("star", r[1], { topic: info.topic, year: info.year, src: r[1], page: r[2], n: r[0], subject: info.subject, title: info.title, mcq: info.mcq ? 1 : 0 });
         paintStar();
       });
+      var msPane = document.querySelector(".pane[data-ms]");   // side by side: the mark scheme follows the question
       function go(i, move) {
         at = Math.max(0, Math.min(rows.length - 1, i));
         if (move) remember(id, rows[at][2]);   // reopening this file later starts at this question
         sel.value = at; prev.disabled = at === 0; next.disabled = at === rows.length - 1;
         paintStar();
         if (move) setPage(pane, rows[at][2]);
+        var mp = msPane && info && info.ms && info.ms[rows[at][0]];
+        if (mp && String(msPane.dataset.page) !== String(mp)) setPage(msPane, mp);
       }
       go(at, false);
       sel.addEventListener("change", function () { go(+sel.value, true); });

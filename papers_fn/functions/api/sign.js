@@ -5,6 +5,7 @@
 import { hmac } from "../_middleware.js";
 const ALLOWED_ORIGINS = ["https://beforexams.netlify.app", "https://beforeexams.netlify.app", "http://localhost:8123"];
 let jwksCache = null, jwksAt = 0;
+const SUPA = "https://wdaqehcljcazcymkscao.supabase.co";   // our Supabase project (public address, also in the site CSP)
 
 export async function onRequest(ctx) {
   const origin = ctx.request.headers.get("Origin") || "";
@@ -33,14 +34,15 @@ async function verify(token, env) {
   const header = JSON.parse(new TextDecoder().decode(b64urlToBytes(h)));
   const payload = JSON.parse(new TextDecoder().decode(b64urlToBytes(p)));
   if (!payload.exp || payload.exp < Date.now() / 1000) return null;
-  if (env.SUPABASE_URL && !(payload.iss || "").startsWith(env.SUPABASE_URL)) return null;   // only tokens from our own Supabase project
+  if (payload.iss !== SUPA + "/auth/v1") return null;   // only tokens from our own Supabase project
+  if (payload.aud !== "authenticated" && !(Array.isArray(payload.aud) && payload.aud.includes("authenticated"))) return null;
   const data = new TextEncoder().encode(h + "." + p), sig = b64urlToBytes(s);
   let ok = false;
   if (header.alg === "HS256" && env.SUPABASE_JWT_SECRET) {
     const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.SUPABASE_JWT_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
     ok = await crypto.subtle.verify("HMAC", key, sig, data);
   } else if (header.alg === "ES256" || header.alg === "RS256") {
-    if (!jwksCache || Date.now() - jwksAt > 3600e3) { jwksCache = await (await fetch(env.SUPABASE_URL + "/auth/v1/.well-known/jwks.json")).json(); jwksAt = Date.now(); }
+    if (!jwksCache || Date.now() - jwksAt > 3600e3) { jwksCache = await (await fetch(SUPA + "/auth/v1/.well-known/jwks.json")).json(); jwksAt = Date.now(); }
     const jwk = (jwksCache.keys || []).find((k) => k.kid === header.kid);
     if (!jwk) return null;
     const alg = header.alg === "ES256" ? { name: "ECDSA", namedCurve: "P-256" } : { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" };

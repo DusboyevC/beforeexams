@@ -65,9 +65,7 @@
   }
   libBtn.addEventListener("click", function (e) {
     e.preventDefault();
-    if (matchMedia("(hover: none)").matches) { menuOpen(!libMenu.classList.contains("open")); return; }
-    go("/", new URLSearchParams());
-    jumpTo(".finder");
+    menuOpen(!libMenu.classList.contains("open"));   // "More" / "Menu" opens the list, it is not a page
   });
   document.addEventListener("click", function (e) { if (!libMenu.contains(e.target)) menuOpen(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { menuOpen(false); libMenu.classList.add("shut"); if (libMenu.contains(document.activeElement)) document.activeElement.blur(); } });
@@ -87,6 +85,28 @@
   libMenu.querySelectorAll("[data-goto]").forEach(function (a) {
     a.addEventListener("click", function (e) { e.preventDefault(); openMode(a.dataset.goto); });
   });
+  document.querySelectorAll("#topLinks [data-goto]").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); openMode(a.dataset.goto); });
+  });
+  /* the top links and the phone tab bar show where you are */
+  function paintNav() {
+    var r = parse(), mode = r.params.get("mode") || (r.path === "/" && r.params.get("subject") ? "topicals" : "");
+    var top = /^\/practice/.test(r.path) ? "practice" : r.path === "/" ? mode : /^\/view\//.test(r.path) ? "" : /^\/notes\//.test(r.path) ? "notes" : /^\/topic\//.test(r.path) ? "topicals" : "";
+    document.querySelectorAll("#topLinks [data-top]").forEach(function (a) { if (a.dataset.top === top) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    var tab = /^\/practice/.test(r.path) ? "practice" : r.path === "/saved" ? "saved" : r.path === "/account" ? "account" : /^\/(about|admin|support|grades|worksheet)$/.test(r.path) ? "" : "lib";
+    document.querySelectorAll("#tabbar [data-tab]").forEach(function (a) { if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  }
+  window.addEventListener("hashchange", paintNav);
+  /* the floating bar is as wide as what it holds (links, buttons and toggles change with sign-in and install), never wider than the window */
+  function fitPill() {
+    var inner = document.querySelector(".topbar-inner"), act = document.querySelector(".topbar-actions"), brand = inner && inner.querySelector(".brand");
+    if (!inner || !act || !brand) return;
+    var need = Math.ceil(brand.getBoundingClientRect().width + act.scrollWidth + 52);
+    document.documentElement.style.setProperty("--pill-w", need + "px");
+  }
+  window.addEventListener("resize", fitPill);
+  if (window.ResizeObserver) new ResizeObserver(fitPill).observe(document.querySelector(".topbar-actions"));
+  setTimeout(fitPill, 0); setTimeout(fitPill, 1500);
 
   /* routing */
   function parse() {
@@ -96,11 +116,12 @@
     var params = new URLSearchParams(q >= 0 ? h.slice(q + 1) : "");
     return { path: path, params: params };
   }
+  setTimeout(function () { paintNav(); }, 0);
   function go(path, params, replace) {
     var qs = params ? params.toString() : "";
     var target = "#" + path + (qs ? "?" + qs : "");
     if (replace) history.replaceState(null, "", target); else location.hash = target;
-    render();
+    render(); paintNav();
   }
 
   /* index */
@@ -121,10 +142,10 @@
 
   /* shortcuts to the tools students miss when they only browse papers */
   function quickRow() {
-    var ICON = { mock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>', sheet: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>', mcq: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>', grade: '<path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-5"/>' };
+    var ICON = { mock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>', sheet: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>', mcq: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>', grade: '<path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-5"/>', off: '<path d="M12 3v11M7.5 9.5 12 14l4.5-4.5"/><path d="M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/>' };
     var go = function (href, key, title, sub) { return '<a class="quick-item q-' + key + '" href="' + href + '"><span class="q-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + ICON[key] + '</svg></span><span class="q-txt"><b>' + title + '</b><span>' + sub + '</span></span></a>'; };
     return '<nav class="quick" aria-label="Tools">' + go("#/account", "mock", "Take a timed mock", "A real paper against the clock") + go("#/worksheet", "sheet", "Make a worksheet", "Mix topics and years into one PDF") +
-      go("#/practice", "mcq", "Practise multiple choice", "Marked as you answer") + go("#/grades", "grade", "Grade calculator", "Real Cambridge thresholds") + '</nav>';
+      go("#/practice", "mcq", "Practise multiple choice", "Marked as you answer") + go("#/grades", "grade", "Grade calculator", "Real Cambridge thresholds") + (window.BE_offline && window.BE_offline.ok ? go("#/saved", "off", "Save a subject offline", "Revise with no internet") : '') + '</nav>';
   }
   /* "Download it your way": the download choices most students never find, shown on the home page with a tiny picture of
      each (question pages Q, mark scheme pages M), and a button into the biggest topic of their own subject */
@@ -141,7 +162,7 @@
       '<p class="dw-sub">Pick any years of a topic and get them as <b>one PDF</b>, newest first, numbered from 1, with a cover page.</p></div>' +
       '<a class="mini primary dw-go" href="#/topic/' + top.id + '">Try it on ' + esc(baseName(top)) + '</a></div>' +
       '<div class="dw-grid">' + ways.map(function (w) { return '<a class="dw-way" href="#/topic/' + top.id + '">' + stack(w[0]) + '<b>' + w[1] + '</b><span>' + w[2] + '</span></a>'; }).join("") + '</div>' +
-      '<p class="dw-more"><span>Also: tick years as done, make a worksheet from several topics, or practise multiple choice online with instant marking.</span><a href="#/worksheet">Worksheet maker</a><a href="#/practice">Practice</a></p></section>';
+      '<p class="dw-more"><span>Also: tick years as done, make a worksheet from several topics, or practise multiple choice online with instant marking.</span><a href="#/worksheet">Worksheet maker</a><a href="#/practice">Practice</a>' + (window.BE_offline && window.BE_offline.ok ? '<a href="#/saved?s=' + s.key + '">Save a whole subject offline</a>' : '') + '</p></section>';
   }
   /* topic shelf: the biggest topics (most questions) of the student's subject, as 3D book covers.
      Swipe, arrows or the side covers move it; the front cover opens the topic. */
@@ -317,14 +338,15 @@
   function libraryView(params) {
     var sKey = params.get("subject");
     var s = subj(sKey);
+    document.body.setAttribute("data-glow", s ? s.key.replace(/^ig-/, "") : "site");   // the colour of the subject actually shown (the last subject can be reopened after the router set it)
     var mode = ["papers", "notes", "guide", "trends", "tips"].indexOf(params.get("mode")) >= 0 ? params.get("mode") : "topicals";
     var lv = currentLevel(params);
     store("be-level", lv);
     var html = '<main class="page"><div class="wrap">' +
       '<div class="finder" id="library"><label class="finder-box">' + I.search.replace('width="16" height="16"', 'width="20" height="20"') +
         '<input id="finder" type="search" autocomplete="off" placeholder="Try ' + FINDER_HINTS[hintAt] + '" aria-label="Search all subjects, papers and topics"></label>' +
-        '<div class="finder-results" id="finderResults" hidden></div>' + finderChips(lv) + '</div>' +
-      (s ? '' : statStrip()) + (s || !window.BE_news ? '' : window.BE_news.html()) + newYearCard() + (s || !window.BE_qotd ? '' : window.BE_qotd.html(lv)) + (s ? '' : downloadWays(lv)) + joinBanner() + bioMeme() + quickRow() + recentRow() + shelfRow(lv, s) +
+        '<div class="finder-results" id="finderResults" hidden></div>' + finderChips(lv) + '</div>' + subjectsBanner(lv) +
+      (s ? '' : statStrip()) + (s || !window.BE_news ? '' : window.BE_news.html()) + newYearCard() + (!window.BE_qotd ? '' : window.BE_qotd.html(lv)) + (s ? '' : promoCards(lv)) + (s || !window.BE_about ? '' : window.BE_about.html()) + joinBanner() + bioMeme() + quickRow() + recentRow() + shelfRow(lv, s) +
       '<div class="lib-head"><h2 class="lib-title">Choose a subject</h2>' +
       '<div class="seg level-seg" role="tablist" aria-label="Level">' +
         '<button role="tab" data-level="ig" aria-selected="' + (lv === "ig") + '">IGCSE</button>' +
@@ -357,13 +379,14 @@
         '<button role="tab" data-mode="guide" aria-selected="' + (mode === "guide") + '"><span class="tab-long">Exam guide</span><span class="tab-short">Guide</span></button>' +
         '<button role="tab" data-mode="trends" aria-selected="' + (mode === "trends") + '">Trends</button>' +
         '<button role="tab" data-mode="tips" aria-selected="' + (mode === "tips") + '"><span class="tab-long">Examiner tips</span><span class="tab-short">Tips</span></button>' +
-        (["ig-biology", "ig-chemistry", "ig-physics", "biology", "chemistry", "physics"].indexOf(s.key) >= 0 ? '<button role="tab" data-go="#/practice?subject=' + s.key + '" aria-selected="false"><span class="tab-long">Practice</span><span class="tab-short">Practice</span></button>' : '') +
-        '<button role="tab" data-go="#/worksheet?subject=' + s.key + '" aria-selected="false"><span class="tab-long">Worksheet maker</span><span class="tab-short">Worksheets</span></button>' +
-        '<button role="tab" data-go="#/grades?subject=' + s.key + '" aria-selected="false"><span class="tab-long">Grade calculator</span><span class="tab-short">Grades</span></button></div></div>' +
+        '</div>' + secTools(s) + '</div>' +
+        (mode === "topicals" && MCQ_KEYS.indexOf(s.key) >= 0 && promoNew("practice") ? '<a class="off-strip prac-strip" href="#/practice?subject=' + s.key + '"><span class="off-strip-ic" aria-hidden="true">' + PRAC_IC + '</span><span class="off-strip-txt"><b>Practise ' + esc(s.name) + ' multiple choice online</b><span>Real past questions, marked the moment you answer</span></span><span class="off-strip-go">Practise</span></a>' : '') +
+        ((mode === "topicals" || mode === "papers") && !s.comingSoon && window.BE_offline && window.BE_offline.ok && promoNew("offline") ? '<a class="off-strip" href="#/saved?s=' + s.key + '"><span class="off-strip-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M7.5 9.5 12 14l4.5-4.5"/><path d="M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></span><span class="off-strip-txt"><b>Take ' + esc(s.name) + ' offline</b><span>All of it (<span data-offsize="' + s.key + '">…</span>) or only the papers and years you need</span></span><span class="off-strip-go">Choose</span></a>' : '') +
         (mode === "tips" ? '<div id="tipsBox" class="tips">' + BE_skel("doc", "Loading examiner tips…", true) + '</div>' : mode === "trends" ? '<div id="trendsBox" class="trends">' + BE_skel("chart", "Loading trends…", true) + '</div>' : mode === "guide" ? guideView(s) : s.comingSoon && mode !== "notes" ? comingSoon(s) : mode === "topicals" ? topicalsView(s, params) : mode === "papers" ? papersView(s, params) : notesList(s)) + '</section>';
     }
     html += howItWorks() + '</div></main>' + footer();
     app.innerHTML = html;
+    if (window.BE_offpack) window.BE_offpack.fill(app);
     if (s && mode === "trends") window.BE_trends.mount(s);
     if (s && mode === "tips") window.BE_tips.mount(s);
 
@@ -508,6 +531,8 @@
       }).join("") + (hits.length > 8 ? '<p class="finder-more">' + (hits.length - 8).toLocaleString() + ' more. Add a subject, year or paper number to narrow it down.</p>' : '')
         : '<p class="finder-more">Nothing found. Try a subject, a year, a paper number or a word from a topic name.</p>';
       list.hidden = false;
+      clearTimeout(box._miss);   // nothing found: noted once the student stops typing, so half-typed words don't count
+      if (!hits.length && raw.length >= 3) box._miss = setTimeout(function () { if (box.value.trim() === raw && window.BE_admin && BE_admin.searchMiss) BE_admin.searchMiss(raw); }, 1500);
     }
     box.addEventListener("input", show);
     var chips = app.querySelector("#finderChips");
@@ -547,6 +572,7 @@
     var list = (DATA.notes || []).filter(function (n) { return n[0] === s.key; });
     if (!list.length) return '<div class="panel empty"><span class="subject-icon" style="margin:0 auto">' + I.file + '</span><h3>Revision notes are coming</h3><p>Notes for ' + esc(s.name) + ' are being written. Topicals and past papers are ready now.</p></div>';
     return '<p class="notes-intro">Short, complete notes for every topic, written to the mark schemes: the definitions examiners want, the equations, worked examples and the common mistakes. Free for everyone.</p>' +
+      '<div class="notes-get"><button class="mini primary" type="button" data-notes-pdf="' + s.key + '">Download all as PDF</button>' + (window.BE_offline && window.BE_offline.ok ? '<a class="mini" href="#/saved?s=' + s.key + '">Save all for offline</a>' : '') + '<span class="muted">' + list.length + ' topics in one file, ready to print or keep</span></div>' +
       '<ul class="panel rows notes-rows">' + list.map(function (n) {
         var slug = n[3].split("/").pop().replace(/\.html$/, "");
         return '<li class="row"><span class="pnum">' + esc(n[1]) + '</span><a class="row-main" href="#/notes/' + s.key + '/' + slug + '"><span class="row-title">' + esc(n[2]) + '</span><span class="row-sub">' + esc(n[4]) + '</span></a>' +
@@ -562,12 +588,54 @@
     var link = function (x, label) { return x ? '<a class="mini" href="#/notes/' + key + '/' + x[3].split("/").pop().replace(/\.html$/, "") + '">' + label + '</a>' : '<span></span>'; };
     app.innerHTML = '<main class="page"><div class="wrap notes-wrap"><a class="back" href="#/?subject=' + key + '&mode=notes">' + I.back + ' ' + esc(s.name) + ' notes</a>' +
       '<p class="label-caps eyebrow">' + LEVEL_NAME[levelOf(s)] + ' · ' + esc(s.name) + ' ' + esc(s.code) + '</p>' +
+      '<div class="notes-get"><button class="mini" type="button" data-notes-pdf="' + key + '" data-notes-one="' + esc(n[3]) + '">Download PDF</button><button class="mini save-off" id="noteSave" type="button" hidden>Save for offline</button></div>' +
       '<article class="notes" id="notesBody">' + BE_skel("doc", "Loading the notes…", true) + '</article>' +
       '<nav class="notes-nav">' + link(prev, "← " + (prev ? esc(prev[2]) : "")) + link(next, (next ? esc(next[2]) : "") + " →") + '</nav></div></main>' + footer();
     window.scrollTo(0, 0);
+    wireSave(document.getElementById("noteSave"), { id: "n-" + key + "-" + slug, title: n[2] + " notes", sub: s.name + " " + s.code + " · Revision notes", href: "#/notes/" + key + "/" + slug, paths: [], data: [n[3]] });
     fetch(n[3]).then(function (r) { return r.text(); }).then(BE_hold).then(function (h) { var el = document.getElementById("notesBody"); if (el) el.innerHTML = h; })
       .catch(function () { var el = document.getElementById("notesBody"); if (el) el.innerHTML = '<p>These notes could not load. Check your connection and refresh.</p>'; });
   }
+  /* notes as a PDF: the notes in a hidden frame with the site's own note styles in light colours, then the browser's
+     print dialog, where "Save as PDF" keeps them as a file. One topic, or every topic of a subject with a cover line. */
+  function printNotes(key, one) {
+    var s = subj(key), list = (DATA.notes || []).filter(function (n) { return n[0] === key && (!one || n[3] === one); });
+    if (!s || !list.length) return;
+    toast(list.length > 1 ? "Getting " + list.length + " topics ready…" : "Getting the PDF ready…");
+    Promise.all(list.map(function (n) { return fetch(n[3]).then(function (r) { if (!r.ok) throw new Error(); return r.text(); }); })).then(function (parts) {
+      var old = document.getElementById("notesPrint"); if (old) old.remove();
+      var f = document.createElement("iframe"); f.id = "notesPrint"; f.setAttribute("aria-hidden", "true");
+      f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden";
+      document.body.appendChild(f);
+      var title = (list.length > 1 ? s.name + " revision notes" : list[0][2] + " · " + s.name + " notes") + " · BeforeExams";
+      var d = f.contentDocument;
+      d.open();
+      d.write('<!doctype html><html data-theme="light"><head><meta charset="utf-8"><title>' + esc(title) + '</title><link rel="stylesheet" href="/assets/style.css">' +
+        '<style>html,body{background:#fff!important;color:#1a1a18}body{margin:0;padding:0}main.page::before{display:none!important}.notes{font-size:11pt;line-height:1.55;color:#1a1a18}.notes h1{font-size:18pt;margin:0 0 8pt}.pn-topic{break-before:page}.pn-topic:first-of-type{break-before:auto}' +
+        '.pn-cover{margin:0 0 18pt;padding-bottom:10pt;border-bottom:1px solid #ccc;font:600 10pt/1.4 system-ui,sans-serif;color:#555}@page{margin:16mm 15mm}</style></head><body>' +
+        '<div class="pn-cover">' + esc(LEVEL_NAME[levelOf(s)] + " · " + s.name + " " + s.code + " · Revision notes · BeforeExams (free at beforexams.netlify.app)") + '</div>' +
+        parts.map(function (h) { return '<section class="pn-topic notes">' + h + '</section>'; }).join("") + '</body></html>');
+      d.close();
+      var go = function () { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { toast("Printing didn't open. Try again."); } };
+      var link = d.querySelector("link"); if (link && !link.sheet) link.addEventListener("load", function () { setTimeout(go, 150); }); else setTimeout(go, 150);
+    }).catch(function () { toast("The notes couldn't load. Check your connection and try again."); });
+  }
+  /* notes as a PDF: ready-made files in /notes-pdf/ (pipeline/build_notes_pdf.py), saved straight to the device.
+     If a file isn't there (notes added since the last build) or can't be fetched, the print dialog above is the fallback. */
+  function downloadNotes(key, one) {
+    var s = subj(key); if (!s) return;
+    var n = one && (DATA.notes || []).filter(function (x) { return x[0] === key && x[3] === one; })[0];
+    var url = "/notes-pdf/" + key + "/" + (one ? one.split("/").pop().replace(/\.html$/, "") : "all") + ".pdf";
+    var name = (n ? n[2] + " - " + s.name + " notes" : s.name + " revision notes") + " - BeforeExams.pdf";
+    toast("Downloading…");
+    fetch(url).then(function (r) { if (!r.ok || !/pdf/.test(r.headers.get("content-type") || "")) throw new Error(); return r.blob(); }).then(function (blob) {
+      var a = document.createElement("a"), u = URL.createObjectURL(blob);
+      a.href = u; a.download = name.replace(/[\/:*?"<>|]/g, ""); document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+      toast("Saved to your downloads");
+    }).catch(function () { printNotes(key, one); });
+  }
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-notes-pdf]"); if (b) downloadNotes(b.dataset.notesPdf, b.dataset.notesOne || null); });
   function setLevel(lv, fromFilm) {
     var p = new URLSearchParams();
     if (lv) { p.set("level", lv); store("be-level", lv); }
@@ -648,6 +716,76 @@
     }
     window.BE_study.account(app, params);
   }
+  /* ---------- offline ---------- */
+  function savedFile(p, params) {   // the file this view would open is on this device
+    var o = window.BE_offline; if (!o) return false;
+    var y = ((DATA.years || {})[p.id] || []).filter(function (r) { return String(r[0]) === params.get("y"); })[0];
+    return o.hasPath(y ? y[1] : p.qp);
+  }
+  function viewerSaveItem(p, id, params, title, sub) {
+    if (p.kind !== "topical") return { id: "p-" + id, title: title, sub: sub, href: "#/view/" + id, paths: [p.qp, p.ms].filter(Boolean) };
+    var y = ((DATA.years || {})[p.id] || []).filter(function (r) { return String(r[0]) === params.get("y"); })[0];
+    if (y) return { id: id + "-" + y[0], title: title, sub: sub, href: "#/view/" + id + "?y=" + y[0], paths: [y[1]], data: ["/assets/pages/" + id + ".json", "/assets/jump/" + id + "-" + y[0] + ".json"] };
+    if (params.get("y") === "all") {   // a split topic's "All years": every year file of every part
+      var paths = [], data = [];
+      topicGroup(p).forEach(function (t) { ((DATA.years || {})[t.id] || []).forEach(function (r) { paths.push(r[1]); data.push("/assets/jump/" + t.id + "-" + r[0] + ".json"); }); data.push("/assets/pages/" + t.id + ".json"); });
+      return { id: id + "-all", title: title, sub: sub, href: "#/view/" + id + "?y=all", paths: paths, data: data };
+    }
+    return { id: id, title: title, sub: sub, href: "#/view/" + id, paths: [p.qp], data: ["/assets/jump/" + id + ".json"] };
+  }
+  function wireSave(btn, item) {
+    var o = window.BE_offline; if (!btn || !o || !o.ok || !(item.paths.length || (item.data || []).length)) return;
+    function paint() { var on = o.isSaved(item.id); btn.setAttribute("aria-pressed", String(on)); btn.textContent = on ? "✓ Saved for offline" : "Save for offline"; btn.title = on ? "On this device. Click to remove" : "Keep this on this device to open without internet"; }
+    btn.hidden = false; paint();
+    btn.addEventListener("click", function () {
+      if (o.isSaved(item.id)) { o.remove(item.id).then(paint); return; }
+      btn.disabled = true; btn.textContent = "Saving…";
+      o.save(item, function (d, n) { if (n > 1) btn.textContent = "Saving " + d + " of " + n + "…"; })
+        .then(function () { btn.disabled = false; paint(); toast("Saved. It opens without internet now. Tip: you can save a whole subject at once from Library → Save offline."); })
+        .catch(function (e) { btn.disabled = false; paint(); if (e && e.message === "login") window.BE_auth.open(function () { btn.click(); }); else toast("That couldn't be saved. Check your connection and try again."); });
+    });
+  }
+  function savedView(params) {
+    var o = window.BE_offline;
+    document.body.setAttribute("data-glow", "site");
+    function draw() {
+      var items = o ? o.list() : {}, ids = Object.keys(items).sort(function (a, b) { return items[b].at - items[a].at; });
+      var total = ids.reduce(function (t, k) { return t + (items[k].bytes || 0); }, 0);
+      app.innerHTML = '<main class="page"><div class="wrap saved-page"><a class="back" href="#/">' + I.back + ' Library</a>' +
+        '<h1 class="font-brand">Save for offline</h1><p class="lede">Keep a whole subject, or single papers and topical years, on this device. Everything saved opens with no internet, from here or from the library.</p>' +
+        (o && o.ios ? '<p class="panel saved-hint">On iPhone or iPad: tap <b>Share</b>, then <b>Add to Home Screen</b> to keep BeforeExams as an app.</p>' : '') +
+        (o && o.canInstall() ? '<p><button class="mini primary" id="savedInstall" type="button">Install BeforeExams as an app</button></p>' : '') +
+        (!o || !o.ok ? '<div class="panel empty"><h3>This browser can\'t save for offline</h3><p>Try Chrome, Edge, Safari or Firefox.</p></div>' :
+        '<div id="packBox"></div><h2 class="saved-h">On this device</h2><div class="saved-bar"><span>' + (ids.length ? ids.length + (ids.length === 1 ? " item · " : " items · ") + o.mb(total) : "Nothing saved yet") + '</span>' + (ids.length ? '<button class="mini" id="savedClear" type="button">Remove everything</button>' : '') + '</div>' +
+        (ids.length ? '<div class="saved-list">' + ids.map(function (k) { var it = items[k]; return '<div class="panel saved-row"><a href="' + esc(it.href) + '"><b>' + esc(it.title) + '</b><small>' + esc(it.sub) + ' · ' + o.mb(it.bytes || 0) + (it.partial ? ' · partly saved' : '') + '</small></a><button class="mini" type="button" data-rm="' + esc(k) + '">Remove</button></div>'; }).join("") + '</div>'
+          : '<div class="panel empty"><h3>Nothing saved yet</h3><p>Save a whole subject above, or open a past paper or a topical year and press <b>Save for offline</b>.</p></div>') +
+        '<p class="muted" id="savedQuota"></p>') + '</div></main>' + footer();
+      app.querySelectorAll("[data-rm]").forEach(function (b) { b.addEventListener("click", function () { o.remove(b.dataset.rm).then(draw); }); });
+      var c = document.getElementById("savedClear"); if (c) c.addEventListener("click", function () { if (confirm("Remove everything saved for offline on this device?")) o.removeAll().then(draw); });
+      var ins = document.getElementById("savedInstall"); if (ins) ins.addEventListener("click", function () { o.install().then(draw); });
+      if (o && o.ok && window.BE_offpack && !window.BE_offpack.busy()) window.BE_offpack.mount(document.getElementById("packBox"), first ? params : null, draw);
+      if (o && o.ok) o.estimate().then(function (e) { var q = document.getElementById("savedQuota"); if (q && e.quota) q.textContent = "This browser lets BeforeExams use up to about " + o.mb(e.quota) + " on this device."; });
+    }
+    var first = true; draw(); first = false; window.scrollTo(0, 0);
+  }
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("#installBtn"); if (b && window.BE_offline) window.BE_offline.install(); });
+  /* "Help keep it free": ways to help that cost nothing, and a Donate card once config.js has a donation page */
+  function supportView() {
+    document.body.setAttribute("data-glow", "site");
+    var ic = function (p) { return '<span class="sup-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg></span>'; };
+    var cards = [
+      [ic('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>'), "Share it with your class", "The biggest help of all. Send BeforeExams to a friend, your class group or your school's Telegram chat.", '<button class="mini primary" type="button" data-share="BeforeExams">Share BeforeExams</button>'],
+      [ic('<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>'), "Report a mistake", "Seen a wrong answer, a cut-off question or a question in the wrong topic? Open the paper and press <b>Report a mistake</b>. Every report gets checked.", '<a class="mini" href="#/">Open the library</a>'],
+      [ic('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'), "Tell your teacher", "Teachers can make class worksheets from any topics and years in one PDF, free, with mark schemes.", '<a class="mini" href="#/worksheet">Worksheet maker</a>'],
+      [ic('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'), "Ideas, notes and help", "Have an idea, or want to help write revision notes for a subject? Message us.", '<span class="sup-links">' + contactLinks() + '</span>']
+    ];
+    var donate = window.BE_DONATE ? '<section class="panel sup-donate"><div><h2>Donate</h2><p>BeforeExams stays free for everyone. If it helped you and you would like to, you can buy the makers a coffee. Every bit pays for hosting.</p></div><a class="mini primary" href="' + esc(window.BE_DONATE) + '" target="_blank" rel="noopener">Donate</a></section>' : '';
+    app.innerHTML = '<main class="page"><div class="wrap sup-page"><a class="back" href="#/">' + I.back + ' Library</a>' +
+      '<h1 class="font-brand">Help keep BeforeExams free</h1><p class="lede">BeforeExams is free for every student, with no adverts and no paywall. Two students make it in their own time. These help the most, and they cost nothing.</p>' +
+      '<div class="sup-grid">' + cards.map(function (c) { return '<section class="panel sup-card">' + c[0] + '<h2>' + c[1] + '</h2><p>' + c[2] + '</p><div class="sup-act">' + c[3] + '</div></section>'; }).join("") + '</div>' + donate +
+      '</div></main>' + footer();
+    window.scrollTo(0, 0);
+  }
   function aboutView() {
     var t = totals();
     var rows = DATA.subjects.map(function (x) {
@@ -716,8 +854,9 @@
             var v = String(m[k]).replace(/^@/, ""), href = /^https?:/.test(v) ? v : LINK[k][1] + (k === "email" ? v : encodeURIComponent(v));
             return '<a href="' + esc(href) + '"' + (k === "email" ? '' : ' target="_blank" rel="noopener"') + ' aria-label="' + LINK[k][0] + ': ' + esc(m.name) + '" title="' + LINK[k][0] + '"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + LINK[k][2] + '</svg></a>';
           }).join("");
-          return '<li><article class="tm-card"><div class="tm-photo-wrap">' + (m.photo ? '<img class="tm-photo" src="' + esc(m.photo) + '" alt="" loading="lazy" decoding="async">' : '<span class="tm-initials" aria-hidden="true">' + esc(ini) + '</span>') +
-            '<h4 class="tm-name">' + esc(m.name) + '</h4></div>' + (m.role ? '<p class="tm-role">' + esc(m.role) + '</p>' : '') + (links ? '<div class="tm-foot"><div class="tm-links">' + links + '</div></div>' : '') + '</article></li>';
+          // a round picture (or the person's initials when there is none), the name under it, then the links
+          return '<li><article class="tm-card tm-round">' + (m.photo ? '<img class="tm-avatar tm-avatar-img" src="' + esc(m.photo) + '" alt="" loading="lazy" decoding="async">' : '<span class="tm-avatar" aria-hidden="true">' + esc(ini) + '</span>') +
+            '<h4 class="tm-name-plain">' + esc(m.name) + '</h4>' + (m.role ? '<p class="tm-role">' + esc(m.role) + '</p>' : '') + (links ? '<div class="tm-foot"><div class="tm-links">' + links + '</div></div>' : '') + '</article></li>';
         }).join("") + '</ul></section>';
       }).join("");
     }).catch(function () { box.innerHTML = '<p class="st-note">The team could not load. Check your connection and refresh.</p>'; });
@@ -865,7 +1004,9 @@
         if (phoneReader()) { phonePages(el, u, +page || 1); return; }
         if (f) f.src = u + "#" + (page ? "page=" + page + "&" : "") + "toolbar=1&navpanes=0";
       };
-      window.BE_auth.signedUrl(path, fileUrl(path)).then(show).catch(function (e) {
+      (window.BE_offline ? window.BE_offline.blobUrl(path) : Promise.resolve(null)).then(function (b) {   // saved on this device: open it from here
+        return b || window.BE_auth.signedUrl(path, fileUrl(path));
+      }).then(show).catch(function (e) {
         if (e.message === "login") { window.BE_auth.open(render); return; }
         window.BE_net.why().then(function (why) { paneError(el, why); });
       });
@@ -926,6 +1067,92 @@
     n.addEventListener("click", function (e) { var b = e.target.closest("[data-n]"); if (!b) return; n.remove(); if (b.dataset.n === "up") window.BE_auth.signup(); });
     setTimeout(function () { if (document.body.contains(n)) { n.classList.remove("on"); setTimeout(function () { n.remove(); }, 300); } }, 12000);
   };
+  var PRAC_IC = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>';
+  var MCQ_KEYS = ["ig-biology", "ig-chemistry", "ig-physics", "biology", "chemistry", "physics"];
+  /* multiple choice practice, on the home page: answer online with instant marking */
+  /* feature cards on the home page: a newcomer sees each one on up to PROMO_MAX visits, never again once the feature was used,
+     and at most two at a time so the page stays light. Counts live on this device and, when signed in, in the account. */
+  var PROMO_MAX = 10, PROMO_USED = 99;
+  function promoState() {
+    var st = {}; try { st = JSON.parse(store("be-promo") || "{}") || {}; } catch (e) { st = {}; }
+    var u = window.BE_auth && window.BE_auth.user && window.BE_auth.user(), m = u && u.user_metadata && u.user_metadata.be_promo;
+    if (m) Object.keys(m).forEach(function (k) { st[k] = Math.max(st[k] || 0, +m[k] || 0); });
+    return st;
+  }
+  var promoSync = 0;
+  function promoSave(st) {
+    store("be-promo", JSON.stringify(st));
+    clearTimeout(promoSync);
+    promoSync = setTimeout(function () { if (window.BE_auth && window.BE_auth.setMeta && window.BE_auth.user && window.BE_auth.user()) window.BE_auth.setMeta({ be_promo: st }).catch(function () {}); }, 4000);
+  }
+  function promoUsed(key) { var st = promoState(); if ((st[key] || 0) >= PROMO_USED) return; st[key] = PROMO_USED; promoSave(st); }
+  function promoNew(key) { return (promoState()[key] || 0) < PROMO_MAX; }
+  /* the subject's tools: pages of their own, so links with icons under the tabs rather than more tabs */
+  function secTools(s) {
+    var ic = function (d) { return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+    var t = [];
+    if (MCQ_KEYS.indexOf(s.key) >= 0) t.push(['#/practice?subject=' + s.key, ic('<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>'), "Practice", "Multiple choice"]);
+    t.push(['#/worksheet?subject=' + s.key, ic('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>'), ["Worksheet maker", "Worksheets"], "Mix topics into a PDF"]);
+    t.push(['#/grades?subject=' + s.key, ic('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4"/>'), ["Grade calculator", "Grades"], "Real thresholds"]);
+    if (window.BE_offline && window.BE_offline.ok && !s.comingSoon) t.push(['#/saved?s=' + s.key, ic('<path d="M12 3v11M7.5 9.5 12 14l4.5-4.5"/><path d="M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/>'), "Save offline", '<span data-offsize="' + s.key + '">…</span>']);
+    return '<nav class="sec-tools" aria-label="' + esc(s.name) + ' tools">' + t.map(function (x) {
+      return '<a class="sec-tool" href="' + x[0] + '"><span class="sec-tool-ic">' + x[1] + '</span><span class="sec-tool-txt"><b>' + (typeof x[2] === "string" ? x[2] : '<span class="tool-long">' + x[2][0] + '</span><span class="tool-short">' + x[2][1] + '</span>') + '</b><small>' + x[3] + '</small></span></a>';
+    }).join("") + '</nav>';
+  }
+  function promoCards(lv) {
+    var st = promoState(), seen = {}; try { seen = JSON.parse(sessionStorage.getItem("be-promo-s") || "{}") || {}; } catch (e) {}
+    var off = window.BE_offline && window.BE_offline.ok && window.BE_offline.list ? Object.keys(window.BE_offline.list()).length : 0;
+    if (off) st.offline = PROMO_USED;   // already saved something: they know
+    var list = [["offline", function () { return offlineCard(lv); }], ["practice", function () { return practiceCard(lv); }], ["mock", mockCard], ["downloads", function () { return downloadWays(lv); }]];
+    var out = [], changed = false;
+    for (var i = 0; i < list.length && out.length < 2; i++) {
+      var k = list[i][0]; if ((st[k] || 0) >= PROMO_MAX) continue;
+      var h = list[i][1](); if (!h) continue;
+      out.push(h);
+      if (!seen[k]) { seen[k] = 1; st[k] = (st[k] || 0) + 1; changed = true; }   // one count per visit, however often the home page redraws
+    }
+    try { sessionStorage.setItem("be-promo-s", JSON.stringify(seen)); } catch (e) {}
+    if (changed || off) promoSave(st);
+    return out.join("");
+  }
+  function practiceCard(lv) {
+    var subs = DATA.subjects.filter(function (x) { return levelOf(x) === lv && MCQ_KEYS.indexOf(x.key) >= 0; });
+    if (!subs.length) return "";
+    var demo = '<div class="pc-demo" aria-hidden="true"><p class="pc-q">Which particle has no charge?</p>' +
+      [["A", "electron"], ["B", "neutron", 1], ["C", "proton"], ["D", "ion"]].map(function (o) { return '<span class="pc-opt' + (o[2] ? ' is-right' : '') + '"><b>' + o[0] + '</b>' + o[1] + (o[2] ? '<i>Correct</i>' : '') + '</span>'; }).join("") + '</div>';
+    return '<section class="pcard" aria-labelledby="pcTitle">' + demo +
+      '<div class="pc-body"><p class="offc-eyebrow">Free, marked as you go</p><h2 id="pcTitle" class="offc-title">Practise multiple choice online</h2>' +
+      '<p class="offc-sub">Every real ' + (lv === "ig" ? "Paper 1 and 2" : "Paper 1") + ' question, one at a time. Tap A, B, C or D and see straight away if you are right. Pick topics and years, or practise a whole topic. Wrong answers are kept, so you can come back and beat them.</p>' +
+      '<div class="offc-subs">' + subs.map(function (x) { return '<a class="offc-sub-link" href="#/practice?subject=' + x.key + '"><b>' + esc(x.name) + '</b><span>Practise</span></a>'; }).join("") + '</div>' +
+      '<div class="offc-actions"><a class="mini primary offc-go" href="#/practice?subject=' + subs[0].key + '">Start practising</a><a class="offc-mine" href="#/practice?review=wrong">Try your wrong answers again</a></div></div></section>';
+  }
+  /* timed mock tests, on the home page: a real paper against the clock, marked, with scores kept */
+  function mockCard() {
+    var demo = '<div class="mk-demo" aria-hidden="true"><div class="mk-clock"><svg viewBox="0 0 120 120" width="112" height="112"><circle cx="60" cy="60" r="50" class="mk-ring"/><circle cx="60" cy="60" r="50" class="mk-arc"/></svg><b>1:14:59</b><small>left</small></div>' +
+      '<div class="mk-score"><span>Last mock</span><b>62 / 75</b><i style="--w:83%"></i></div></div>';
+    return '<section class="pcard mcard" aria-labelledby="mcTitle">' + demo +
+      '<div class="pc-body"><p class="offc-eyebrow">Free with an account</p><h2 id="mcTitle" class="offc-title">Sit a timed mock exam</h2>' +
+      '<p class="offc-sub">Pick a real past paper and sit it against the official time, like the exam hall. When the clock stops, mark it question by question with the mark scheme, see which topics cost you marks, and watch your scores climb on a chart as exam day gets closer.</p>' +
+      '<ul class="mk-list"><li>The real time limit, with a clock that survives a reload</li><li>Marks per question, matched to topics</li><li>Every score kept, with progress charts and exam countdowns</li></ul>' +
+      '<div class="offc-actions"><a class="mini primary offc-go" href="#/account">Start a mock</a><a class="offc-mine" href="#/grades">Or check a grade</a></div></div></section>';
+  }
+  /* "Revise with no internet": the subject download, on the home page with the sizes of the student's own level */
+  function offlineCard(lv) {
+    if (!window.BE_offline || !window.BE_offline.ok) return "";
+    var mine = shelfSubject(lv), subs = DATA.subjects.filter(function (x) { return levelOf(x) === lv && !x.comingSoon; });
+    if (mine) subs.sort(function (a, b) { return (b.key === mine.key) - (a.key === mine.key); });
+    return '<section class="offc" aria-labelledby="offcTitle">' +
+      '<div class="offc-art" aria-hidden="true"><svg viewBox="0 0 120 120" width="120" height="120" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
+        '<rect class="offc-dev" x="30" y="14" width="60" height="92" rx="10"/><path class="offc-dev" d="M52 98h16"/>' +
+        '<g class="offc-sheets"><rect x="42" y="30" width="36" height="12" rx="3"/><rect x="42" y="47" width="36" height="12" rx="3"/><rect x="42" y="64" width="36" height="12" rx="3"/></g>' +
+        '<g class="offc-down"><circle cx="92" cy="26" r="15"/><path d="M92 18v14M86 27l6 6 6-6"/></g>' +
+        '<g class="offc-nowifi"><path d="M10 92a20 20 0 0 1 26 0M15 98a12 12 0 0 1 16 0"/><circle cx="23" cy="104" r="1.6"/><path d="M8 84l30 26"/></g></svg></div>' +
+      '<div class="offc-body"><p class="offc-eyebrow"><span class="offc-new">New</span> Works with no internet</p>' +
+        '<h2 id="offcTitle" class="offc-title">Take a whole subject offline</h2>' +
+        '<p class="offc-sub">Save past papers, mark schemes and topicals on your phone or laptop in one go, for the bus, a flight or a school with bad Wi-Fi. Pick only Paper 1, only topicals or just the last few years. You see the size before anything downloads.</p>' +
+        '<div class="offc-subs">' + subs.map(function (x) { return '<a class="offc-sub-link" href="#/saved?s=' + x.key + '"><b>' + esc(x.name) + '</b><span data-offsize="' + x.key + '">…</span></a>'; }).join("") + '</div>' +
+        '<div class="offc-actions"><a class="mini primary offc-go" href="#/saved' + (mine ? '?s=' + mine.key : '') + '">Choose what to save</a>' + (window.BE_offline.isSaved && Object.keys(window.BE_offline.list()).length ? '<a class="offc-mine" href="#/saved">On this device: ' + Object.keys(window.BE_offline.list()).length + ' saved</a>' : '') + '</div></div></section>';
+  }
   /* New Year season (season.js decides the dates) */
   function newYearCard() {
     if (!window.BE_season || !window.BE_season.active) return "";
@@ -945,9 +1172,23 @@
       '<div class="ny-side"><p class="ny-count"><strong>' + days + '</strong><span>days ' + what + '</span></p>' +
       '<a class="ny-go" href="#/practice">Practise questions</a></div></section>';
   }
+  /* signed in but no subjects chosen yet: ask, because choosing them puts them first everywhere */
+  function subjectsBanner(lv) {
+    var st = window.BE_study, u = window.BE_auth && window.BE_auth.user && window.BE_auth.user();
+    if (!u || !st || !st.loaded || !st.loaded()) return "";
+    var p = st.profile && st.profile();
+    if (p && p.subjects && p.subjects.length) return "";
+    var later = +(store("be-subj-later") || 0); if (later && Date.now() - later < 3 * 864e5) return "";
+    var subs = DATA.subjects.filter(function (x) { return levelOf(x) === lv && !x.comingSoon; });
+    return '<section class="subj-ask glass" id="subjAsk"><div class="subj-ask-txt"><p class="offc-eyebrow">One step left</p><h2>Choose your subjects</h2>' +
+      '<p>Tell BeforeExams what you take, and your subjects come first in the library, in practice and in the question of the day. Your exam dates and progress targets go with them.</p>' +
+      '<div class="subj-ask-chips" aria-hidden="true">' + subs.map(function (x) { return '<span>' + esc(x.name) + '</span>'; }).join("") + '</div></div>' +
+      '<div class="subj-ask-act"><a class="mini primary offc-go" href="#/account">Choose my subjects</a><button class="join-x" type="button" id="subjLater" aria-label="Remind me later">Later</button></div></section>';
+  }
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#subjLater")) { store("be-subj-later", String(Date.now())); var b = document.getElementById("subjAsk"); if (b) b.remove(); } });
   function joinBanner() {
     if (!guest() || store("be-join-hide")) return "";
-    return '<section class="join" id="joinBanner"><div><b>Make a free account</b><p>Open every topical, join years into one PDF, practise questions with instant marking, and keep your scores, ticks and stars on every device.</p></div>' +
+    return '<section class="join glass" id="joinBanner"><div><b>Make a free account</b><p>Open every topical, choose your subjects so they come first, join years into one PDF, practise with instant marking, and keep your scores, ticks and stars on every device.</p></div>' +
       '<div class="join-actions"><button class="mini primary" type="button" id="joinUp">Sign up free</button><button class="join-x" type="button" id="joinX" aria-label="Hide">×</button></div></section>';
   }
   document.addEventListener("click", function (e) {
@@ -969,28 +1210,44 @@
     });
   };
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-share]"); if (b) window.BE_share(b.getAttribute("data-share")); });
-  /* full screen PDF: the browser's own full screen where it exists, otherwise the pane fills the window */
+  /* full screen PDF: fills the site's window (the taskbar and browser stay), not the whole screen. In side by side,
+     both panes fill the window together. Esc, F or the button again closes it */
+  function maxTarget(pane) { return pane.closest(".viewer-body.split") || pane; }
+  var FULL_ON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="lbl"> Exit full screen</span><kbd class="pane-kbd">Esc</kbd>';
+  var FULL_OFF = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl"> Full screen</span>';
+  function paintFull(root, on) {   // the button says what it does now: an inward icon, "Exit full screen" and the Esc key while full screen
+    (root || document).querySelectorAll("[data-full]").forEach(function (b) {
+      b.innerHTML = on ? FULL_ON : FULL_OFF; b.classList.toggle("pane-exit", on);
+      b.title = on ? "Exit full screen (Esc or F)" : "Full screen (F)"; b.setAttribute("aria-label", on ? "Exit full screen" : "Full screen");
+    });
+  }
+  function closeMax() {
+    document.querySelectorAll(".pane-max").forEach(function (p) { p.classList.remove("pane-max"); paintFull(p, false); });
+    document.body.classList.remove("has-pane-max");
+  }
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-full]"); if (!b) return;
     var pane = b.closest(".pane"); if (!pane) return;
-    if (document.fullscreenElement || pane.classList.contains("pane-max")) { if (document.fullscreenElement) document.exitFullscreen(); pane.classList.remove("pane-max"); document.body.classList.remove("has-pane-max"); return; }
-    var fill = function () { if (!document.fullscreenElement) { pane.classList.add("pane-max"); document.body.classList.add("has-pane-max"); } };
-    // some browsers (embedded ones) neither enter full screen nor report an error: fill the window if nothing happened
-    if (pane.requestFullscreen && !/iPhone|iPad/.test(navigator.userAgent)) { pane.requestFullscreen().catch(fill); setTimeout(fill, 500); }
-    else { pane.classList.add("pane-max"); document.body.classList.add("has-pane-max"); }
+    var t = maxTarget(pane);
+    if (t.classList.contains("pane-max")) { closeMax(); return; }
+    closeMax(); t.classList.add("pane-max"); document.body.classList.add("has-pane-max"); paintFull(t, true);
   });
-  document.addEventListener("fullscreenchange", function () {
-    if (document.fullscreenElement) document.querySelectorAll(".pane-max").forEach(function (p) { p.classList.remove("pane-max"); document.body.classList.remove("has-pane-max"); });   // a slow real full screen wins over the fallback
-    document.querySelectorAll("[data-full] .lbl").forEach(function (l) { l.textContent = document.fullscreenElement ? " Exit full screen" : " Full screen"; }); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { var m = document.querySelector(".pane-max"); if (m) { m.classList.remove("pane-max"); document.body.classList.remove("has-pane-max"); } } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.querySelector(".pane-max")) closeMax(); });
   /* F: full screen for the open paper (the one under the mouse when two are side by side), and F again to leave */
   var paneHover = null;
   document.addEventListener("pointerover", function (e) { var p = e.target.closest && e.target.closest(".pane"); if (p) paneHover = p; }, { passive: true });
+  /* a click inside a PDF hands the keyboard to the browser's PDF viewer, and Esc and F never reach the page.
+     As soon as the mouse is back on the page (toolbar, edges), the page takes the keyboard back, so they work again */
+  document.addEventListener("pointermove", function () {
+    var a = document.activeElement; if (!a || a.tagName !== "IFRAME" || !a.closest(".pane")) return;
+    var b = a.closest(".pane").querySelector("[data-full]");
+    if (b) b.focus({ preventScroll: true }); else a.blur();
+  }, { passive: true });
   document.addEventListener("keydown", function (e) {
     if ((e.key !== "f" && e.key !== "F") || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
     var t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     if (document.body.classList.contains("auth-open") || [].some.call(document.querySelectorAll("dialog[open], [role=dialog]"), function (d) { return d.getBoundingClientRect().width > 0; })) return;   // a box is open on top
-    var on = document.fullscreenElement && document.fullscreenElement.closest && document.fullscreenElement.closest(".pane") || document.querySelector(".pane-max");
+    var mx = document.querySelector(".pane-max"), on = mx && (mx.classList.contains("pane") ? mx : mx.querySelector(".pane"));
     var visible = function (p) { var r = p && p.getBoundingClientRect(); return r && r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
     var pane = on || (visible(paneHover) && document.contains(paneHover) ? paneHover : [].filter.call(document.querySelectorAll(".pane"), visible)[0]);
     var b = pane && pane.querySelector("[data-full]"); if (!b) return;
@@ -1226,9 +1483,10 @@
       '<p class="share-row"><button class="mini share-btn" type="button" data-share="' + esc(name) + '"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share this topic</button></p></header>' +
       '<p class="multi-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span><b>Why is this question here?</b> A question that tests several topics is placed in <b>every</b> topic it covers, not just one. If a question looks like it belongs elsewhere, look through its parts: at least one of them is about ' + esc(name) + '.</span></p>' +
       '<div class="ty-progress" id="tyProgress"></div>' +
+      '<div class="prac-banner" id="tyPracBanner" hidden><span class="prac-ic" aria-hidden="true">' + PRAC_IC + '</span><span class="prac-txt"><b>Practise this topic online</b><span>Answer A, B, C or D and see if you are right straight away. Wrong answers are saved so you can try them again.</span></span><button class="mini primary" type="button" id="tyPracGo">Start practice</button></div>' +
       '<section class="panel topic-years"><div class="ty-bar"><label class="ty-check"><input type="checkbox" id="tyAll"> <span id="tyAllText">Select all</span></label>' +
         '<span class="ty-get"><select class="field" id="tyMode" aria-label="What to include"><option value="both">Questions and mark schemes</option><option value="q">Questions only</option><option value="m">Mark schemes only</option></select>' +
-        '<button class="mini primary" id="tyGet" type="button" disabled>Download selected</button><button class="mini" id="tyPractise" type="button" hidden>Practise online</button></span></div>' +
+        '<button class="mini" id="tySave" type="button" disabled>Save for offline</button><button class="mini primary" id="tyGet" type="button" disabled>Download selected</button><button class="mini" id="tyPractise" type="button" hidden>Practise online</button></span></div>' +
       '<p class="st-error" id="tyErr" role="alert"></p><div id="tyGate"></div>' +
       rows.map(function (r, i) {
         return '<div class="ty-row"><label class="ty-check"><input type="checkbox" data-i="' + i + '"><b>' + esc(r.label) + '</b><span>' + [r.count ? r.count + (r.count === 1 ? " question" : " questions") : "", r.marks ? r.marks + " marks" : ""].filter(Boolean).join(" · ") + '</span></label><button class="ty-done" type="button" data-done="' + i + '" aria-pressed="false" title="Mark as done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span class="lbl">Done</span></button><a class="mini" href="' + r.href + '">Open</a></div>';
@@ -1244,6 +1502,24 @@
       document.getElementById("tyAllText").textContent = all.checked ? "Deselect all" : "Select all";
     }
     boxes.forEach(function (b) { b.addEventListener("change", sync); });
+    var saveBtn = document.getElementById("tySave");
+    if (!window.BE_offline || !window.BE_offline.ok) saveBtn.hidden = true;
+    function syncSave() { var n = picked().filter(function (r) { return r.tid; }).length; saveBtn.disabled = !n; saveBtn.textContent = n > 1 ? "Save " + n + " years for offline" : "Save for offline"; }
+    boxes.forEach(function (b) { b.addEventListener("change", syncSave); });
+    all.addEventListener("change", function () { setTimeout(syncSave, 0); });
+    saveBtn.addEventListener("click", function () {
+      var todo = picked().filter(function (r) { return r.tid; }), n = 0, label = saveBtn.textContent; saveBtn.disabled = true;
+      todo.reduce(function (pr, r) { return pr.then(function () {
+        saveBtn.textContent = "Saving " + (++n) + " of " + todo.length + "…";
+        return window.BE_offline.save({ id: r.tid + "-" + r.year, title: name + " · " + r.label, sub: s.name + " " + p.code + " · Topical", href: "#/view/" + r.tid + "?y=" + r.year,
+          paths: [r.path], data: ["/assets/pages/" + r.tid + ".json", "/assets/jump/" + r.tid + "-" + r.year + ".json"] });
+      }); }, Promise.resolve()).then(function () { saveBtn.textContent = "Saved " + todo.length + " for offline ✓"; setTimeout(syncSave, 2500); })
+        .catch(function (e) {
+          if (e && e.message === "login") { var g = document.getElementById("tyGate"); gateBox(g, function () { g.innerHTML = ""; saveBtn.click(); }); saveBtn.textContent = label; }
+          else saveBtn.textContent = "Couldn't save. Try again";
+          saveBtn.disabled = false;
+        });
+    });
     /* years ticked as done: saved on this device and in the account */
     var doneKey = function (r) { return id + ":" + (r.year || r.label); }, doneBtns = [].slice.call(app.querySelectorAll(".ty-done"));
     function paintDone() {
@@ -1258,7 +1534,11 @@
     window.BE_marks.visit({ group: id, href: "#/topic/" + id, title: name, sub: LEVEL_NAME[levelOf(s)] + " " + s.name + " · " + groupName(s, p.component), subject: p.subject });
     var first = rows.filter(function (r) { return r.tid; })[0], prac = document.getElementById("tyPractise");
     if (first) fetch("/assets/pages/" + first.tid + ".json").then(function (x) { return x.json(); }).then(function (m) {
-      if (Object.keys(m).some(function (y) { return m[y].p.indexOf("x") >= 0; })) prac.hidden = false;   // multiple choice topics only
+      if (Object.keys(m).some(function (y) { return m[y].p.indexOf("x") >= 0; })) {   // multiple choice topics only
+        prac.hidden = false;
+        var ban = document.getElementById("tyPracBanner"), qn = rows.reduce(function (a, r) { return a + (r.count || 0); }, 0);
+        if (ban) { ban.hidden = false; if (qn) ban.querySelector("b").textContent = "Practise all " + qn + " questions online"; document.getElementById("tyPracGo").addEventListener("click", function () { prac.click(); }); }
+      }
     }).catch(function () {});
     prac.addEventListener("click", function () {
       var ys = picked().map(function (r) { return r.year; });
@@ -1315,7 +1595,7 @@
     var p = BY_ID[id];
     if (!p) { app.innerHTML = '<main class="page"><div class="wrap"><div class="panel empty"><h3>Paper not found</h3><p>This link does not match anything in the library.</p><p><a class="mini primary" href="#/">Back to the library</a></p></div></div></main>'; return; }
     var s = subj(p.subject);
-    if (window.BE_auth && !window.BE_auth.canOpen(p)) {
+    if (window.BE_auth && !window.BE_auth.canOpen(p) && !savedFile(p, params)) {
       lockedView(p, p.kind === "topical" ? p.name : "Paper " + paperNo(p), s.name + " " + p.code, backTo(p));
       return;
     }
@@ -1334,6 +1614,8 @@
       // or, for a split topic, all its parts joined into one PDF in the browser (no single file is small enough to host)
       var parts = topicGroup(p).filter(function (t) { return ((DATA.years || {})[t.id] || []).length; });
       var splitTopic = parts.length > 1, allJoin = splitTopic && params.get("y") === "all";
+      // multiple choice topicals (answers sit under each question): A Level and IGCSE sciences, Paper 1 group
+      var mcqTopic = /^(ig-)?(physics|chemistry|biology)$/.test(p.subject) && String(p.component) === "1", sbs = params.get("split") === "1" && !!pick && !mcqTopic;
       title = allJoin ? baseName(p) : p.name;
       sub = s.name + " " + p.code + " · Topical · " + groupName(s, p.component) + (allJoin ? " · All years" : pick ? " · " + pick[0] : p.years ? " · " + p.years : "");
       var allYrs = [];
@@ -1341,8 +1623,19 @@
       allYrs.sort(function (a, b) { return b.y - a.y; });
       var yearBar = allYrs.length > 1 ? '<div class="wrap year-bar"><span class="label-caps">Year</span><div class="seg year-seg" role="tablist" aria-label="Year">' +
         '<a role="tab" class="seg-a" href="#/view/' + p.id + (splitTopic ? '?y=all' : '') + '" aria-selected="' + (splitTopic ? allJoin : !pick) + '">All years</a>' +
-        allYrs.map(function (r) { return '<a role="tab" class="seg-a" href="#/view/' + r.id + '?y=' + r.y + '" aria-selected="' + (r.id === p.id && !!pick && String(pick[0]) === String(r.y)) + '">' + r.y + '</a>'; }).join("") + '</div></div>' : '';
-      body = '<div class="viewer-body">' + (allJoin
+        allYrs.map(function (r) { return '<a role="tab" class="seg-a" href="#/view/' + r.id + '?y=' + r.y + (sbs ? '&split=1' : '') + '" aria-selected="' + (r.id === p.id && !!pick && String(pick[0]) === String(r.y)) + '">' + r.y + '</a>'; }).join("") + '</div></div>' : '';
+      // side by side: the question on the left, its mark scheme on the right, moving together (written papers, one year
+      // at a time: each year's page map says where every mark scheme starts). From "All years" it opens the newest year
+      if (!mcqTopic && allYrs.length) {
+        var oneHref = '#/view/' + p.id + (allJoin ? '?y=all' : pick ? '?y=' + pick[0] : '');
+        var sbsHref = pick ? '#/view/' + p.id + '?y=' + pick[0] + '&split=1' : '#/view/' + allYrs[0].id + '?y=' + allYrs[0].y + '&split=1';
+        yearBar += '<div class="wrap view-mode"><span class="label-caps">View</span><div class="seg" role="tablist" aria-label="View">' +
+          '<a role="tab" class="seg-a" href="' + oneHref + '" aria-selected="' + !sbs + '">One view</a>' +
+          '<a role="tab" class="seg-a" href="' + sbsHref + '" aria-selected="' + sbs + '" title="Question and its mark scheme next to each other">Side by side</a></div></div>';
+      }
+      if (sbs) body = '<div class="viewer-body split">' + pane("Question", file, file.split("/").pop()) +
+        pane("Mark scheme", file, file.split("/").pop()).replace('class="pane is-loading"', 'class="pane is-loading" data-ms="1"') + '</div>';
+      else body = '<div class="viewer-body">' + (allJoin
         ? pane("Questions with mark schemes · all years", file, baseName(p) + " - all years.pdf").replace('class="pane is-loading" data-path="' + esc(file) + '"', 'class="pane is-loading" data-join="' + esc(p.id) + '"')
         : pane("Questions with mark schemes", file, file.split("/").pop())) + '</div>';
     } else {
@@ -1363,10 +1656,11 @@
       body = '<div class="wrap" style="max-width:1600px;padding-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">' + tabs + extras + '</div>' + (show !== "ms" ? '<div class="jump wrap" id="jumpBar"></div>' : '') + '<div class="wrap qm-viewer" id="qmViewer"><span class="sk" style="width:300px;height:36px;border-radius:999px"></span></div>' + body;
     }
     var logLink = (window.BE_auth && window.BE_auth.enabled ? '<a class="mini" href="#/account?log=' + p.id + '">Log my score</a>' : '') + '<button class="mini share-btn" type="button" data-share="' + esc(title + ", " + sub) + '"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share</button>';
-    app.innerHTML = '<div class="viewer"><div class="viewer-bar"><div class="wrap"><div class="viewer-title"><a class="back" href="' + backHref + '">' + I.back + ' Library</a><b>' + esc(title) + '</b><small>' + esc(sub) + '</small>' + logLink + '<button class="mini report-btn" id="reportBtn" type="button">Report a mistake</button></div></div></div>' +
+    app.innerHTML = '<div class="viewer"><div class="viewer-bar"><div class="wrap"><div class="viewer-title"><a class="back" href="' + backHref + '">' + I.back + ' Library</a><b>' + esc(title) + '</b><small>' + esc(sub) + '</small>' + logLink + '<button class="mini save-off" id="saveOff" type="button" hidden>Save for offline</button><button class="mini report-btn" id="reportBtn" type="button">Report a mistake</button></div></div></div>' +
       (p.kind === "topical" ? yearBar + '<div class="jump wrap" id="jumpBar"><span class="sk" style="width:88px;height:34px;border-radius:999px"></span><span class="sk" style="flex:1;height:38px;border-radius:12px"></span><span class="sk" style="width:70px;height:34px;border-radius:999px"></span></div>' : '') + '<p class="mobile-tip" style="margin-top:12px">Pinch to zoom. Tap <b>Open</b> to read it in your phone&rsquo;s PDF app.</p>' + body + '</div>';
     window.scrollTo(0, 0);
     document.getElementById("reportBtn").addEventListener("click", function () { window.BE_admin.report(id, title + ", " + sub); });
+    wireSave(document.getElementById("saveOff"), viewerSaveItem(p, id, params, title, sub));
     var startPane = document.querySelector(".pane[data-path]"), fileKey = allJoin ? id + "-all" : pick ? id + "-" + pick[0] : id;
     var startPage = +params.get("page") || (p.kind === "topical" ? window.BE_find.lastPage(fileKey) : 0);   // no page asked for: open where the student left off
     if (startPane && startPage) { startPane.dataset.page = startPage; var fr = startPane.querySelector("iframe"); if (fr && fr.getAttribute("src")) fr.setAttribute("src", fr.getAttribute("src").replace(/#.*$/, "") + "#page=" + startPage + "&toolbar=1&navpanes=0"); }
@@ -1385,7 +1679,16 @@
         }));
     }
     if (allJoin) { var jb = document.getElementById("jumpBar"); if (jb) jb.remove(); }   // one joined file: no per-file question list
-    else if (p.kind === "topical") window.BE_find.jump(fileKey, startPage, { topic: id, year: pick ? pick[0] : null, subject: p.subject, title: p.name, mcq: /multiple choice/i.test(groupName(s, p.component)) });
+    else if (p.kind === "topical") {
+      var jumpInfo = { topic: id, year: pick ? pick[0] : null, subject: p.subject, title: p.name, mcq: /multiple choice/i.test(groupName(s, p.component)) };
+      if (sbs) fetch("/assets/pages/" + id + ".json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (pm) {
+        var ms = {}, l = ((pm || {})[pick[0]] || {}).l || {};   // question number -> first page of its mark scheme
+        Object.keys(l).sort(function (a, b) { return a - b; }).forEach(function (i) { l[i].forEach(function (row) { var m = /^Q(\d+) MARK SCHEME/.exec(row[1]); if (m && !ms[m[1]]) ms[m[1]] = +i + 1; }); });
+        jumpInfo.ms = ms;
+        window.BE_find.jump(fileKey, startPage, jumpInfo);
+      });
+      else window.BE_find.jump(fileKey, startPage, jumpInfo);
+    }
   }
 
   /* a past paper in the viewer: last time's marks per question, and marking it question by question */
@@ -1454,13 +1757,15 @@
     if (!DATA) return;
     DONE = null;
     var r = parse();
-    var isLib = !/^\/(view|mock|notes|topic|practice)\/|^\/(about|account|admin|grades|worksheet|practice)$/.test(r.path), cameBack = isLib && !wasLib && location.hash === libHash;
+    var isLib = !/^\/(view|mock|notes|topic|practice)\/|^\/(about|account|admin|grades|worksheet|practice|saved|support)$/.test(r.path), cameBack = isLib && !wasLib && location.hash === libHash;
     if (wasLib && !isLib) { libScroll = window.scrollY; if (e && e.oldURL) libHash = new URL(e.oldURL).hash; }
     wasLib = isLib;
     var itemId = (r.path.match(/^\/(?:view|topic|mock|practice)\/([0-9a-f]{8})/) || [])[1], item = itemId && BY_ID[itemId];   // papers, topics and their password page take the subject's colours too
     document.body.setAttribute("data-glow", (r.params.get("subject") || (item && item.subject) || (r.path.match(/^\/notes\/([a-z-]+)/) || [])[1] || "site").replace(/^ig-/, ""));
     window.BE_study.stop();
-    document.body.setAttribute("data-view", /^\/(view|mock)\//.test(r.path) ? "viewer" : (r.path === "/about" ? "about" : r.path === "/account" || r.path === "/admin" ? "account" : /^\/notes\//.test(r.path) ? "notes" : /^\/(topic|practice)\//.test(r.path) ? "topic" : r.path === "/grades" || r.path === "/worksheet" || r.path === "/practice" ? "grades" : "library"));
+    document.body.setAttribute("data-view", /^\/(view|mock)\//.test(r.path) ? "viewer" : (r.path === "/about" ? "about" : r.path === "/account" || r.path === "/admin" || r.path === "/saved" || r.path === "/support" ? "account" : /^\/notes\//.test(r.path) ? "notes" : /^\/(topic|practice)\//.test(r.path) ? "topic" : r.path === "/grades" || r.path === "/worksheet" || r.path === "/practice" ? "grades" : "library"));
+    if (/^\/practice/.test(r.path)) promoUsed("practice");
+    if (/^\/mock\//.test(r.path)) promoUsed("mock");
     var mk = r.path.match(/^\/mock\/([0-9a-f]{8})$/);
     if (mk) { window.BE_study.mock(app, mk[1]); return; }
     var m = r.path.match(/^\/view\/([0-9a-f]{8})$/);
@@ -1473,6 +1778,8 @@
     var nm =r.path.match(/^\/notes\/([a-z-]+)\/([a-z0-9-]+)$/);
     if (nm) { notesView(nm[1], nm[2]); return; }
     if (r.path === "/about") { aboutView(); return; }
+    if (r.path === "/saved") { savedView(r.params); return; }
+    if (r.path === "/support") { supportView(); return; }
     if (r.path === "/account") { accountView(r.params); return; }
     if (r.path === "/admin") { window.BE_admin.view(app); return; }
     if (r.path === "/grades") { window.BE_grades.view(app, r.params); return; }

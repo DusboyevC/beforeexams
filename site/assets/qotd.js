@@ -1,7 +1,7 @@
 /* Question of the Day: a snowman drawn in glowing characters (like the owner's Christmas-tree video) holds out a present.
    Opening it shows one quick multiple choice question for the student's subject, the same one for everybody that day.
    Biology / Chemistry / Physics students get their own subject; Maths and CS students pick one of the three (no MCQ papers there).
-   Questions come from the topical year PDFs through practice.js (questionsOf + draw), so a free account is needed to open it. */
+   Questions are pictures cut from the Paper 1 topicals ahead of time (pipeline/qotd_pool.py), so anyone can open it, no account needed. */
 (function () {
   var L = function () { return window.BE_lib; };
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -161,27 +161,13 @@
   }
 
   /* ---------------- the question ---------------- */
-  function findQuestion(subject) {
-    var lib = L(), day = today();
-    var pool = lib.topicals().filter(function (t) { return t.subject === subject && +t.component === 1; });
-    if (!pool.length) return Promise.reject(new Error("none"));
-    var h = hash(day + "|" + subject), tries = 0;
-    function attempt() {
-      if (tries >= 8) return Promise.reject(new Error("none"));
-      var t = pool[(h + tries * 7919) % pool.length], rows = lib.topicRows(lib.topicGroup(t)).filter(function (r) { return r.tid; });
-      if (!rows.length) { tries++; return attempt(); }
-      var r = rows[(h >>> 5) % rows.length];
-      return Promise.all([
-        window.BE_auth ? window.BE_auth.signedUrl(r.path, lib.fileUrl(r.path)) : lib.fileUrl(r.path),
-        fetch("/assets/pages/" + r.tid + ".json").then(function (x) { return x.json(); })
-      ]).then(function (v) {
-        var qs = window.BE_practice.questionsOf(v[1][r.year] || { p: "", s: {}, a: [] }, v[0]);
-        if (!qs.length) { tries++; return attempt(); }
-        var q = qs[(h >>> 9) % qs.length]; q.topic = r.topic || t.id; q.year = r.year; q.subject = subject; q.topicName = lib.baseName(t);
-        return q;
-      });
-    }
-    return attempt();
+  function findQuestion(subject) {   // pictures cut out ahead of time (pipeline/qotd_pool.py): no account, no PDF, works offline once seen
+    var lib = L();
+    return fetch("/assets/qotd/" + subject + ".json").then(function (r) { if (!r.ok) throw new Error("none"); return r.json(); }).then(function (pool) {
+      if (!pool.length) throw new Error("none");
+      var d = new Date(), n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5), e = pool[n % pool.length];
+      return { img: "/assets/qotd/" + subject + "/" + e[0] + ".webp", answer: e[1], src: e[2], topic: e[3], year: e[4], topicName: e[5], subject: subject };
+    }, function (e) { throw e && e.message === "none" ? e : new Error("net"); });
   }
   function showQuestion(sec, box) {
     var subject = sec.dataset.subj, lib = L();
@@ -192,7 +178,9 @@
       box.innerHTML = '<p class="qotd-src">' + lib.esc(q.topicName) + ' · ' + lib.esc(lib.sourceText(q.src) || q.src) + '</p><div class="pr-q qotd-img"></div>' +
         '<div class="pr-opts qotd-opts">' + "ABCD".split("").map(function (o) { return '<button type="button" class="pr-opt dot-btn" data-o="' + o + '" aria-label="' + o + '">' + (window.BE_dotGlyph ? BE_dotGlyph(o, 20) : o) + '</button>'; }).join("") + '</div>' +
         '<p class="pr-msg qotd-msg" role="status"></p>';
-      window.BE_practice.draw(q, box.querySelector(".qotd-img")).catch(function () { box.querySelector(".qotd-img").innerHTML = '<p class="st-error">This question could not be shown.</p>'; });
+      var im = new Image(); im.className = "pr-img"; im.alt = "Today's question: " + q.topicName; im.decoding = "async";
+      im.onerror = function () { box.querySelector(".qotd-img").innerHTML = '<p class="st-error">This question could not be shown.</p>'; };
+      im.src = q.img; box.querySelector(".qotd-img").appendChild(im);
       function mark(choice, fresh) {
         var ok = choice === q.answer, msg = box.querySelector(".qotd-msg");
         if (sec._art) sec._art.mood(ok ? "happy" : "sad");
@@ -211,13 +199,6 @@
       if (answered) mark(answered.choice, false);
       else box.querySelectorAll(".pr-opt").forEach(function (b) { b.addEventListener("click", function () { if (!b.disabled) mark(b.dataset.o, true); }); });
     }).catch(function (e) {
-      if (e && e.message === "login") {
-        box.innerHTML = '<div class="qotd-gate"></div>';
-        lib.gateBox(box.firstChild, function () { showQuestion(sec, box); });
-        var h = box.querySelector("h3"); if (h) h.textContent = "Make a free account to unwrap it";
-        if (sec._art) sec._art.say("Make an account and it’s yours!");
-        return;
-      }
       box.innerHTML = '<p class="st-error"></p>';
       if (e && e.message === "none") box.firstChild.textContent = "No question for this subject today. Try another subject.";
       else window.BE_net.tell(box.firstChild, "The present is stuck. Try again in a minute.");

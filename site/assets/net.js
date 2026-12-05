@@ -11,6 +11,7 @@
     });
   }
   function why() {
+    if (window.BE_LOCAL_APP) return Promise.resolve("error");   // the offline app on this computer needs no internet
     if (navigator.onLine === false) return Promise.resolve("offline");
     return Promise.all([ping(location.origin + "/robots.txt"), PAPERS ? ping(PAPERS + "/robots.txt") : Promise.resolve(true)]).then(function (r) {
       if (!r[0] && !r[1]) { bar(true); return "offline"; }
@@ -19,6 +20,7 @@
   }
   var el, hideT;
   function bar(off) {
+    if (window.BE_LOCAL_APP) return;   // offline app: being offline is normal there
     if (!el) {
       el = document.createElement("div"); el.className = "net-bar"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite");
       document.body.appendChild(el);

@@ -22,6 +22,28 @@
     clearTimeout(flushT); flushT = setTimeout(flush, 4000);
   }
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && Object.keys(queue).length) flush(); });
+  function showCounts() {
+    /* milestones on the home page: "100+ students" and "2,000+ visits" appear by themselves once reached (supabase_v8.sql).
+       The server only ever gives rounded-down milestones; kept on the device for an hour */
+      var facts = document.querySelector(".cine-facts"); if (!facts) return;
+      function show(c) {
+        if (!c || (!c.students && !c.visits) || document.querySelector(".cine-live")) return;
+        var f = function (n) { return "<b>" + Number(n).toLocaleString("en-US") + "+</b>"; };
+        var bits = [];
+        if (c.students) bits.push("Used by " + f(c.students) + " students");
+        if (c.visits) bits.push(f(c.visits) + " visits");
+        var p = document.createElement("p"); p.className = "cine-facts cine-live";
+        p.innerHTML = bits.join(' <span aria-hidden="true">·</span> ');
+        facts.parentNode.insertBefore(p, facts.nextSibling);
+      }
+      var held = null; try { held = JSON.parse(localStorage.getItem("be-counts") || "null"); } catch (e) {}
+      if (held && Date.now() - held.t < 3600 * 1000) { show(held.c); return; }
+      auth.ready.then(function () { return auth.rpc("be_public_counts"); }).then(function (r) {
+        if (!r || r.error) return;
+        try { localStorage.setItem("be-counts", JSON.stringify({ t: Date.now(), c: r.data })); } catch (e) {}
+        show(r.data);
+      }).catch(function () {});
+  }
   function logVisit() {
     if (!auth || !auth.enabled || !/netlify\.app$/.test(location.hostname)) return;
     try {
@@ -71,11 +93,114 @@
       '<p class="st-note">' + v('paper_opened') + ' papers and topicals opened, ' + v('practice_finished') + ' practice rounds finished and ' + v('mock_marked') + ' mocks marked' + (a.first_day ? ', counting since ' + dayLabel(a.first_day) : '') + '. Counts only: no names or emails.</p>';
   }
   /* growth since launch, returning students, subjects with accuracy, places: from supabase_v4.sql */
+  /* "Are we growing?": the sums worked out, so the owner doesn't have to. Each pair compares the same number of days
+     (this week so far against the same days last week), so a half-finished week never looks like a drop. */
+  function trend(daily) {
+    var by = {}; daily.forEach(function (r) { by[r.day] = r; });
+    function key(dt) { return dt.getFullYear() + "-" + ("0" + (dt.getMonth() + 1)).slice(-2) + "-" + ("0" + dt.getDate()).slice(-2); }
+    function add(dt, k) { var c = new Date(dt); c.setDate(c.getDate() + k); return c; }
+    function sum(from, to) { var s = { visits: 0, visitors: 0 }; for (var d = new Date(from); d <= to; d = add(d, 1)) { var r = by[key(d)]; if (r) { s.visits += +r.visits || 0; s.visitors += +r.visitors || 0; } } return s; }
+    var first = new Date(daily[0].day + "T12:00:00"), last = new Date(daily[daily.length - 1].day + "T12:00:00");
+    var today = new Date(); today.setHours(12, 0, 0, 0); if (last > today) today = last;
+    function perDay(x, days) { return { visits: Math.round(x.visits / days), visitors: Math.round(x.visitors / days) }; }   // months differ in length
+    function pct(a, b) {
+      if (!b) return a ? '<span class="tr-up">new</span>' : '<span class="tr-flat">no change</span>';
+      var p = Math.round((a - b) / b * 100);
+      return p > 0 ? '<span class="tr-up">▲ ' + p + '% more</span>' : p < 0 ? '<span class="tr-down">▼ ' + (-p) + '% fewer</span>' : '<span class="tr-flat">same</span>';
+    }
+    function row(label, a, b, la, lb, from) {
+      var partial = from && from < first;   // the earlier period starts before the counting began, so it is not a fair comparison
+      return '<tr><th scope="row">' + label + '</th><td><b>' + n(a.visitors) + '</b> visitors<small>' + n(a.visits) + ' visits · ' + la + '</small></td><td><b>' + n(b.visitors) + '</b> visitors<small>' + n(b.visits) + ' visits · ' + lb + '</small></td><td>' + (partial ? '<span class="tr-flat">counting started ' + dayLabel(daily[0].day) + '</span>' : pct(a.visitors, b.visitors)) + '</td></tr>';
+    }
+    var dow = (today.getDay() + 6) % 7, wk = add(today, -dow);   // Monday of this week
+    var mStart = new Date(today.getFullYear(), today.getMonth(), 1, 12), dom = today.getDate();
+    var pmStart = new Date(today.getFullYear(), today.getMonth() - 1, 1, 12), pmLen = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+    var pmSame = add(pmStart, Math.min(dom, pmLen) - 1), ppmStart = new Date(today.getFullYear(), today.getMonth() - 2, 1, 12);
+    var mName = function (dt) { return dt.toLocaleDateString("en-GB", { month: "long" }); };
+    var rows =
+      row("Last 7 days vs the 7 before", sum(add(today, -6), today), sum(add(today, -13), add(today, -7)), "last 7 days", "7 days before", add(today, -13)) +
+      row("This week so far vs last week, same days", sum(wk, today), sum(add(wk, -7), add(today, -7)), "Mon to " + today.toLocaleDateString("en-GB", { weekday: "short" }), "same days last week", add(wk, -7)) +
+      row("Last full week vs the week before", sum(add(wk, -7), add(wk, -1)), sum(add(wk, -14), add(wk, -8)), "last week", "week before", add(wk, -14)) +
+      row(mName(today) + " so far vs " + mName(pmStart) + ", same days", sum(mStart, today), sum(pmStart, pmSame), "1–" + dom + " " + mName(today).slice(0, 3), "1–" + Math.min(dom, pmLen) + " " + mName(pmStart).slice(0, 3), pmStart) +
+      row(mName(pmStart) + " vs " + mName(ppmStart) + ", per day", perDay(sum(pmStart, add(mStart, -1)), pmLen), perDay(sum(ppmStart, add(pmStart, -1)), new Date(today.getFullYear(), today.getMonth() - 1, 0).getDate()), "a day in " + mName(pmStart), "a day in " + mName(ppmStart), ppmStart);
+    // weekdays: the average visitors on each weekday over the last 8 weeks (or since counting began)
+    var names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], tot = [0, 0, 0, 0, 0, 0, 0], cnt = [0, 0, 0, 0, 0, 0, 0];
+    for (var d = add(today, -1), i = 0; i < 56 && d >= first; i++, d = add(d, -1)) {   // full days only, so today's half day doesn't pull its weekday down
+      var r = by[key(d)], wd = (d.getDay() + 6) % 7; tot[wd] += r ? +r.visitors || 0 : 0; cnt[wd]++;
+    }
+    var avg = tot.map(function (t, i) { return cnt[i] ? t / cnt[i] : 0; }), top = Math.max.apply(null, avg.concat(1)), best = avg.indexOf(Math.max.apply(null, avg)), worst = avg.indexOf(Math.min.apply(null, avg));
+    var bars = names.map(function (nm, i) {
+      return '<div class="tr-day' + (i === best ? ' is-best' : '') + '"><span>' + nm.slice(0, 3) + '</span><i style="--w:' + (avg[i] / top * 100).toFixed(1) + '%"></i><b>' + (avg[i] < 10 ? avg[i].toFixed(1) : Math.round(avg[i])) + '</b></div>';
+    }).join("");
+    var weeks = Math.max.apply(null, cnt);
+    return '<h2 class="explain-title">Are we growing?</h2><section class="panel st-box"><h2>More or fewer visitors than before</h2>' +
+      '<div class="table-wrap"><table class="tbl tr-tbl"><thead><tr><th>Compared</th><th>Now</th><th>Before</th><th>Change</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p class="st-note">Visitors are different people per day; visits count every opening. Each pair compares the same number of days.</p></section>' +
+      (weeks ? '<section class="panel st-box"><h2>Busiest days of the week</h2><div class="tr-days">' + bars + '</div>' +
+        '<p class="st-note">Average visitors on each weekday over the last ' + (weeks >= 8 ? "8 weeks" : weeks + (weeks === 1 ? " week" : " weeks")) + '. Busiest: <b>' + names[best] + '</b>, quietest: <b>' + names[worst] + '</b>.</p></section>' : '');
+  }
+  /* what to work on next: the hardest topics (all students' practice answers), searches that found nothing,
+     and the optional "about you" answers (supabase_v9.sql). Totals only */
+  function learn(x) {
+    var h = '<h2 class="explain-title">What to work on next</h2>';
+    // hardest topics: at least 20 answers, lowest share correct first
+    var rows = [];
+    if (x.br && x.br.answers) {
+      var t = {};
+      Object.keys(x.br.answers).forEach(function (k) {
+        var p = k.split(":"); if (!p[3]) return;
+        var v = +x.br.answers[k], b = t[p[2] + ":" + p[3]] = t[p[2] + ":" + p[3]] || [0, 0, p[2], p[3]];
+        b[0] += p[1] === "right" ? v : 0; b[1] += v;
+      });
+      rows = Object.keys(t).map(function (k) { return t[k]; }).filter(function (b) { return b[1] >= 20; })
+        .sort(function (a, b) { return a[0] / a[1] - b[0] / b[1]; }).slice(0, 15);
+    }
+    h += '<section class="panel st-box"><h2>Hardest topics</h2>' + (rows.length
+      ? '<div class="table-wrap"><table class="tbl"><thead><tr><th>Topic</th><th>Subject</th><th>Answers</th><th>Correct</th></tr></thead><tbody>' + rows.map(function (b) {
+          var tp = window.BE_lib.byId(b[3]), su = window.BE_lib.subj(b[2]);
+          return '<tr><td>' + esc(tp ? tp.name + ' · Paper ' + tp.component : b[3]) + '</td><td>' + esc(su ? (window.BE_lib.levelOf(su) === "ig" ? "IGCSE " : "A Level ") + su.name : b[2]) + '</td><td>' + n(b[1]) + '</td><td><b>' + Math.round(b[0] / b[1] * 100) + '%</b></td></tr>';
+        }).join("") + '</tbody></table></div><p class="st-note">Multiple choice topics with at least 20 answers, lowest share correct first. Good places for better notes and explanations.</p>'
+      : '<p class="st-note">Shows once a topic has 20 or more practice answers.</p>') + '</section>';
+    // searches that found nothing
+    h += '<section class="panel st-box"><h2>Searches that found nothing</h2>' + (x.miss === null
+      ? '<p class="st-note">Run supabase_v9.sql in Supabase once to see this.</p>'
+      : x.miss && x.miss.length
+        ? '<div class="table-wrap"><table class="tbl"><thead><tr><th>Searched for</th><th>Times</th><th>Last</th></tr></thead><tbody>' + x.miss.map(function (m) {
+            return '<tr><td>' + esc(m.q) + '</td><td>' + n(m.n) + '</td><td>' + dayLabel(m.last) + '</td></tr>';
+          }).join("") + '</tbody></table></div><p class="st-note">Last 30 days. What students looked for and the site didn&rsquo;t have: ideas for what to add.</p>'
+        : '<p class="st-note">No empty searches in the last 30 days.</p>') + '</section>';
+    // about your students
+    var ab = x.about, NAMES = { uni: "Where they want to study", year: "School year", found: "How they found BeforeExams", school: "Schools and cities (named by 5 or more)" };
+    h += '<section class="panel st-box"><h2>About your students</h2>' + (ab === null
+      ? '<p class="st-note">Run supabase_v9.sql in Supabase once to see this.</p>'
+      : ab && Object.keys(NAMES).some(function (k) { return ab[k] && Object.keys(ab[k]).length; })
+        ? '<div class="ab-grid">' + Object.keys(NAMES).map(function (k) {
+            var o = (ab[k]) || {}, keys = Object.keys(o).sort(function (a, b) { return o[b] - o[a]; }), top = keys.length ? +o[keys[0]] : 1;
+            if (!keys.length) return '';
+            return '<div class="ab-box"><h3>' + NAMES[k] + '</h3>' + keys.map(function (v) {
+              return '<div class="tr-day ab-bar"><span>' + esc(v) + '</span><i style="--w:' + (o[v] / top * 100).toFixed(1) + '%"></i><b>' + n(o[v]) + '</b></div>';
+            }).join("") + '</div>';
+          }).join("") + '</div><p class="st-note">Optional answers from ' + n(ab.asked) + ' signed-in students. Totals only; nobody is ever named.</p>'
+        : '<p class="st-note">No answers yet. Signed-in students are asked one optional question every few days, from their fourth day on.</p>') + '</section>';
+    // does practice help? only students who opted in on their account, totals only (supabase_v10.sql)
+    var rs = x.research;
+    h += '<section class="panel st-box"><h2>Does practice help?</h2>' + (rs === null || rs === undefined
+      ? '<p class="st-note">Run supabase_v10.sql in Supabase once to see this.</p>'
+      : !rs.enough
+        ? '<p class="st-note">' + n(rs.opted || 0) + (rs.opted === 1 ? ' student has' : ' students have') + ' agreed to share their practice for research' +
+          (rs.students != null ? ' (' + n(rs.students) + ' with 4 or more scores)' : '') + '. Results appear once at least 5 students who agreed have 4 or more scores each, so nobody can be picked out.</p>'
+        : '<div class="stats"><div class="stat"><b>' + rs.first + '%</b><span>average of first 3 scores</span></div><div class="stat"><b>' + rs.last + '%</b><span>average of latest 3 scores</span></div>' +
+          '<div class="stat"><b>' + (rs.change > 0 ? '+' : '') + rs.change + '</b><span>points change on average (middle student ' + (rs.median_change > 0 ? '+' : '') + rs.median_change + ')</span></div>' +
+          '<div class="stat"><b>' + n(rs.improved) + ' / ' + n(rs.students) + '</b><span>improved by more than 2 points</span></div></div>' +
+          '<p class="st-note">' + n(rs.students) + ' students who agreed and have 4 or more scores (' + rs.scores + ' each on average): ' + n(rs.improved) + ' improved, ' + n(rs.same) + ' stayed about the same, ' + n(rs.worse) + ' went down. ' +
+          'Their own choice of what to practise changes over time, so treat this as a sign, not proof.</p>') + '</section>';
+    return h;
+  }
   function insights(x) {
     if (!x || (!x.daily && !x.ret && !x.br)) return '<h2 class="explain-title">Growth and students</h2><p class="st-note">Run supabase_v4.sql in Supabase once to see growth since launch, returning students, subjects and places.</p>';
     var h = '';
     if (x.ret) h += '<h2 class="explain-title">Students who come back</h2><div class="stats">' + tile(n(x.ret.active7), "active this week") + tile(n(x.ret.returning), "used it on 2+ days") + tile(n(x.ret.loyal), "used it on 5+ days") + tile(n(x.ret.active30), "active this month") + '</div>' +
-      '<p class="st-note">Counted from signed-in students&rsquo; active days and logged scores (' + n(x.ret.tracked) + ' students so far). Active days are recorded from 7 November 2026.</p>';
+      '<p class="st-note">' + (x.ret.tracked ? '<b>' + Math.round(x.ret.returning / x.ret.tracked * 100) + '%</b> of tracked students came back on another day. ' : '') + 'Counted from signed-in students&rsquo; active days and logged scores (' + n(x.ret.tracked) + ' students so far). Active days are recorded from 7 November 2026.</p>';
     if (x.daily && x.daily.length) {
       var d = x.daily, cum = 0, total = { visits: 0, questions: 0 };
       d.forEach(function (r) { total.visits += r.visits; total.questions += r.questions; });
@@ -86,6 +211,7 @@
         '<p class="st-note">' + n(total.visits) + ' visits and ' + n(total.questions) + ' questions practised in ' + d.length + ' days. Every day is kept, so this grows until exam day.</p>' +
         '<p class="qm-links"><button class="mini" type="button" id="csvBtn">Download every day as CSV (backup)</button></p></section>';
     }
+    if (x.daily && x.daily.length) h += trend(x.daily);
     if (x.br && x.br.answers) {
       var subs = {}, topics = {};
       Object.keys(x.br.answers).forEach(function (k) {
@@ -101,16 +227,19 @@
       h += '<h2 class="explain-title">Subjects</h2>' + (rows ? '<div class="panel table-wrap"><table class="tbl"><thead><tr><th>Subject</th><th>Questions answered</th><th>Correct</th><th>Weakest topic</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="st-note">From multiple choice practice. A weakest topic needs at least 5 answers.</p>' : '<p class="st-note">No practice answers counted yet.</p>');
     }
     if (x.br && x.br.places) {
-      /* one row per country: the country comes from the browser's language setting, or failing that its time zone */
+      /* one row per country: from the device's time zone (where it really is); the language setting only when the zone is unknown or UTC */
       var pl = x.br.places, byC = {}, zones = {}, names = null;
       try { names = new Intl.DisplayNames(["en"], { type: "region" }); } catch (e) {}
-      var TZ = { "Asia/Tashkent": "UZ", "Asia/Samarkand": "UZ", "Asia/Almaty": "KZ", "Asia/Bishkek": "KG", "Asia/Dushanbe": "TJ", "Asia/Ashgabat": "TM", "Europe/Moscow": "RU", "Asia/Dubai": "AE", "Asia/Kolkata": "IN", "Asia/Karachi": "PK", "Europe/London": "GB", "Asia/Seoul": "KR", "Asia/Tokyo": "JP", "Asia/Shanghai": "CN", "Asia/Singapore": "SG", "Europe/Istanbul": "TR", "Asia/Riyadh": "SA", "Asia/Qatar": "QA", "Asia/Kuwait": "KW", "Africa/Cairo": "EG", "America/New_York": "US", "America/Chicago": "US", "America/Los_Angeles": "US", "Europe/Berlin": "DE", "Europe/Paris": "FR" };
-      Object.keys(pl).forEach(function (k) { var p = k.split(" "), c = p[1] || TZ[p[0]] || "?"; byC[c] = (byC[c] || 0) + (+pl[k]); zones[c] = zones[c] || {}; zones[c][p[0]] = 1; });
-      var list = Object.keys(byC).sort(function (a, b) { return byC[b] - byC[a]; });
+      var TZ = {"Asia/Tashkent":"UZ","Asia/Samarkand":"UZ","Asia/Almaty":"KZ","Asia/Qyzylorda":"KZ","Asia/Aqtobe":"KZ","Asia/Aqtau":"KZ","Asia/Atyrau":"KZ","Asia/Oral":"KZ","Asia/Qostanay":"KZ","Asia/Bishkek":"KG","Asia/Dushanbe":"TJ","Asia/Ashgabat":"TM","Asia/Kabul":"AF","Europe/Moscow":"RU","Europe/Kaliningrad":"RU","Europe/Samara":"RU","Europe/Volgograd":"RU","Europe/Saratov":"RU","Europe/Ulyanovsk":"RU","Europe/Astrakhan":"RU","Europe/Kirov":"RU","Asia/Yekaterinburg":"RU","Asia/Omsk":"RU","Asia/Novosibirsk":"RU","Asia/Barnaul":"RU","Asia/Tomsk":"RU","Asia/Novokuznetsk":"RU","Asia/Krasnoyarsk":"RU","Asia/Irkutsk":"RU","Asia/Chita":"RU","Asia/Yakutsk":"RU","Asia/Vladivostok":"RU","Asia/Magadan":"RU","Asia/Sakhalin":"RU","Asia/Kamchatka":"RU","Asia/Baku":"AZ","Asia/Tbilisi":"GE","Asia/Yerevan":"AM","Europe/Istanbul":"TR","Europe/Kyiv":"UA","Europe/Kiev":"UA","Europe/Minsk":"BY","Europe/Chisinau":"MD","Asia/Dubai":"AE","Asia/Muscat":"OM","Asia/Riyadh":"SA","Asia/Qatar":"QA","Asia/Kuwait":"KW","Asia/Bahrain":"BH","Asia/Baghdad":"IQ","Asia/Tehran":"IR","Asia/Amman":"JO","Asia/Beirut":"LB","Asia/Damascus":"SY","Asia/Jerusalem":"IL","Asia/Gaza":"PS","Asia/Hebron":"PS","Asia/Aden":"YE","Africa/Cairo":"EG","Asia/Kolkata":"IN","Asia/Calcutta":"IN","Asia/Karachi":"PK","Asia/Dhaka":"BD","Asia/Colombo":"LK","Asia/Kathmandu":"NP","Indian/Maldives":"MV","Asia/Yangon":"MM","Asia/Bangkok":"TH","Asia/Ho_Chi_Minh":"VN","Asia/Saigon":"VN","Asia/Phnom_Penh":"KH","Asia/Vientiane":"LA","Asia/Kuala_Lumpur":"MY","Asia/Kuching":"MY","Asia/Singapore":"SG","Asia/Jakarta":"ID","Asia/Makassar":"ID","Asia/Jayapura":"ID","Asia/Pontianak":"ID","Asia/Manila":"PH","Asia/Brunei":"BN","Asia/Shanghai":"CN","Asia/Urumqi":"CN","Asia/Chongqing":"CN","Asia/Hong_Kong":"HK","Asia/Macau":"MO","Asia/Taipei":"TW","Asia/Seoul":"KR","Asia/Tokyo":"JP","Asia/Ulaanbaatar":"MN","Europe/London":"GB","Europe/Dublin":"IE","Europe/Paris":"FR","Europe/Berlin":"DE","Europe/Amsterdam":"NL","Europe/Brussels":"BE","Europe/Luxembourg":"LU","Europe/Zurich":"CH","Europe/Vienna":"AT","Europe/Rome":"IT","Europe/Madrid":"ES","Atlantic/Canary":"ES","Europe/Lisbon":"PT","Europe/Warsaw":"PL","Europe/Prague":"CZ","Europe/Bratislava":"SK","Europe/Budapest":"HU","Europe/Bucharest":"RO","Europe/Sofia":"BG","Europe/Athens":"GR","Europe/Belgrade":"RS","Europe/Zagreb":"HR","Europe/Ljubljana":"SI","Europe/Stockholm":"SE","Europe/Oslo":"NO","Europe/Copenhagen":"DK","Europe/Helsinki":"FI","Europe/Tallinn":"EE","Europe/Riga":"LV","Europe/Vilnius":"LT","Asia/Nicosia":"CY","Europe/Nicosia":"CY","Europe/Malta":"MT","Africa/Lagos":"NG","Africa/Accra":"GH","Africa/Nairobi":"KE","Africa/Johannesburg":"ZA","Africa/Casablanca":"MA","Africa/Algiers":"DZ","Africa/Tunis":"TN","Africa/Addis_Ababa":"ET","Africa/Dar_es_Salaam":"TZ","Africa/Kampala":"UG","Africa/Harare":"ZW","Africa/Lusaka":"ZM","Indian/Mauritius":"MU","Africa/Gaborone":"BW","Africa/Kigali":"RW","Africa/Douala":"CM","Africa/Dakar":"SN","Africa/Abidjan":"CI","Africa/Khartoum":"SD","Africa/Tripoli":"LY","Africa/Windhoek":"NA","Africa/Blantyre":"MW","Africa/Maputo":"MZ","America/New_York":"US","America/Chicago":"US","America/Denver":"US","America/Los_Angeles":"US","America/Phoenix":"US","America/Anchorage":"US","America/Detroit":"US","America/Indiana/Indianapolis":"US","Pacific/Honolulu":"US","America/Toronto":"CA","America/Vancouver":"CA","America/Edmonton":"CA","America/Winnipeg":"CA","America/Halifax":"CA","America/Regina":"CA","America/St_Johns":"CA","America/Mexico_City":"MX","America/Monterrey":"MX","America/Tijuana":"MX","America/Cancun":"MX","America/Sao_Paulo":"BR","America/Manaus":"BR","America/Fortaleza":"BR","America/Recife":"BR","America/Argentina/Buenos_Aires":"AR","America/Buenos_Aires":"AR","America/Santiago":"CL","America/Bogota":"CO","America/Lima":"PE","America/Caracas":"VE","America/Guayaquil":"EC","America/Port_of_Spain":"TT","America/Jamaica":"JM","Australia/Sydney":"AU","Australia/Melbourne":"AU","Australia/Brisbane":"AU","Australia/Perth":"AU","Australia/Adelaide":"AU","Australia/Hobart":"AU","Australia/Darwin":"AU","Pacific/Auckland":"NZ","Pacific/Fiji":"FJ"};   // time zone -> country: the zone says where the device is; the language often just says "en-US"
+      Object.keys(pl).forEach(function (k) { var p = k.split(" "), c = TZ[p[0]] || (/^(UTC|Etc\/)/.test(p[0]) ? p[1] : null) || p[1] || "?"; byC[c] = (byC[c] || 0) + (+pl[k]); zones[c] = zones[c] || {}; zones[c][p[0]] = 1; });
+      // countries with fewer than 5 visits are grouped, so a lone visitor's country is never shown on its own
+      var few = Object.keys(byC).filter(function (c) { return c !== "?" && byC[c] < 5; });
+      if (few.length) { byC["~"] = few.reduce(function (a, c) { return a + byC[c]; }, 0); zones["~"] = {}; few.forEach(function (c) { delete byC[c]; }); }
+      var list = Object.keys(byC).sort(function (a, b) { return a === "~" ? 1 : b === "~" ? -1 : byC[b] - byC[a]; });
       var total = list.reduce(function (a, c) { return a + byC[c]; }, 0);
-      h += '<h2 class="explain-title">Where visitors are</h2>' + (list.length ? '<p class="st-note">Visitors from <b>' + list.filter(function (c) { return c !== "?"; }).length + ' countries</b> so far. Worked out from each browser&rsquo;s language and time zone, no IP addresses.</p>' +
+      h += '<h2 class="explain-title">Where visitors are</h2>' + (list.length ? '<p class="st-note">Visitors from <b>' + (list.filter(function (c) { return c !== "?" && c !== "~"; }).length + few.length) + ' countries</b> so far. Worked out from each device&rsquo;s time zone (the language only when the zone says nothing), no IP addresses.</p>' +
         '<p class="qm-links"><button class="mini" type="button" id="placesBtn" aria-expanded="false">Show countries</button></p><div id="placesList" hidden><div class="panel table-wrap"><table class="tbl"><thead><tr><th>Country</th><th>Visits</th><th>Share</th><th>Time zones</th></tr></thead><tbody>' +
-        list.map(function (c) { var nm = c === "?" ? "Unknown" : (names ? names.of(c) : c) || c; return '<tr><td>' + esc(nm) + (c !== "?" ? ' <small class="muted">' + c + '</small>' : '') + '</td><td>' + n(byC[c]) + '</td><td>' + Math.round(byC[c] / total * 100) + '%</td><td><small>' + esc(Object.keys(zones[c]).map(function (z) { return z.replace(/_/g, " "); }).join(", ")) + '</small></td></tr>'; }).join("") +
+        list.map(function (c) { var nm = c === "?" ? "Unknown" : c === "~" ? few.length + " other countries (under 5 visits each)" : (names ? names.of(c) : c) || c; return '<tr><td>' + esc(nm) + (c !== "?" && c !== "~" ? ' <small class="muted">' + c + '</small>' : '') + '</td><td>' + n(byC[c]) + '</td><td>' + Math.round(byC[c] / total * 100) + '%</td><td><small>' + esc(Object.keys(zones[c]).map(function (z) { return z.replace(/_/g, " "); }).join(", ")) + '</small></td></tr>'; }).join("") +
         '</tbody></table></div></div>' : '<p class="st-note">No places counted yet.</p>');
     }
     return h;
@@ -125,7 +254,7 @@
     var days = (s.days || []).filter(function (d) { return !s.first_day || d.day >= s.first_day; });
     var since = s.first_day ? "Counting since " + dayLabel(s.first_day) + "." : "No visits counted yet.";
     app.innerHTML = '<main class="page"><div class="wrap about admin">' +
-      '<h1 class="hero">Site numbers</h1>' + actionsBox(acts) + insights(more) +
+      '<h1 class="hero">Site numbers</h1>' + actionsBox(acts) + insights(more) + learn(more) +
       '<h2 class="explain-title">Accounts</h2><div class="stats">' +
         tile(n(s.accounts), "registered") + tile(n(s.new7), "new in 7 days") + tile(n(s.new30), "new in 30 days") + tile(n(s.active7), "signed in, 7 days") + '</div>' +
       '<p class="st-note">' + n(s.igcse) + ' IGCSE and ' + n(s.alevel) + ' A Level students have set their level. ' + n(s.unconfirmed) + ' sign-ups never confirmed their code.</p>' +
@@ -136,8 +265,8 @@
         days.slice().reverse().map(function (d) { return '<tr><td>' + dayLabel(d.day) + '</td><td>' + n(d.visits) + '</td><td>' + n(d.visitors) + '</td></tr>'; }).join("") +
         '</tbody></table></div></details></section>' : '') +
       '<p class="st-note">' + since + ' A visit is one browser session. A visitor is one browser per day, in Tashkent time.</p>' +
-      reportsBox(reports) + usersBox() + versionsBox() + '</div></main>' + window.BE_lib.footer();
-    hookUsers(app); hookVersions();
+      reportsBox(reports) + peaksBox(more.peaks) + activityBox() + usersBox() + versionsBox() + '</div></main>' + window.BE_lib.footer();
+    hookUsers(app); hookVersions(); hookActivity();
     var pbtn = document.getElementById("placesBtn"); if (pbtn) pbtn.addEventListener("click", function () { var l = document.getElementById("placesList"); l.hidden = !l.hidden; pbtn.setAttribute("aria-expanded", !l.hidden); pbtn.textContent = l.hidden ? "Show countries" : "Hide countries"; });
     var cb = document.getElementById("csvBtn"); if (cb && more && more.daily) cb.addEventListener("click", function () { csv(more.daily); });
     window.scrollTo(0, 0);
@@ -162,6 +291,69 @@
   function usersBox() {
     return '<h2 class="explain-title">Registered students</h2><section class="panel st-box" id="usersBox"><p class="st-note">Emails, chosen subjects and sign-up dates. Loaded only when you ask.</p>' +
       '<button class="mini primary" type="button" id="usersShow">Show registered students</button><p class="st-error" id="usersErr" role="alert"></p><div id="usersList"></div></section>';
+  }
+  /* busiest times: record day, week and month, and visits by hour of day and by weekday (be_admin_peaks, supabase_v7.sql) */
+  function peaksBox(p) {
+    var head = '<h2 class="explain-title">Busiest times</h2><section class="panel st-box pk">';
+    if (!p) return head + '<p class="st-note">Run <b>supabase_v7.sql</b> in Supabase to see the busiest day, week, month and hours.</p></section>';
+    var fmt = function (d, kind) {
+      if (!d) return "–";
+      var x = new Date(d + "T12:00:00");
+      if (kind === "month") return x.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+      if (kind === "week") { var e = new Date(x.getTime() + 6 * 864e5); return x.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) + " – " + e.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); }
+      return x.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+    };
+    var tile = function (label, r, kind) { return '<div class="pk-tile"><span class="label-caps">' + label + '</span><b>' + n(r && r.visits) + '</b><small>visits · ' + fmt(r && r.when, kind) + '</small></div>'; };
+    var bars = function (rows, keyName, labels) {
+      var max = Math.max.apply(null, rows.map(function (r) { return +r.visits; }).concat([1]));
+      var top = rows.reduce(function (a, r) { return +r.visits > +a.visits ? r : a; }, rows[0] || { visits: 0 });
+      return '<div class="pk-bars">' + rows.map(function (r) {
+        return '<div class="pk-bar' + (r === top ? ' top' : '') + '" title="' + esc(labels(r[keyName])) + ': ' + n(r.visits) + ' visits"><i style="height:' + Math.max(3, Math.round(+r.visits / max * 100)) + '%"></i><span>' + esc(labels(r[keyName], true)) + '</span></div>';
+      }).join("") + '</div>';
+    };
+    var hours = []; for (var h = 0; h < 24; h++) hours.push((p.hours || []).filter(function (r) { return +r.hour === h; })[0] || { hour: h, visits: 0 });
+    var DOW = ["", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+    var days = [1, 2, 3, 4, 5, 6, 7].map(function (d) { return (p.weekdays || []).filter(function (r) { return +r.dow === d; })[0] || { dow: d, visits: 0 }; });
+    var topHour = hours.reduce(function (a, r) { return +r.visits > +a.visits ? r : a; }, hours[0]);
+    return head + '<div class="pk-tiles">' + tile("Busiest day", p.day, "day") + tile("Busiest week", p.week, "week") + tile("Busiest month", p.month, "month") + '</div>' +
+      '<h3 class="pk-h">Visits by hour <small>Tashkent time' + (p.hours_since ? ', counted since ' + dayLabel(p.hours_since) : '') + (+topHour.visits ? ' · busiest ' + ("0" + topHour.hour).slice(-2) + ':00' : '') + '</small></h3>' +
+      (p.hours_since ? bars(hours, "hour", function (h, short) { return short ? (h % 3 ? "" : ("0" + h).slice(-2)) : ("0" + h).slice(-2) + ":00–" + ("0" + ((h + 1) % 24)).slice(-2) + ":00"; }) : '<p class="st-note">Hours are counted from now on.</p>') +
+      '<h3 class="pk-h">Visits by weekday</h3>' + bars(days, "dow", function (d, short) { return short ? DOW[d].slice(0, 3) : DOW[d]; }) + '</section>';
+  }
+  /* students by activity: who visits, practises and downloads the most (be_admin_user_stats, supabase_v7.sql) */
+  function activityBox() {
+    return '<h2 class="explain-title">Students by activity</h2><section class="panel st-box" id="actBox"><p class="st-note">What each signed-in student has done since activity was first counted per student. Loaded only when you ask.</p>' +
+      '<button class="mini primary" type="button" id="actShow">Show student activity</button><p class="st-error" id="actErr" role="alert"></p><div id="actList"></div></section>';
+  }
+  function hookActivity() {
+    var btn = document.getElementById("actShow"); if (!btn) return;
+    var COLS = [["score", "Most active"], ["visits", "Most visits"], ["days", "Most days"], ["questions", "Most multiple choice"], ["mocks", "Most mocks"], ["papers", "Most papers opened"], ["downloads", "Most downloads"], ["worksheets", "Most worksheets"]];
+    btn.addEventListener("click", function () {
+      var list = document.getElementById("actList"), err = document.getElementById("actErr");
+      if (btn.dataset.open === "1") { list.innerHTML = ""; btn.dataset.open = ""; btn.textContent = "Show student activity"; return; }
+      BE_busy(btn, true); err.textContent = ""; list.innerHTML = BE_skel("list", "Loading activity…", true);
+      auth.rpc("be_admin_user_stats").then(function (r) {
+        BE_busy(btn, false);
+        if (r.error) { list.innerHTML = ""; err.textContent = /function|does not exist/i.test(r.error.message || "") ? "Run supabase_v7.sql in Supabase first." : "Activity could not be loaded."; return; }
+        btn.dataset.open = "1"; btn.textContent = "Hide activity";
+        var rows = r.data || [], by = "score";
+        list.innerHTML = '<div class="chips act-sort">' + COLS.map(function (c) { return '<button class="chip" type="button" data-by="' + c[0] + '">' + c[1] + '</button>'; }).join("") + '</div>' +
+          '<div class="act-podium" id="actPodium"></div><div class="table-wrap"><table class="tbl act-tbl"><thead><tr><th>#</th><th>Student</th><th>Visits</th><th>Days</th><th>This week</th><th>Multiple choice</th><th>Mocks</th><th>Papers</th><th>Downloads</th><th>Worksheets</th><th>Last active</th></tr></thead><tbody id="actBody"></tbody></table></div>';
+        function draw() {
+          var sorted = rows.slice().sort(function (a, b) { return (+b[by] || 0) - (+a[by] || 0); });
+          var label = COLS.filter(function (c) { return c[0] === by; })[0][1];
+          document.getElementById("actPodium").innerHTML = sorted.slice(0, 3).filter(function (u) { return +u[by] > 0; }).map(function (u, i) {
+            return '<div class="act-pod p' + (i + 1) + '"><span class="act-rank">' + ["1st", "2nd", "3rd"][i] + '</span><b>' + esc(u.name || u.email.split("@")[0]) + '</b><small>' + esc(u.email) + '</small><em>' + n(u[by]) + ' ' + (by === "score" ? "activity points" : label.replace(/^Most /, "").toLowerCase()) + '</em></div>';
+          }).join("") || '<p class="st-note">Nothing counted yet. Activity is counted from when supabase_v7.sql was run.</p>';
+          document.getElementById("actBody").innerHTML = sorted.map(function (u, i) {
+            return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(u.name || "–") + '</b><br><small>' + esc(u.email) + '</small></td><td>' + n(u.visits) + '</td><td>' + n(u.days) + '</td><td>' + n(u.week) + '</td><td>' + n(u.questions) + '</td><td>' + n(u.mocks) + '</td><td>' + n(u.papers) + '</td><td>' + n(u.downloads) + '</td><td>' + n(u.worksheets) + '</td><td>' + (u.last ? dayLabel(u.last) : "–") + '</td></tr>';
+          }).join("");
+          list.querySelectorAll("[data-by]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.by === by)); });
+        }
+        list.querySelectorAll("[data-by]").forEach(function (b) { b.addEventListener("click", function () { by = b.dataset.by; draw(); }); });
+        draw();
+      }, function () { BE_busy(btn, false); list.innerHTML = ""; err.textContent = "Activity could not be loaded."; });
+    });
   }
   function subjName(k) { var s = window.BE_lib.subj(k); return s ? (window.BE_lib.levelOf(s) === "ig" ? "IGCSE " : "A Level ") + s.name : k; }
   /* version history: what each deploy added, fixed and removed (assets/versions.json, newest first) */
@@ -265,9 +457,9 @@
     if (!auth || !auth.user()) { deny(); return; }
     app.innerHTML = BE_skel("list");
     var opt = function (name) { return auth.rpc(name).then(function (x) { return x && !x.error ? x.data : null; }, function () { return null; }); };
-    Promise.all([auth.rpc("be_admin_stats"), auth.rpc("be_admin_reports"), opt("be_admin_actions"), opt("be_admin_daily"), opt("be_admin_retention"), opt("be_admin_breakdown")]).then(function (r) {
+    Promise.all([auth.rpc("be_admin_stats"), auth.rpc("be_admin_reports"), opt("be_admin_actions"), opt("be_admin_daily"), opt("be_admin_retention"), opt("be_admin_breakdown"), opt("be_admin_peaks"), opt("be_admin_search_misses"), opt("be_admin_about"), opt("be_admin_research")]).then(function (r) {
       if (r[0].error || !r[0].data) { deny(); return; }
-      page(app, r[0].data, r[1].data || [], r[2], { daily: r[3], ret: r[4], br: r[5] });
+      page(app, r[0].data, r[1].data || [], r[2], { daily: r[3], ret: r[4], br: r[5], peaks: r[6], miss: r[7], about: r[8], research: r[9] });
       app.querySelectorAll("[data-done]").forEach(function (b) {
         b.addEventListener("click", function () {
           b.disabled = true;
@@ -277,8 +469,18 @@
     }, deny);
   }
 
-  window.BE_admin = { view: view, check: check, report: report, track: track };
-  logVisit();
+  /* searches that found nothing: once per words per session, so the owner sees what students look for and can't find
+     (supabase_v9.sql keeps plain letters and numbers only). Not counted on local testing */
+  function searchMiss(q) {
+    q = String(q || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+    if (q.length < 3 || q.length > 60 || !live()) return;
+    var seen = []; try { seen = JSON.parse(sessionStorage.getItem("be-miss") || "[]"); } catch (e) {}
+    if (seen.indexOf(q) >= 0 || seen.length >= 20) return;
+    seen.push(q); try { sessionStorage.setItem("be-miss", JSON.stringify(seen)); } catch (e) {}
+    auth.ready.then(function () { return auth.rpc("be_log_search_miss", { q: q }); }).catch(function () {});
+  }
+  window.BE_admin = { view: view, check: check, report: report, track: track, searchMiss: searchMiss };
+  logVisit(); if (auth && auth.enabled) showCounts();
   check();
   if (auth && auth.enabled) { auth.onChange(check); if (auth.ready) auth.ready.then(check, function () {}); }   // sign-in may finish before the rest of the page listens, so check again once it has
 })();

@@ -50,3 +50,21 @@ pipeline/er_comments/
 samples/
 # holds a second admin's personal email
 supabase_v6.sql
+
+# offline app: downloaded libraries and fonts (fetched by hand, see pipeline/local_app.py)
+local_app/vendor/
+
+# build tools for the minified deploy copies
+tools/node_modules/
+dist/
+
+# MCQ explanations: working files hold question text and pictures cut from the papers; the built files hold examiner comments
+pipeline/explain/*
+!pipeline/explain/*.md
+!pipeline/explain/*.py
+!pipeline/explain/*.sh
+site/assets/explain/
+# question of the day: pictures cut from the papers
+site/assets/qotd/
+# scratch files
+pipeline/swap_*.txt

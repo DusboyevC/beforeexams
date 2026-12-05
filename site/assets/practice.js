@@ -14,6 +14,8 @@
   }
   var STAR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
   var diffs = {};   // site/assets/diff/<subject>.json: question label -> e | m | h (from examiner reports, pipeline/difficulty.py)
+  var whys = {};   // site/assets/explain/<subject>.json: question label -> the examiner's comment (pipeline/build_explain.py)
+  function whyOf(subject) { return whys[subject] = whys[subject] || fetch("/assets/explain/" + subject + ".json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { delete whys[subject]; return {}; }); }
   function diffOf(subject) { return diffs[subject] = diffs[subject] || fetch("/assets/diff/" + subject + ".json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { delete diffs[subject]; return {}; }); }
   var LEVEL = { e: "Easy", m: "Medium", h: "Hard" };
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -95,7 +97,7 @@
       all = shuffle(all);
       if (!all.length && params.get("d")) { box.innerHTML = '<div class="panel empty"><h3>No ' + LEVEL[params.get("d")].toLowerCase() + ' questions here</h3><p>Examiners only comment on some questions. Pick more topics or years, or choose All levels.</p></div>'; return; }
       if (!all.length) { box.innerHTML = '<div class="panel empty"><h3>No multiple choice questions here</h3><p>Practice works on multiple choice topics. Pick another topic or year.</p></div>'; return; }
-      start(all.slice(0, Math.min(all.length, review ? 40 : +params.get("n") || 20)), all.length);
+      start(all.slice(0, Math.min(all.length, review ? 40 : +params.get("n") || all.length)), all.length);   // every question of the chosen topics and years, unless a number was asked for
     }).catch(function (e) {
       if (e && e.message === "login") { box.innerHTML = '<section class="panel st-box"></section>'; lib.gateBox(box.firstChild, function () { lib.render(); }); return; }
       box.innerHTML = '<div class="panel empty"><h3>The questions could not load</h3><p></p><button class="mini primary" type="button">Try again</button></div>';
@@ -111,7 +113,7 @@
           '<div class="pr-bar"><i style="width:' + (at / qs.length * 100) + '%"></i></div>' +
           '<section class="panel pr-card">' + (L().sourceText(q.src) || q.level ? '<p class="pr-src">' + (q.level ? '<span class="lvl lvl-' + q.level + '" title="From the Cambridge examiner report">' + LEVEL[q.level] + '</span> ' : '') + esc(L().sourceText(q.src)) + '</p>' : '') + '<div class="pr-q" id="prQ">' + BE_skel("question", "Loading the question…", true) + '</div>' +
           '<div class="pr-opts">' + "ABCD".split("").map(function (o) { return '<button type="button" class="pr-opt dot-btn" data-o="' + o + '" aria-label="' + o + '">' + (window.BE_dotGlyph ? window.BE_dotGlyph(o, 22) : o) + '</button>'; }).join("") + '</div>' +
-          '<p class="pr-msg" id="prMsg" role="status"></p><p class="pr-keys">Tip: press A, B, C or D on your keyboard, then Enter.</p><div class="pr-next"><span class="pr-src">' + esc(q.src) + '</span><button class="mini primary" id="prNext" type="button" hidden>' + (at + 1 < qs.length ? "Next question" : "See my score") + '</button></div></section>';
+          '<p class="pr-msg" id="prMsg" role="status"></p><div class="pr-why" id="prWhy" hidden></div><p class="pr-keys">Tip: press A, B, C or D on your keyboard, then Enter.</p><div class="pr-next"><span class="pr-src">' + esc(q.src) + '</span><button class="mini primary" id="prNext" type="button" hidden>' + (at + 1 < qs.length ? "Next question" : "See my score") + '</button></div></section>';
         var star = document.getElementById("prStar"), mk = function () { return { topic: q.topic, year: q.year, src: q.src, page: q.page, subject: q.subject, mcq: 1 }; };
         var paintStar = function () { var on = window.BE_marks.has("star", q.src); star.setAttribute("aria-pressed", on); star.lastChild.textContent = on ? "Starred" : "Star"; star.title = on ? "Remove from starred questions" : "Keep this question in your starred list"; };
         paintStar(); star.addEventListener("click", function () { window.BE_marks.toggle("star", q.src, mk()); paintStar(); });
@@ -128,6 +130,16 @@
             if (!ok) { b.classList.add("bad"); lib.shake(b); }
             document.getElementById("prMsg").textContent = ok ? "Correct." : "Not quite. The answer is " + q.answer + ".";
             document.getElementById("prMsg").className = "pr-msg " + (ok ? "ok" : "no");
+            var whyBox = document.getElementById("prWhy"), here = q;
+            if (whyBox && q.subject) whyOf(q.subject).then(function (m) {   // why: the Cambridge examiner's own explanation, when the report discusses this question
+              if (here !== qs[at] || !document.body.contains(whyBox)) return;
+              var e = m[q.src]; if (!e) return;   // [written explanation, examiner comment]
+              if (typeof e === "string") e = ["", e];
+              var html = e[0] ? '<p class="pr-why-h">Why ' + esc(q.answer) + '?</p><p>' + esc(e[0]) + '</p>' : '';
+              if (e[1]) html += '<p class="pr-why-h' + (e[0] ? ' pr-why-h2' : '') + '">' + (e[0] ? 'What the examiner said' : 'Why ' + esc(q.answer) + '?') + '</p><p>' + esc(e[1]) + '</p><p class="pr-why-src">From the Cambridge examiner report for this paper</p>';
+              if (!html) return;
+              whyBox.innerHTML = html; whyBox.hidden = false;
+            });
             box.querySelector(".pr-score").textContent = right + " correct";
             var n = document.getElementById("prNext"); n.hidden = false; n.focus();
           });

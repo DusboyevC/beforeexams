@@ -171,7 +171,7 @@
   }
   function cover(im) {
     var iw = im.naturalWidth, ih = im.naturalHeight, s = Math.max(W / iw, H / ih * 0.86);
-    if (set === "w") s = W / iw;   // never zoom past the outer stacks
+    if (set === "w") s = Math.min(W / iw, (H - 96) / (ih * 0.9));   // never zoom past the outer stacks, and keep the stack tops (with their labels) below the top bar
     var h = ih * s, y = h < H ? (H - h) * 0.75 : (H - h) / 2;
     if (set === "t" && h > H) y = clamp(H * 0.56 - h * 0.42, H - h, 0);    // keep the stacks in view when the top and bottom are cropped
     return { x: (W - iw * s) / 2, y: y, w: iw * s, h: h };
@@ -223,8 +223,12 @@
       showWait(waiting || (playStart < 0 && !fsB.loaded) ? fsB : null);
       var back = rewindStart ? clamp((now - rewindStart) / PLAY_MS, 0, 1) : 0;
       var t = rewindStart ? 1 - back : playStart < 0 ? 1 : clamp((now - playStart) / PLAY_MS, 0, 1);
-      var c = draw(fsB, smooth(t) * (fsB.n - 1)) || draw(setFor("a"), FA - 1);
-      if (c) placePicks(c, BOX_B[set], rewindStart ? 0 : smooth((t - 0.9) / 0.1));
+      // the subject labels belong to the subject picture only: while that frame is still downloading the film may show
+      // the two-level picture or an earlier frame, and labels on it would sit on the wrong stacks
+      var fi = smooth(t) * (fsB.n - 1), cB = draw(fsB, fi), c = cB || draw(setFor("a"), FA - 1);
+      var okB = cB && Math.abs(fsB.nearest(Math.round(fi)) - Math.round(fi)) <= 2;
+      if (!okB && t >= 0.9 && !rewindStart) showWait(fsB);   // each picture that arrives wakes the film again
+      if (c) placePicks(c, BOX_B[set], rewindStart || !okB ? 0 : smooth((t - 0.9) / 0.1));
       if (rewindStart && back >= 1) leaveLevel();
       else if (rewindStart || t < 1) again = true;
     } else {

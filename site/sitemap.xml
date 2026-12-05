@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://beforexams.netlify.app/</loc></url>
+  <url><loc>https://beforexams.netlify.app/features/</loc></url>
+  <url><loc>https://beforexams.netlify.app/topical-questions/</loc></url>
+  <url><loc>https://beforexams.netlify.app/past-papers/</loc></url>
+  <url><loc>https://beforexams.netlify.app/practice/</loc></url>
+  <url><loc>https://beforexams.netlify.app/mock-tests/</loc></url>
+  <url><loc>https://beforexams.netlify.app/worksheet-maker/</loc></url>
+  <url><loc>https://beforexams.netlify.app/grade-calculator/</loc></url>
   <url><loc>https://beforexams.netlify.app/about/</loc></url>
   <url><loc>https://beforexams.netlify.app/subjects/a-level-mathematics-9709/</loc></url>
   <url><loc>https://beforexams.netlify.app/subjects/a-level-physics-9702/</loc></url>
@@ -190,8 +197,5 @@
   <url><loc>https://beforexams.netlify.app/revision-notes/ig-biology/19-organisms-and-their-environment/</loc></url>
   <url><loc>https://beforexams.netlify.app/revision-notes/ig-biology/20-human-influences-on-ecosystems/</loc></url>
   <url><loc>https://beforexams.netlify.app/revision-notes/ig-biology/21-biotechnology-genetic-modification/</loc></url>
-  <url><loc>https://beforexams.netlify.app/privacy/</loc></url>
-  <url><loc>https://beforexams.netlify.app/terms/</loc></url>
-  <url><loc>https://beforexams.netlify.app/security/</loc></url>
-  <url><loc>https://beforexams.netlify.app/cookies/</loc></url>
+  <url><loc>https://beforexams.netlify.app/updates/</loc></url>
 </urlset>

@@ -8,7 +8,10 @@ URL = 'https://beforexams.netlify.app'
 L = json.load(open(os.path.join(SITE, 'assets', 'library.json'), encoding='utf8'))
 EXAMS = json.load(open(os.path.join(ROOT, 'pipeline', 'exams.json'), encoding='utf8'))
 open(os.path.join(SITE, 'assets', 'exams.js'), 'w', encoding='utf8', newline='\n').write('window.BE_EXAMS=' + json.dumps(EXAMS, ensure_ascii=False, separators=(',', ':')) + ';\n')
-AUTHORS = ['DusboyevC', 'Magnetars']
+TEAM = json.load(open(os.path.join(SITE, 'assets', 'team.json'), encoding='utf8'))
+MEMBERS = [m for g in TEAM['groups'] for m in g['members']]
+AUTHORS = [m['name'] for m in MEMBERS]
+MADE_BY = ' and '.join(AUTHORS)
 BRAND_SVG = '<svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="4" width="25" height="9" rx="3.2" fill="#F57C00"/><rect x="8" y="6.9" width="8" height="2.2" rx="1.1" fill="#1A1A18"/><rect x="7" y="15.5" width="29" height="9" rx="3.2" fill="#4FC79A"/><rect x="11" y="18.4" width="8" height="2.2" rx="1.1" fill="#fff" fill-opacity=".75"/><rect x="3" y="27" width="31" height="10" rx="3.2" fill="#0F5C46"/><rect x="7" y="30.4" width="9" height="2.2" rx="1.1" fill="#fff" fill-opacity=".75"/></svg>'
 e = html.escape
 
@@ -25,9 +28,9 @@ FOOTER = ('<footer class="foot"><div class="wrap"><div class="foot-grid"><div cl
           + foot_col('Library', [(n, '/#/?mode=' + m, f' data-foot-mode="{m}"') for n, m in (('Topical questions', 'topicals'), ('Past papers', 'papers'), ('Revision notes', 'notes'), ('Exam guide', 'guide'), ('Topic trends', 'trends'))] + [('Multiple choice practice', '/#/practice', ''), ('Worksheet maker', '/#/worksheet', ''), ('Grade calculator', '/#/grades', '')])
           + foot_col('IGCSE', [(n, f'/subjects/igcse-{s}/', '') for n, s in (('Physics', 'physics-0625'), ('Chemistry', 'chemistry-0620'), ('Biology', 'biology-0610'), ('Mathematics', 'mathematics-0580'), ('Computer Science', 'computer-science-0478'))])
           + foot_col('AS & A Level', [(n, f'/subjects/a-level-{s}/', '') for n, s in (('Physics', 'physics-9702'), ('Chemistry', 'chemistry-9701'), ('Biology', 'biology-9700'), ('Mathematics', 'mathematics-9709'), ('Computer Science', 'computer-science-9618'))])
-          + foot_col('BeforeExams', [('About and authors', '/about/', ''), ('All revision notes', '/revision-notes/', ''), ('My account', '/#/account', ''), ('Mock tests', '/#/account', '')])
+          + foot_col('BeforeExams', [('All features', '/features/', ''), ('Updates', '/updates/', ''), ('About and authors', '/about/', ''), ('All revision notes', '/revision-notes/', ''), ('My account', '/#/account', ''), ('Mock tests', '/#/account', ''), ('Help keep it free', '/#/support', '')])
           + '</div><p class="foot-note">Past papers and mark schemes © Cambridge University Press &amp; Assessment. BeforeExams is an independent study site, not affiliated with Cambridge.</p>'
-          '<div class="foot-bar"><span>© 2026 BeforeExams v3.0. Made by <b>DusboyevC</b> and <b>Magnetars</b>.</span><nav class="foot-legal" aria-label="Policies"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/security/">Security</a><a href="/cookies/">Cookies and storage</a></nav></div></div></footer>')
+          '<div class="foot-bar"><span>© 2026 BeforeExams v3.17. Made by ' + ' and '.join('<b>' + html.escape(a) + '</b>' for a in AUTHORS) + '.</span><nav class="foot-legal" aria-label="Policies"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/security/">Security</a><a href="/cookies/">Cookies and storage</a></nav></div></div></footer>')
 with open(os.path.join(SITE, 'assets', 'footer.js'), 'w', encoding='utf8', newline='\n') as f:
     f.write('window.BE_FOOTER=' + json.dumps(FOOTER, ensure_ascii=False) + ';\n')
 
@@ -58,7 +61,7 @@ def glow_for(path):
     return 'site'
 
 
-def page(path, title, description, body, data=None):
+def page(path, title, description, body, data=None, noindex=False):
     canon = URL + path
     ld = f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>' if data else ''
     doc = f'''<!doctype html>
@@ -73,10 +76,10 @@ def page(path, title, description, body, data=None):
 <meta property="og:url" content="{canon}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BeforeExams">
-<link rel="canonical" href="{canon}">
+<link rel="canonical" href="{canon}">{'<meta name="robots" content="noindex, follow">' if noindex else ''}
 <meta property="og:image" content="https://beforexams.netlify.app/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://beforexams.netlify.app/assets/og.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0f0d"><link rel="apple-touch-icon" href="/assets/icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/style.css">
 <script src="/assets/theme-boot.js"></script>
 
@@ -111,28 +114,57 @@ subject_rows = ''.join(
     f'<tr><td><a href="{subject_path(s)}"><b>{e(level_name(s))} {e(s["name"])}</b></a></td><td class="font-code">{e(s["code"])}</td><td>{counts(s["key"])[1]}</td><td>{counts(s["key"])[0]}</td><td>{len(counts(s["key"])[2])}</td></tr>'
     for s in L['subjects'])
 faq = [
-    ('What is BeforeExams?', 'BeforeExams is a completely free revision platform for Cambridge IGCSE and AS & A Level students: past papers with mark schemes, topical questions by syllabus topic, revision notes, multiple choice practice, a worksheet maker, a grade calculator and timed mock tests.'),
+    ('What is BeforeExams?', 'BeforeExams is a completely free revision platform for Cambridge IGCSE and AS & A Level students: past papers with mark schemes, topical questions by syllabus topic, revision notes, multiple choice practice online with instant marking, a worksheet maker, a grade calculator, timed mock tests, and offline downloads.'),
+    ('Can I practise multiple choice questions online?', 'Yes. For Physics, Chemistry and Biology at IGCSE and A Level, every real multiple choice question can be practised online, one at a time, marked the moment you answer. Wrong answers are saved so you can try them again.'),
+    ('Can I use BeforeExams without internet?', 'Yes. Save a whole subject, only some papers or years, or just the revision notes on your phone or computer, and they open with no internet. You see the download size before you save.'),
+    ('Can I download the revision notes?', 'Yes. Every topic note can be downloaded as a PDF, and each subject has one PDF with all of its notes.'),
+    ('How do I find questions on one topic?', 'Open a subject and pick a topic. Its questions come year by year, each with its mark scheme, and you can join any years into one PDF.'),
     ('Is it really free?', 'Yes, completely. No subscription, no trial and no paywall.'),
     ('Do I need an account?', 'No. A free account saves your scores, the years you tick done, your starred questions and your marks per question on every device.'),
     ('What is marking question by question?', 'After a mock, or on any past paper, you type your mark for each question. Each question is matched to its topic, so you see which topics cost you marks, and the paper shows your marks from last time when you open it again.'),
     ('Can I keep track of what I have done?', 'Yes. Each topic page has a Done button for every year with a progress bar, and your account lists every topic you have started.'),
     ('Can I save questions for later?', 'Star any multiple choice question in practice or any question in a topical. Starred questions are listed in your account and open at the right page.'),
     ('Why is a question in a topic it does not seem to match?', 'Many Cambridge questions test more than one topic, so each question is placed in every topic it covers. If a question looks out of place, read all of its parts: at least one part is about that topic.'),
-    ('Who made BeforeExams?', 'BeforeExams was made by DusboyevC and Magnetars.'),
+    ('Who made BeforeExams?', 'BeforeExams was made by ' + MADE_BY + ', two students who wanted faster Cambridge revision.'),
     ('Which subjects are included?', 'Mathematics, Physics, Chemistry, Biology and Computer Science, at both IGCSE and AS & A Level.'),
     ('Which years are included?', 'Cambridge series from 2015 to 2026: Feb/March, May/June and Oct/Nov, wherever Cambridge published the paper.'),
     ('Is BeforeExams part of Cambridge?', 'No. BeforeExams is an independent study site. Past papers and mark schemes are © Cambridge University Press & Assessment.'),
 ]
+
+TEAM_ICONS = {
+    'telegram': ('Telegram', 'https://t.me/', '<path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/>'),
+    'instagram': ('Instagram', 'https://instagram.com/', '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>'),
+    'linkedin': ('LinkedIn', 'https://www.linkedin.com/in/', '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>'),
+    'github': ('GitHub', 'https://github.com/', '<path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.4c3-.3 6-1.4 6-6.6a5 5 0 0 0-1.4-3.6 4.7 4.7 0 0 0-.1-3.5s-1.1-.3-3.6 1.4a12.5 12.5 0 0 0-6.5 0C6 1.1 4.9 1.4 4.9 1.4a4.7 4.7 0 0 0-.1 3.5A5 5 0 0 0 3.4 8.5c0 5.2 3 6.3 6 6.6a3 3 0 0 0-.9 2.4V21"/>'),
+    'email': ('Email', 'mailto:', '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
+}
+def team_card(m):
+    """the same card app.js teamCards() draws: round photo (or initials), name, role, filled-in links"""
+    from urllib.parse import quote
+    ini = ''.join(w[0] for w in m['name'].split()[:2]).upper()
+    links = ''
+    for k, (label, base, svg) in TEAM_ICONS.items():
+        v = str(m.get(k) or '').lstrip('@')
+        if not v: continue
+        href = v if v.startswith('http') else base + (v if k == 'email' else quote(v))
+        links += f'<a href="{e(href)}"' + ('' if k == 'email' else ' target="_blank" rel="noopener"') + f' aria-label="{label}: {e(m["name"])}" title="{label}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{svg}</svg></a>'
+    pic = f'<img class="tm-avatar tm-avatar-img" src="{e(m["photo"])}" alt="" loading="lazy" decoding="async">' if m.get('photo') else f'<span class="tm-avatar" aria-hidden="true">{e(ini)}</span>'
+    return (f'<li><article class="tm-card tm-round">{pic}<h4 class="tm-name-plain">{e(m["name"])}</h4>' + (f'<p class="tm-role">{e(m["role"])}</p>' if m.get('role') else '')
+            + (f'<div class="tm-foot"><div class="tm-links">{links}</div></div>' if links else '') + '</article></li>')
+team_html = ('<section class="tm-section" id="team" aria-labelledby="tmTitle"><p class="label-caps tm-eyebrow">The creators</p><h2 class="tm-head" id="tmTitle">Made by two students, for students</h2>'
+             '<p class="tm-lede">We built BeforeExams to make Cambridge revision faster: the right questions grouped by topic, the mark scheme one click away, and your progress in one place.</p>'
+             '<div id="teamBox"><section class="tm-group"><ul class="tm-grid">' + ''.join(team_card(m) for m in MEMBERS) + '</ul></section></div></section>')
 about = f'''<h1 class="hero">About BeforeExams</h1>
 <p class="free-note">Completely free: every paper, topical, worksheet and practice question. No subscription, no trial, no paywall.</p>
 <p class="lede">BeforeExams is a free revision platform for Cambridge IGCSE and AS &amp; A Level students. It brings together {papers:,} past papers from 2015 to 2026, {topicals} topical question sets, {len(L['notes'])} revision notes, timed mock tests and score tracking.</p>
-<div class="panel makers"><p class="label-caps eyebrow" style="margin:0">Made by</p><div class="makers-row"><div class="maker-person"><img class="maker-photo" src="/assets/dusboyevc.webp" alt="DusboyevC" width="112" height="112" loading="lazy"><h3 class="font-brand maker-name">DusboyevC</h3></div><div class="maker-person maker-lower"><img class="maker-photo" src="/assets/magnetars.webp" alt="Magnetars" width="92" height="92" loading="lazy"><h3 class="font-brand maker-name">Magnetars</h3></div></div><p class="makers-text">BeforeExams was made to make Cambridge revision faster: the right questions, grouped by topic, with the mark scheme one click away and your progress in one place.</p></div>
+
 <h2 class="explain-title">What's inside</h2>
 <div class="panel table-wrap"><table class="tbl"><thead><tr><th>Subject</th><th>Syllabus</th><th>Topicals</th><th>Past papers</th><th>Notes</th></tr></thead><tbody>{subject_rows}</tbody></table></div>
 <h2 class="explain-title">Questions</h2><div class="faq-groups"><section class="faq-group"><div class="faq">{''.join(f'<details class="faq-item"{" open" if i < 2 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>' for i, (q, a) in enumerate(faq))}</div></section></div>
+{team_html}
 <h2 class="explain-title">Contact</h2><p class="contact-links"><span>Instagram: <a href="https://www.instagram.com/dusboyevc" rel="noopener">@dusboyevc</a></span><span>Telegram: <a href="https://t.me/dusboyevc" rel="noopener">@dusboyevc</a></span><span>Email: <a href="mailto:dusboyevc@gmail.com">dusboyevc@gmail.com</a></span></p>'''
 urls.append(page('/about/', 'About BeforeExams: who made it and what is inside',
-                 f'BeforeExams was made by DusboyevC and Magnetars. A free Cambridge IGCSE and A Level revision platform with {papers:,} past papers, topical questions, notes and mock tests.', about,
+                 f'BeforeExams was made by {MADE_BY}. A free Cambridge IGCSE and A Level revision platform with {papers:,} past papers, topical questions, notes and mock tests.', about,
                  {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}))
 
 for s in L['subjects']:
@@ -149,12 +181,29 @@ for s in L['subjects']:
     body = f'''<p class="label-caps eyebrow">{e(level_name(s))}</p><h1 class="hero">{e(t)}</h1>
 <p class="lede">{np_} past papers with mark schemes, {nt} topical question sets and {len(notes)} revision notes for {e(t)}, from 2015 to 2026.</p>
 <p><a class="mini primary" href="/#/?subject={s['key']}">Open topical questions</a> <a class="mini" href="/#/?subject={s['key']}&amp;mode=papers">Open past papers</a></p>
+<h2 class="explain-title">What you can do here, free</h2><ul class="static-list">
+<li><b>Topical past papers</b>: every question sorted by syllabus topic, year by year, each with its mark scheme. Join any years into one PDF.</li>
+<li><b>Full past papers</b> with mark schemes, 2015 to 2026, Feb/March, May/June and Oct/Nov.</li>
+{'<li><b>Multiple choice practice online</b>: answer real past questions one at a time and see straight away if you are right.</li>' if s['key'] in ('physics', 'chemistry', 'biology', 'ig-physics', 'ig-chemistry', 'ig-biology') else ''}
+<li><b>Revision notes</b> for every topic, downloadable as PDF.</li>
+<li><b>Examiner tips and topic trends</b>: what examiners say students get wrong, and which topics come up most.</li>
+<li><b>Worksheet maker, grade calculator and timed mock tests</b> with score tracking.</li>
+<li><b>Save offline</b>: keep the whole subject, or only the papers and years you need, on your phone or computer.</li></ul>
 {guide}
 {f'<h2 class="explain-title">Revision notes</h2><ul class="static-list">{links}</ul>' if notes else ''}
 {f'<h2 class="explain-title">Topics</h2><ul class="static-list">{topics}</ul>' if topics else ''}'''
-    urls.append(page(subject_path(s), f'{t}: past papers, topicals and notes | BeforeExams',
-                     f'{t} past papers with mark schemes, topical questions and revision notes from 2015 to 2026.', body,
-                     {'@context': 'https://schema.org', '@type': 'Course', 'name': t, 'description': f'Revision resources for {t}.', 'provider': {'@type': 'Organization', 'name': 'BeforeExams', 'url': URL}}))
+    mcq = s['key'] in ('physics', 'chemistry', 'biology', 'ig-physics', 'ig-chemistry', 'ig-biology')
+    desc = (f'Free {t} past papers 2015 to 2026 with mark schemes, sorted by topic. '
+            + ('Practise multiple choice online with instant marking, ' if mcq else 'Make worksheets, ')
+            + 'read revision notes and examiner tips, and save it all for offline.')
+    urls.append(page(subject_path(s), f'{t} Past Papers by Topic, with Mark Schemes | BeforeExams',
+                     desc, body,
+                     [{'@context': 'https://schema.org', '@type': 'Course', 'name': t, 'description': desc, 'educationalLevel': level_name(s), 'isAccessibleForFree': True, 'inLanguage': 'en',
+                       'provider': {'@type': 'Organization', 'name': 'BeforeExams', 'url': URL}},
+                      {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+                          {'@type': 'ListItem', 'position': 1, 'name': 'BeforeExams', 'item': URL + '/'},
+                          {'@type': 'ListItem', 'position': 2, 'name': level_name(s), 'item': URL + '/#/?level=' + ('ig' if s['key'].startswith('ig-') else 'al')},
+                          {'@type': 'ListItem', 'position': 3, 'name': t, 'item': URL + subject_path(s)}]}]))
 
 hub = ''
 for s in L['subjects']:
@@ -182,37 +231,40 @@ for s in L['subjects']:
                          {'@context': 'https://schema.org', '@type': 'LearningResource', 'name': n[2], 'educationalLevel': level_name(s), 'about': s['name'], 'author': [{'@type': 'Person', 'name': a} for a in AUTHORS], 'url': URL + note_path(n)}))
 
 privacy = '''<h1 class="hero">Privacy policy</h1>
-<p class="lede">BeforeExams is a free study site. This page says what we keep, why, and how to remove it. Last updated 13 November 2026.</p>
+<p class="lede">BeforeExams is a free study site. This page says what we keep, why, and how to remove it. Last updated 5 December 2026.</p>
 <h2 class="explain-title">Without an account</h2>
-<p class="lede">You can use the library, revision notes, practice, worksheets and the grade calculator without giving us anything. We count visits and actions (for example questions answered, mocks started and worksheets made) as daily totals only. We also count which country visits come from, worked out from your browser&rsquo;s language and time zone, never from your IP address. No names, emails or IP addresses go into those totals.</p>
+<p class="lede">You can use the library, revision notes, practice, worksheets and the grade calculator without giving us anything. We count visits and actions (for example questions answered, mocks started and worksheets made) as daily totals only. We also count which country visits come from, worked out from your device&rsquo;s time zone (and only when the zone says nothing, its language), never from your IP address. When a search on the site finds nothing, we count the search words (cut to plain letters and numbers) so we know what to add. When you answer practice questions, we count right and wrong answers per topic as totals, to find the hardest topics. No names, emails or IP addresses go into those totals.</p>
 <h2 class="explain-title">If you make an account</h2>
-<ul class="static-list"><li>Your email address, your name and a protected form of your password, if you set one.</li><li>A profile photo, if you add one.</li><li>The level, subjects, exam dates and target you choose to add.</li><li>The scores and mock results you log, including your marks for each question if you mark a paper question by question.</li><li>The years you tick as done, the questions you star, the multiple choice questions you answered wrong (so you can retry them) and the days you used the site (for your Activity squares).</li></ul>
+<ul class="static-list"><li>Your email address, your name and a protected form of your password, if you set one.</li><li>A profile photo, if you add one.</li><li>The level, subjects, exam dates and target you choose to add.</li><li>The scores and mock results you log, including your marks for each question if you mark a paper question by question.</li><li>The years you tick as done, the questions you star, the multiple choice questions you answered wrong (so you can retry them) and the days you used the site (for your Activity squares).</li><li>Optional answers to a few short questions, only if you choose to answer: where you would like to study, your school year, how you found BeforeExams and your school or city. You can skip any of them, turn them off, and change or clear your answers on your account page. We only ever look at totals, never at who said what.</li></ul>
 <p class="lede">We use these only to run your account and show your own progress. Other students can&rsquo;t see them. The people who run BeforeExams can see account emails, names, chosen subjects and sign-up dates, to look after the site. We don&rsquo;t sell your data or show adverts.</p>
+<h2 class="explain-title">Optional questions and research</h2>
+<p class="lede">Signed-in students may be asked a few optional questions (where they want to study, their school year, how they found us, their school or city). Answers are saved on your account; you can change or clear them on your account page. We only ever look at totals, and a school or city is shown only when at least 5 students named it.</p>
+<p class="lede">On your account page you can also tick <b>Help us study whether practice works</b>. It is off unless you tick it. If you do, your practice scores are included, without your name or email, in totals that show whether students improve over time. Nothing is shown until at least 5 students have agreed. Untick it any time and your scores stop being used.</p>
 <h2 class="explain-title">Profile photos</h2>
 <p class="lede">If you add a photo, it is shrunk to a small square in your browser before upload and stored at a web address that isn&rsquo;t listed anywhere. Anyone who has that exact address could open it, so only add a photo you are happy for others to see. You can remove or replace it at any time.</p>
 <h2 class="explain-title">Mistake reports</h2>
 <p class="lede">If you report a mistake, we keep what you wrote and which paper it was about. The report isn&rsquo;t linked to your account, so please don&rsquo;t put personal details in it.</p>
 <h2 class="explain-title">Saved on your device</h2>
-<p class="lede">The site saves some things in your browser: your login, last subject, a running mock test, recently opened papers, whether snow is on, and your ticks, stars and marks so they work without an account. The full list is on the <a href="/cookies/">cookies and storage</a> page. You can clear them in your browser settings. We don&rsquo;t use advertising or tracking cookies.</p>
+<p class="lede">The site saves some things in your browser: your login, theme, last subject, a running mock test, recently opened papers, your ticks, stars and marks so they work without an account, and any subjects or papers you save to use offline. The full list is on the <a href="/cookies/">cookies and storage</a> page. You can clear them in your browser settings. We don&rsquo;t use advertising or tracking cookies.</p>
 <h2 class="explain-title">Keeping it safe</h2>
 <p class="lede">Passwords are stored only in protected form by our account provider, and each student can read and change only their own data. The <a href="/security/">security</a> page explains how, and how to report a problem.</p>
 <h2 class="explain-title">Services we use</h2>
-<ul class="static-list"><li>Supabase stores accounts, scores, saved marks and profile photos.</li><li>Netlify hosts the website.</li><li>Cloudflare hosts the past paper files and the home page pictures.</li><li>Google Fonts supplies the fonts, so your browser connects to Google when a page loads.</li><li>jsDelivr and cdnjs deliver two open-source code libraries (for accounts and for showing PDFs), so your browser connects to them too.</li></ul>
+<ul class="static-list"><li>Supabase stores accounts, scores, saved marks and profile photos.</li><li>Netlify hosts the website.</li><li>If you sign in with Google, Google&rsquo;s sign-in button loads from Google, and Google tells us your email address and name.</li><li>Cloudflare hosts the past paper files and the home page pictures.</li><li>The fonts are served by BeforeExams itself, apart from one tiny Google Fonts file for the &amp; sign, so your browser makes one small request to Google.</li><li>jsDelivr and cdnjs deliver two open-source code libraries (for accounts and for showing PDFs), so your browser connects to them too.</li></ul>
 <p class="lede">These services handle data only so the site can work, and they may process it outside your country.</p>
 <h2 class="explain-title">Deleting your data</h2>
 <p class="lede">Email us from your account&rsquo;s address and we&rsquo;ll delete your account, scores, saved marks and photo. If you are under the age where your country requires a parent&rsquo;s permission, please ask a parent or guardian before making an account.</p>
 <h2 class="explain-title">Contact</h2>
 <p class="lede">Email: <a href="mailto:dusboyevc@gmail.com">dusboyevc@gmail.com</a></p>'''
-urls.append(page('/privacy/', 'Privacy policy | BeforeExams', 'What BeforeExams keeps, why, and how to delete your account and data.', privacy))
+page('/privacy/', 'Privacy policy | BeforeExams', 'What BeforeExams keeps, why, and how to delete your account and data.', privacy, noindex=True)
 
 terms = '''<h1 class="hero">Terms of use</h1>
-<p class="lede">These are the simple rules for using BeforeExams. By using the site you agree to them. Last updated 13 November 2026.</p>
+<p class="lede">These are the simple rules for using BeforeExams. By using the site you agree to them. Last updated 3 December 2026.</p>
 <h2 class="explain-title">What BeforeExams is</h2>
 <p class="lede">A free study site for Cambridge IGCSE and AS &amp; A Level students. Everything on it is free to use for your own revision. We may change, add or remove features at any time.</p>
 <h2 class="explain-title">Past papers and mark schemes</h2>
 <p class="lede">Past papers and mark schemes are &copy; Cambridge University Press &amp; Assessment. BeforeExams is an independent study site and is not part of or approved by Cambridge. Use the papers for personal study. Please don&rsquo;t download the library in bulk, copy it to another website or sell it.</p>
-<h2 class="explain-title">The site password</h2>
-<p class="lede">Papers and topical PDFs ask for a site password. Please don&rsquo;t post it publicly. Share the site instead, and your friends can ask for it the same way you did.</p>
+<h2 class="explain-title">Explanations and saving offline</h2>
+<p class="lede">Practice questions come with short explanations written by BeforeExams and, where available, what the examiners said. They are study help, not official answers. You can install BeforeExams as an app and save subjects or papers to use offline; those files stay on your own device for your own study, so please don&rsquo;t pass them on in bulk.</p>
 <h2 class="explain-title">Your account</h2>
 <ul class="static-list"><li>One account per person. Keep your password to yourself.</li><li>You are responsible for what happens on your account. If you think someone else has used it, change your password and tell us.</li><li>If you are under the age where your country requires a parent&rsquo;s permission, ask a parent or guardian before making an account.</li><li>You can ask us to delete your account at any time.</li></ul>
 <h2 class="explain-title">Fair use</h2>
@@ -221,42 +273,110 @@ terms = '''<h1 class="hero">Terms of use</h1>
 <p class="lede">We check our topic sorting, labels, notes and tips carefully, but mistakes can happen. The site is provided as it is, without guarantees, and we can&rsquo;t be responsible for exam results. If you spot a mistake, use <b>Report a mistake</b> on any paper.</p>
 <h2 class="explain-title">Contact</h2>
 <p class="lede">Email: <a href="mailto:dusboyevc@gmail.com">dusboyevc@gmail.com</a></p>'''
-urls.append(page('/terms/', 'Terms of use | BeforeExams', 'The simple rules for using BeforeExams, the free Cambridge past paper site.', terms))
+page('/terms/', 'Terms of use | BeforeExams', 'The simple rules for using BeforeExams, the free Cambridge past paper site.', terms, noindex=True)
 
 security = '''<h1 class="hero">Security</h1>
-<p class="lede">How BeforeExams protects your account and data, and how to tell us about a problem. Last updated 13 November 2026.</p>
+<p class="lede">How BeforeExams protects your account and data, and how to tell us about a problem. Last updated 3 December 2026.</p>
 <h2 class="explain-title">How we protect you</h2>
 <ul class="static-list"><li><b>Encrypted connection.</b> Every page loads over HTTPS, and browsers are told never to use an unencrypted connection to this site.</li>
 <li><b>Passwords.</b> Accounts are run by Supabase. Your password is stored only in protected (hashed) form, so nobody at BeforeExams can see it.</li>
 <li><b>Only your own data.</b> Database rules let each student read and change only their own profile, scores, marks and photo.</li>
-<li><b>Locked PDFs.</b> Paper files open only through links that are signed for you and expire after one hour. The site password is checked on our server, not in the website&rsquo;s code.</li>
-<li><b>Strict browser rules.</b> The site tells your browser exactly which code it may load, blocks other sites from embedding it, and turns off the camera, microphone and location for it.</li>
+<li><b>Locked PDFs.</b> Paper files open only through links that our server signs and that expire after one hour, so the files can&rsquo;t be listed or copied in bulk.</li>
+<li><b>Strict browser rules.</b> The site tells your browser exactly which code it may load, blocks other sites from embedding it, keeps other sites&rsquo; windows separate from it, and turns off the camera, microphone, location and payment features for it.</li>
 <li><b>Less data to lose.</b> No adverts, no tracking cookies, and no IP addresses in our visit counts. See the <a href="/privacy/">privacy policy</a>.</li></ul>
 <h2 class="explain-title">What you can do</h2>
 <ul class="static-list"><li>Use a password you don&rsquo;t use anywhere else.</li><li>Log out when you use a shared or school computer.</li><li>We will never ask for your password by email or message.</li></ul>
 <h2 class="explain-title">Report a security problem</h2>
 <p class="lede">If you find a weakness, email <a href="mailto:dusboyevc@gmail.com">dusboyevc@gmail.com</a> with what you found and how to see it. Please don&rsquo;t open or change other students&rsquo; data, don&rsquo;t slow the site down, and give us time to fix it before telling anyone else. We reply within a few days and will thank you on this page if you like. Our contact details are also in <a href="/.well-known/security.txt">security.txt</a>.</p>'''
-urls.append(page('/security/', 'Security | BeforeExams', 'How BeforeExams protects your account and data, and how to report a security problem.', security))
+page('/security/', 'Security | BeforeExams', 'How BeforeExams protects your account and data, and how to report a security problem.', security, noindex=True)
 
 cookies = '''<h1 class="hero">Cookies and storage</h1>
-<p class="lede">BeforeExams uses no advertising or tracking cookies. To work, it saves a few things in your own browser (local storage). Nothing here is sold or shared. Last updated 13 November 2026.</p>
+<p class="lede">BeforeExams uses no advertising or tracking cookies. To work, it saves a few things in your own browser (local storage). Nothing here is sold or shared. Last updated 3 December 2026.</p>
 <h2 class="explain-title">What is saved in your browser</h2>
 <div class="table-wrap"><table class="tbl"><thead><tr><th>What</th><th>Why</th></tr></thead><tbody>
 <tr><td>Your login</td><td>Keeps you signed in, for up to 10 days. Removed when you log out.</td></tr>
-<tr><td>Site password time</td><td>Remembers when you last entered the site password, so an account asks only once every 15 days. The password itself is not saved.</td></tr>
+<tr><td>Sign-in time</td><td>Remembers when you last signed in, so after 10 days you are asked to sign in again. Your password itself is never saved.</td></tr>
+<tr><td>Theme</td><td>Light, dark or your device&rsquo;s setting, so the site looks the way you chose.</td></tr>
 <tr><td>Level, last subject and library view</td><td>Opens the library where you left it.</td></tr>
+<tr><td>Subjects you chose</td><td>Shows your own subjects first, and remembers if you asked to be reminded later.</td></tr>
 <tr><td>Ticks, stars, wrong answers and marks</td><td>Your progress, so it works without an account. With an account it is also saved to your account.</td></tr>
 <tr><td>Recently opened papers and last PDF page</td><td>The &ldquo;Continue where you left off&rdquo; row, and opening a PDF on the page you stopped.</td></tr>
 <tr><td>A running mock test</td><td>So a timed mock survives a reload.</td></tr>
+<tr><td>Question of the day</td><td>Today&rsquo;s question, your answer and your streak.</td></tr>
 <tr><td>Snow on or off</td><td>Your choice for the winter snow.</td></tr>
-<tr><td>Hidden banners and tips</td><td>So a banner you closed stays closed.</td></tr>
+<tr><td>Hidden banners, tips and version notes</td><td>So a banner you closed, or the &ldquo;what&rsquo;s new&rdquo; note you have read, stays closed.</td></tr>
+<tr><td>Files saved for offline use</td><td>The app itself, revision notes you opened, and any subject or paper you chose to save, kept in your browser&rsquo;s app storage so they open without internet. Remove them from <b>Saved offline</b> or by clearing the site&rsquo;s data.</td></tr>
 <tr><td>Visit counter</td><td>Lets us count one visitor per day, without knowing who you are.</td></tr>
 </tbody></table></div>
 <h2 class="explain-title">Other services</h2>
-<p class="lede">Your browser also connects to Google Fonts, jsDelivr and cdnjs to load fonts and two code libraries, and to Supabase and Cloudflare for accounts and paper files. They may log basic technical details, as any website does. See the <a href="/privacy/">privacy policy</a>.</p>
+<p class="lede">Your browser also connects to Google Fonts (one tiny file), jsDelivr and cdnjs (two code libraries), and to Supabase and Cloudflare for accounts and paper files. They may log basic technical details, as any website does. See the <a href="/privacy/">privacy policy</a>.</p>
 <h2 class="explain-title">Clearing it</h2>
-<p class="lede">Log out to remove your login. To remove everything, clear this site&rsquo;s data in your browser settings. Your ticks and marks stay in your account if you have one.</p>'''
-urls.append(page('/cookies/', 'Cookies and storage | BeforeExams', 'BeforeExams uses no tracking cookies. What the site saves in your browser and why.', cookies))
+<p class="lede">Log out to remove your login. Saved offline files can be removed one by one from <b>Saved offline</b>. To remove everything, clear this site&rsquo;s data in your browser settings. Your ticks and marks stay in your account if you have one.</p>'''
+page('/cookies/', 'Cookies and storage | BeforeExams', 'BeforeExams uses no tracking cookies. What the site saves in your browser and why.', cookies, noindex=True)
+
+
+# One real page per feature, so search engines can list the features (the app itself lives behind #/ links they can't index).
+MCQS = 27162
+FEATURES = [
+    ('topical-questions', 'Topical questions', 'Cambridge topical past paper questions, sorted by topic',
+     f'Every past paper question from 2015 to 2026, sorted into the topics of your syllabus: {topicals} topical sets for IGCSE and AS & A Level Physics, Chemistry, Biology, Mathematics and Computer Science, each with its mark scheme.',
+     ['Pick a subject and a topic, and you get every question Cambridge has asked on it, newest first, with the mark scheme for each one.',
+      'Tick the topics you have finished, star the questions you want to come back to, and download a topic as one PDF.'],
+     '/#/?mode=topicals', 'Open topical questions'),
+    ('past-papers', 'Past papers', 'Cambridge IGCSE and A Level past papers with mark schemes',
+     f'{papers:,} Cambridge IGCSE and AS & A Level past papers from 2015 to 2026, Feb/March, May/June and Oct/Nov, each with its mark scheme, and examiner comments and grade thresholds where available.',
+     ['Open a paper and its mark scheme side by side, mark yourself question by question, and see your score and grade straight away.',
+      'Papers you opened stay in “Continue where you left off”, and you can save whole subjects to use offline.'],
+     '/#/?mode=papers', 'Open past papers'),
+    ('practice', 'Multiple choice practice', 'Cambridge multiple choice practice with explanations',
+     f'Practise {MCQS:,} real Cambridge multiple choice questions by subject, topic and year. Every answer is marked straight away, with an explanation and what the examiners said wherever we have them.',
+     ['Choose your subject, topics and years, then answer one question at a time. After each answer you see the right option and, for more questions every week, why it is right.',
+      'Questions you get wrong are saved so you can retry them later, and your results feed your progress.'],
+     '/#/practice', 'Start practising'),
+    ('mock-tests', 'Mock tests', 'Timed Cambridge mock tests from real past papers',
+     'Sit a real past paper as a timed mock test, then mark it question by question with the mark scheme and see which topics cost you marks.',
+     ['The timer keeps running even if you reload the page. When time is up, mark each question against the mark scheme.',
+      'Your mock results are saved to your free account, so you can watch your scores rise up to exam day.'],
+     '/#/account', 'Start a mock test'),
+    ('worksheet-maker', 'Worksheet maker', 'Make Cambridge topic worksheets from past paper questions',
+     'Build a printable worksheet from real past paper questions: choose the topics and years, and download the questions with their mark scheme as one PDF.',
+     ['Good for homework, revision lessons or a quick self-test on the topics you find hardest.',
+      'Questions are numbered continuously, with a cover page for the topic.'],
+     '/#/worksheet', 'Make a worksheet'),
+    ('grade-calculator', 'Grade calculator', 'Cambridge grade calculator with real grade thresholds',
+     'Type your marks for each paper and see the grade you would get, using the real Cambridge grade thresholds for that series.',
+     ['Works for IGCSE and AS & A Level subjects and every series that has published thresholds.',
+      'Use it after a mock to see how close you are to the next grade.'],
+     '/#/grades', 'Check a grade'),
+]
+def feature_page(slug, name, title, lede, paras, href, cta):
+    others = ''.join(f'<li><a href="/{s2}/">{e(n2)}</a></li>' for s2, n2, *_ in FEATURES if s2 != slug)
+    body = (f'<p class="label-caps eyebrow">BeforeExams feature</p><h1 class="hero">{e(name)}</h1>'
+            '<p class="free-note">Completely free. No subscription, no trial, no paywall.</p>'
+            f'<p class="lede">{e(lede)}</p>' + ''.join(f'<p class="lede">{e(t)}</p>' for t in paras) +
+            f'<p style="margin:28px 0"><a class="mini primary" href="{href}">{e(cta)}</a></p>'
+            f'<h2 class="explain-title">More features</h2><ul class="static-list">{others}<li><a href="/revision-notes/">Revision notes</a></li></ul>')
+    return page(f'/{slug}/', f'{title} | BeforeExams', lede, body,
+                {'@context': 'https://schema.org', '@type': 'WebPage', 'name': name, 'description': lede, 'url': f'{URL}/{slug}/', 'isPartOf': {'@type': 'WebSite', 'name': 'BeforeExams', 'url': URL + '/'}})
+feature_urls = [feature_page(*f) for f in FEATURES]
+hub = ('<h1 class="hero">Everything BeforeExams does</h1><p class="free-note">Completely free. No subscription, no trial, no paywall.</p>'
+       '<p class="lede">A free Cambridge IGCSE and AS &amp; A Level revision site. Here is what you can do with it.</p><div class="feat-hub">' +
+       ''.join(f'<a class="panel feat-hub-item" href="/{sl}/"><h2>{e(n)}</h2><p>{e(ld)}</p></a>' for sl, n, t, ld, *_ in FEATURES) +
+       '<a class="panel feat-hub-item" href="/revision-notes/"><h2>Revision notes</h2><p>Revision notes for every subject, topic by topic.</p></a></div>')
+feature_urls.insert(0, page('/features/', 'Features: topical questions, past papers, practice and mock tests | BeforeExams',
+                            'Everything BeforeExams does for free: topical questions, past papers with mark schemes, multiple choice practice with explanations, mock tests, worksheets and a grade calculator.', hub))
+# updates since 3.0 (Winter), in the short general wording students see (versions.json "public"); only versions that went live
+import datetime
+VERS = [v for v in json.load(open(os.path.join(SITE, 'assets', 'versions.json'), encoding='utf8'))['versions']
+        if v.get('date') and v.get('public') and tuple(int(x) for x in v['v'].split('.')) >= (3, 0)]
+def nice_day(d):
+    t = datetime.date.fromisoformat(d); return f'{t.day} {t.strftime("%B %Y")}'
+upd = ('<p class="label-caps eyebrow">What changed</p><h1 class="hero">Updates</h1>'
+       '<p class="lede">Every BeforeExams update since the Winter update (3.0), newest first.</p><div class="upd-list">' +
+       ''.join(f'<section class="panel upd"><div class="upd-head"><h2>{e(v.get("name") or "Version " + v["v"])}</h2><time datetime="{v["date"]}">{nice_day(v["date"])}</time></div>'
+               f'<ul>{"".join(f"<li>{e(x)}</li>" for x in v["public"])}</ul></section>' for v in VERS) + '</div>')
+urls.append(page('/updates/', 'Updates: what is new on BeforeExams', 'Every BeforeExams update since the Winter update (3.0): new features, fixes and improvements.', upd))
+urls = feature_urls + urls   # features first in the sitemap
 
 with open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf8', newline='\n') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')

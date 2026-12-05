@@ -18,6 +18,7 @@ LINE = {'chemistry': 'A-Level Chemistry', 'biology': 'A-Level Biology', 'physics
 PLACE = re.compile(rb'^q (?:1 0 0 1 0 -?[\d.]+ cm )?(-?[\d.]+) (-?[\d.]+) (-?[\d.]+) (-?[\d.]+) re W n (.*?)\s*/(\w+) Do Q$')   # files this script built have a 'move' first
 ANS = re.compile(rb'Td \(Answer: ([A-D\-\x96]+)\) Tj')
 TOP, BOTTOM = 807.89, 24.0
+RECUT = []   # questions cut afresh from the original paper in this run
 
 
 def order(q):
@@ -55,6 +56,61 @@ def read_items(path, code):
             if a and isinstance(cur, dict):
                 cur['answer'] = a[1].decode('cp1252'); cur = None
     return pdf, items
+
+
+SESSDIR = {'M/J': ('s', 'May-June'), 'O/N': ('w', 'Oct-Nov'), 'F/M': ('m', 'Feb-March')}
+_orig, _forms = {}, {}
+
+
+def page_form(pk, i):
+    """An original page as a Form XObject, without parsing its drawing code (pikepdf's as_form_xobject parses it,
+    and some Cambridge PDFs have content it refuses). The page's content streams are only decompressed and joined."""
+    key = (id(pk), i)
+    if key not in _forms:
+        pg = pk.pages[i].obj
+        c = pg.get('/Contents')
+        data = b'\n'.join(s.read_bytes() for s in c) if isinstance(c, Array) else (c.read_bytes() if c is not None else b'')
+        box = pg.get('/MediaBox') or Array([0, 0, 595.276, 841.89])
+        res = pg.get('/Resources') or Dictionary()
+        _forms[key] = pk.make_stream(data, Type=Name.XObject, Subtype=Name.Form, BBox=box, Resources=res)
+    return _forms[key]
+
+
+def recrop(q, keep_open):
+    """Cut a question afresh from the original paper: from its number down to the next question's number (or the page
+    footer), continuing onto the next page when the question runs over. Returns crop blocks, or None if not found."""
+    import pdfplumber
+    m = re.match(r'(\d{4})/(\d)(\d)/(\w/\w)/(\d\d) Q(\d+)', q)
+    if not m: return None
+    code, comp, var, ses, yy, n = m[1], m[2], m[3], m[4], m[5], int(m[6])
+    sub = next((d for d in os.listdir(HOST) if d.endswith(code)), None)
+    if not sub: return None
+    s, folder = SESSDIR[ses]
+    path = os.path.join(HOST, sub, '20' + yy, folder, f'{code}_{s}{yy}_qp_{comp}{var}.pdf')
+    if not os.path.exists(path): return None
+    if path not in _orig:
+        pk = pikepdf.Pdf.open(path); keep_open.append(pk)
+        with pdfplumber.open(path) as pl:
+            marks = []   # (page, number, pdf-y of its top, page height, page width) for every question number at the left margin
+            for i, pg in enumerate(pl.pages[1:], 1):
+                h, wd = float(pg.height), float(pg.width)
+                for w in pg.extract_words():   # some 2015-17 papers are A3-sized (842 wide): judge the margin by the page width
+                    if w['x0'] < 0.12 * wd and re.fullmatch(r'\d{1,2}', w['text']): marks.append((i, int(w['text']), h - w['top'], h, wd))
+        _orig[path] = (pk, marks)
+    pk, marks = _orig[path]
+    start = next((mk for mk in marks if mk[1] == n), None)
+    if not start: return None
+    after = next((mk for mk in marks if mk[1] == n + 1 and (mk[0], -mk[2]) > (start[0], -start[2])), None)
+    blocks = []
+    h, wd = start[3], start[4]
+    sc = 595.0 / wd   # draw the page at A4 width
+    for page in range(start[0], (after[0] if after else start[0]) + 1):
+        top = start[2] + 14 / sc if page == start[0] else h - 36 / sc
+        bottom = after[2] + 8 / sc if after and page == after[0] else 48 / sc
+        if (top - bottom) * sc < 20: continue
+        form = page_form(pk, page)
+        blocks.append((0.0, bottom * sc, 595.0, (top - bottom) * sc, b'%.5f 0 0 %.5f 0 0 cm' % (sc, sc), form))
+    return blocks or None
 
 
 def label(text, y, extra=None, ans=None):
@@ -99,11 +155,10 @@ def build(dst, title, line, code, group, ytxt, qs, items):
         state['ops'].append(label('Question %d' % n, y, sub_text(q)))
         top = y - 4
         for X, Y, W, H, mid, xobj in it['blocks']:
-            key = xobj.objgen
-            if key not in copied:
-                copied[key] = out.copy_foreign(xobj)
+            # no cache of our own: object numbers repeat between source files, so a cache keyed by them handed questions
+            # the wrong page. pikepdf's copy_foreign already returns the same copy when one source object is copied twice.
             nm = '/M%d' % (len(state['xo']) + 1)
-            state['xo'][nm] = copied[key]
+            state['xo'][nm] = out.copy_foreign(xobj)
             dy = (top - H) - Y   # move the clip so its top sits at `top`
             state['ops'].append(b'q 1 0 0 1 0 %.3f cm %.2f %.2f %.2f %.2f re W n %s %s Do Q' % (dy, X, Y, W, H, mid, nm.encode()))
             top -= H
@@ -166,26 +221,48 @@ KEY = ['']
 
 def main(key, group, topic, stage=None):
     code = P.CODE[key]; KEY[0] = key
+    _orig.clear(); _forms.clear()   # original papers opened by recrop() are closed with keep_open at the end of each topic
     lib_path = os.path.join(ROOT, 'site', 'assets', 'library.json')
     lib_in = os.path.join(stage, 'assets', 'library.json') if stage and os.path.exists(os.path.join(stage, 'assets', 'library.json')) else lib_path
     lib = json.load(open(lib_in, encoding='utf8'))
     final = json.load(open(os.path.join(PIPE, 'als', 'final', key + '.json'), encoding='utf8'))
     want = sorted(set(final[group][topic]), key=order)
     entries = [t for t in lib['topicals'] if t[1] == key and trends.group_of(t) == group and trends.topic_of(t) == topic]
-    # every multiple choice question of this group, from all its year files
-    items, keep_open = {}, []
+    # every multiple choice question of this group, from all its year files. A copy that verify_crops.py found not showing
+    # its own question number is only used when no other copy exists.
+    vf = os.path.join(HERE, 'verify_crops.json')
+    badcopy = {(os.path.normcase(os.path.normpath(f)), lab) for f, pg, lab, _ in (json.load(open(vf, encoding='utf8')) if os.path.exists(vf) else [])}
+    items, keep_open, fallback = {}, [], {}
     for t in lib['topicals']:
         if t[1] != key or trends.group_of(t) != group: continue
         for y in lib.get('years', {}).get(t[0], []):
             f = HOST + y[1].replace('/', os.sep)
             if os.path.exists(f):
                 pdf, it = read_items(f, code); keep_open.append(pdf)
+                nf = os.path.normcase(os.path.normpath(f))
                 for k, v in it.items():
-                    if v['blocks'] and k not in items: items[k] = v
+                    if not v['blocks'] or k in items: continue
+                    if (nf, sub_text(k)) in badcopy: fallback.setdefault(k, v)
+                    else: items[k] = v
+    for k, v in fallback.items(): items.setdefault(k, v)
+    # any question that showed the wrong thing in some year file is cut afresh from the original paper
+    badlab = {lab for _, lab in badcopy}
+    recut_here = set()
+    for k in list(items):
+        if sub_text(k) in badlab:
+            fresh = recrop(k, keep_open)
+            if fresh:
+                items[k] = dict(items[k], blocks=fresh); recut_here.add(k)
+                if k not in RECUT: RECUT.append(k)
+    # answers missing from the files but printed in the official mark scheme (verify_mcq_answers.py)
+    ac = os.path.join(PIPE, 'answer_check.json')
+    fill = {w['src']: w['official'] for w in (json.load(open(ac, encoding='utf8'))['wrong'] if os.path.exists(ac) else []) if not w['stored']}
+    for k, v in items.items():
+        if v.get('answer') not in ('A', 'B', 'C', 'D') and k in fill: v['answer'] = fill[k]
     # crops that stopped above part of their question (mcq_cuts.py found it on the original paper): extend them down
     cf = os.path.join(HERE, f'cuts_{key}.json')
     for lab, fixes in (json.load(open(cf, encoding='utf8')) if os.path.exists(cf) else {}).items():
-        if lab not in items: continue
+        if lab not in items or lab in recut_here: continue   # a fresh cut already runs down to the next question
         bl = list(items[lab]['blocks'])
         for fx in fixes:
             i, nb = fx[0], fx[1]

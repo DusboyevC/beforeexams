@@ -1,5 +1,5 @@
 {
-  "note": "About page team. Put real names, roles and links here. photo: a file in /assets (portrait, at least 600x750 looks sharp); leave empty for initials. Links are shown only when filled in.",
+  "note": "About page team. Put real names, roles and links here. photo: a square picture in /assets, shown round; leave it out for round initials. Links are shown only when filled in.",
   "groups": [
     {
       "title": "Founders",
@@ -7,7 +7,7 @@
         {
           "name": "Chingizxon Dusboyev",
           "role": "",
-          "photo": "/assets/team-dusboyevc.webp",
+          "photo": "/assets/dusboyevc.webp",
           "telegram": "dusboyevc",
           "instagram": "dusboyevc",
           "linkedin": "dusboyevc",

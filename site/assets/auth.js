@@ -5,10 +5,11 @@
    Until SUPABASE_URL and SUPABASE_ANON_KEY are set in config.js, the lock is off and the site behaves as before. */
 (function () {
   "use strict";
-  var URL_ = window.SUPABASE_URL || "", KEY = window.SUPABASE_ANON_KEY || "", SIGNER = window.PDF_SIGNER || "";
+  var URL_ = window.SUPABASE_URL || "", KEY = window.SUPABASE_ANON_KEY || "", SIGNER = window.PDF_SIGNER || "", GCID = window.GOOGLE_CLIENT_ID || "";
   var TEN_DAYS = 10 * 24 * 3600 * 1000;
   var enabled = Boolean(URL_ && KEY);
   var emailLink = (location.hash.match(/type=(recovery|signup)/) || [])[1] || "";   // arrived from a confirm or reset email
+  var googleBack = /access_token=/.test(location.hash) && !emailLink;   // arrived back from Google sign-in
   var client = null, user = null, session = null, listeners = [], pendingAfterLogin = null;
   var REASON = "A free account opens every topical, with year-by-year PDFs, joined downloads, practice and worksheets, and saves your scores and ticks on every device.";
   function needsAccount(path) { return /\/Topicals\//i.test(String(path || "")); }
@@ -25,7 +26,12 @@
       client = window.supabase.createClient(URL_, KEY, { auth: { persistSession: true, autoRefreshToken: true } });
       client.auth.getSession().then(function (r) {
         session = r.data.session; user = session ? session.user : null;
-        if (user && emailLink) store("be-pw-at", String(Date.now()));
+        if (user && (emailLink || googleBack)) store("be-pw-at", String(Date.now()));   // a fresh sign-in starts the 10 days
+        if (googleBack) {   // Supabase has read the tokens: put the student back on the page they left
+          var back = store("be-after-google") || "#/"; store("be-after-google", null);
+          history.replaceState(null, "", location.pathname + back);
+          window.dispatchEvent(new HashChangeEvent("hashchange"));
+        }
         var at = +store("be-pw-at") || 0;
         if (user && Date.now() - at > TEN_DAYS) {      // the 10-day password rule
           return client.auth.signOut().then(function () { session = null; user = null; });
@@ -45,6 +51,44 @@
 
   /* ---------- modal ---------- */
   var modal = null, tab = "in", codeEmail = "", codeKind = "signup";
+  /* Google's own sign-in button (Google Identity Services). Google's window then names this site, not the Supabase address,
+     because the login comes straight back to this page; Supabase only checks Google's signed answer (signInWithIdToken).
+     If Google's script can't load (blocked, offline), the old redirect button above stays. */
+  var gisNonce = "";
+  function loadScript(src) {
+    return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = src; s.async = true; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  }
+  function sha256hex(t) {
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(function (b) {
+      return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+    });
+  }
+  function mountGis() {
+    var box = document.createElement("div"); box.className = "auth-gis"; box.hidden = true;
+    var old = modal.querySelector(".auth-google"); old.parentNode.insertBefore(box, old.nextSibling);
+    var bytes = new Uint8Array(16); crypto.getRandomValues(bytes);
+    gisNonce = Array.prototype.map.call(bytes, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+    Promise.all([loadScript("https://accounts.google.com/gsi/client"), sha256hex(gisNonce)]).then(function (r) {
+      var g = window.google && google.accounts && google.accounts.id; if (!g) return;
+      g.initialize({ client_id: GCID, nonce: r[1], callback: gisDone, ux_mode: "popup", auto_select: false, cancel_on_tap_outside: true, use_fedcm_for_button: true });
+      // Google's white button in both themes (the dark one puts the G in a white box); the frame rounds its corners
+      g.renderButton(box, { type: "standard", theme: "outline", size: "large", text: "continue_with", shape: "rectangular", logo_alignment: "center", width: Math.max(200, Math.min(360, Math.round(box.parentNode.clientWidth || 360), window.innerWidth - 72)), locale: "en" });
+      box.dataset.ok = "1"; setTab(tab);
+    }).catch(function () {});
+  }
+  function gisDone(resp) {
+    msg("Signing you in…", true);
+    ready.then(function () {
+      if (!client) throw new Error("no client");
+      return client.auth.signInWithIdToken({ provider: "google", token: resp.credential, nonce: gisNonce });
+    }).then(function (r) {
+      if (r.error) { msg("Google sign-in didn't finish. Try again, or use your email."); return; }
+      msg("", true);
+      store("be-pw-at", String(Date.now()));
+      session = r.data.session; user = r.data.user; emit(); close();
+      var after = pendingAfterLogin; pendingAfterLogin = null; if (after) after();
+    }).catch(function () { msg("Google sign-in didn't finish. Check your connection and try again, or use your email."); });
+  }
   function open(after, reason, startTab) {
     if (!enabled) { if (after) after(); return; }
     pendingAfterLogin = after || null;
@@ -67,6 +111,10 @@
     modal.querySelector(".auth-name").hidden = t !== "up";
     modal.querySelector(".auth-mail").hidden = t === "new" || t === "code";
     modal.querySelector(".auth-tabs").hidden = t === "new" || t === "code";
+    var noG = t === "new" || t === "code" || t === "reset", gis = modal.querySelector(".auth-gis");
+    modal.querySelector(".auth-or").hidden = noG;
+    modal.querySelector(".auth-google").hidden = noG || Boolean(gis && gis.dataset.ok);   // Google's own button replaces ours once it has drawn
+    if (gis) gis.hidden = noG || !gis.dataset.ok;
     modal.querySelector(".auth-pw").hidden = t === "reset" || t === "code";
     modal.querySelector(".auth-code").hidden = t !== "code";
     modal.querySelector(".auth-resend").hidden = t !== "code";
@@ -110,6 +158,8 @@
         '<p class="label-caps eyebrow" style="margin:0">BeforeExams account</p>' +
         '<h2 class="font-brand auth-title" id="authTitle">Your free account</h2>' +
         '<p class="auth-reason"></p>' +
+        '<button class="auth-google" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>' +
+        '<p class="auth-or"><span>or with your email</span></p>' +
         '<div class="seg auth-tabs" role="tablist"><button role="tab" data-tab="in">Log in</button><button role="tab" data-tab="up">Create account</button></div>' +
         '<form class="auth-form" novalidate>' +
           '<label class="auth-field auth-name"><span>Your name</span><input class="field" name="name" autocomplete="name" maxlength="60"></label>' +
@@ -130,6 +180,22 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) close(); });
     modal.querySelectorAll("[data-tab]").forEach(function (b) { b.addEventListener("click", function () { setTab(b.dataset.tab); }); });
     modal.querySelector(".auth-forgot").addEventListener("click", function () { setTab("reset"); });
+    /* Google: no password and no email code. Google sends the student back here signed in. */
+    modal.querySelector(".auth-google").addEventListener("click", function () {
+      var b = this; b.disabled = true;
+      store("be-after-google", location.hash || "#/");   // come back to the page they were on
+      // ask Supabase first: if Google isn't switched on, the sign-in page would only show a raw error
+      fetch(URL_ + "/auth/v1/settings", { headers: { apikey: KEY } }).then(function (r) { return r.json(); }).then(function (s) {
+        if (!s || !s.external || !s.external.google) throw new Error("not enabled");
+        return client.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + "/" } });
+      }).then(function (r) {
+        if (r.error) {
+          b.disabled = false;
+          msg(/not enabled|unsupported provider/i.test(r.error.message || "") ? "Google sign-in isn't switched on yet. Please use your email for now." : "Google sign-in didn't start. Try again, or use your email.");
+        }
+      }, function (e) { b.disabled = false; msg(e && /not enabled/.test(e.message) ? "Google sign-in isn't switched on yet. Please use your email for now." : "Google sign-in didn't start. Try again, or use your email."); });
+    });
+    if (GCID) mountGis();
     modal.querySelector(".auth-eye").addEventListener("click", function () { showPw(modal.querySelector(".auth-pw input").type === "password"); });
     modal.querySelector(".auth-code input").addEventListener("input", function (e) {
       var input = e.target, whole = !e.inputType || e.inputType === "insertFromPaste";   // pasted or filled in by the phone
@@ -249,6 +315,11 @@
     onChange: function (f) { listeners.push(f); },
     signup: function (reason, after) { open(after || null, reason || REASON, "up"); },
     signedUrl: signedUrl,
+    /* small settings kept with the account (for example which feature cards were already shown) */
+    setMeta: function (data) {
+      if (!client || !user) return Promise.resolve(null);
+      return client.auth.updateUser({ data: data }).then(function (r) { if (!r.error && r.data && r.data.user) user = r.data.user; return user; });
+    },
     /* profile photo: a square 320px WebP in avatars/<user id>/, its address kept in the account's details */
     setAvatar: function (blob) {
       if (!client || !user) return Promise.reject(new Error("login"));

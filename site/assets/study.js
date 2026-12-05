@@ -192,7 +192,7 @@
       '<form id="dateForm" class="st-row"><label><span>Subject</span><select class="field st-field" name="subject">' + subjectOptions() + '</select></label>' +
       '<label><span>Paper</span><input class="field st-field" name="paper" maxlength="40" placeholder="Paper 4"></label>' +
       '<label><span>Date</span><input class="field st-field" name="date" type="date" min="' + today() + '" required></label>' +
-      '<button class="mini primary" type="submit">Add date</button></form><p class="st-error" id="dateErr" role="alert"></p></section>';
+      '<span class="st-break"></span><button class="mini primary" type="submit">Add date</button></form><p class="st-error" id="dateErr" role="alert"></p></section>';
   }
   function logSection(item) {
     var subject = item ? item.subject : "", label = item ? L().itemLabel(item) : "", total = item && item.kind === "paper" ? timing(item)[1] : "";
@@ -287,7 +287,7 @@
       var o = function (n, h) { return h ? '<div class="acct-o" style="order:' + n + '">' + h + '</div>' : ''; };
       body = (showSetup ? setupForm() : "") + statStrip() + '<div class="acct-grid"><div class="acct-main">' +
         o(2, doneSection()) + o(2, practiceSection()) + o(2, starredSection()) + o(5, keys.length ? '<div class="st-subjects">' + keys.map(subjectCard).join("") + "</div>" : "") + o(6, heatmap()) + o(7, historySection()) +
-        '</div><aside class="acct-side">' + o(1, examSection()) + o(3, mockSection()) + o(4, logSection(item)) + '</aside></div>';
+        '</div><aside class="acct-side">' + o(1, examSection()) + o(3, mockSection()) + o(4, logSection(item)) + o(8, window.BE_about ? window.BE_about.panel() : '') + '</aside></div>';
     }
     app.innerHTML = '<main class="page"><div class="wrap account-page">' + card + body + '</div></main><div class="st-tip" id="stTip" hidden></div>' + L().footer();
     bindAccount(app, params);
@@ -498,7 +498,7 @@
 
   window.BE_study = {
     account: account, mock: mock, load: load, stop: stopClock, reset: reset,
-    profile: function () { return S.profile; }, scores: function () { return S.scores; }, insertScore: insertScore,
+    profile: function () { return S.profile; }, loaded: function () { return S.loaded; }, scores: function () { return S.scores; }, insertScore: insertScore,
     nextExam: function () { var d = myExams()[0]; return d ? { days: daysTo(d.exam_date), name: subjectName(d.subject) } : null; }
   };
 })();
