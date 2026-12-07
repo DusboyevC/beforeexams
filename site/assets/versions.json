@@ -2,6 +2,29 @@
   "note": "Newest first. Starts at 2.0 = the first deploy (25 October 2026). A big update adds 0.1 (2.7, 2.8), a small one 0.01 (2.71, 2.72). 3.0 was named by the owner (28 November 2026); after it the same steps apply (3.1, 3.01). date is the day it went live; null means not deployed yet. The newest entry is shown to everyone as What's new. public is the short, general list students see on the site and on /updates/ (no security details); added/fixed stay as the full record.",
   "versions": [
     {
+      "v": "3.2",
+      "name": "Winter 3.2",
+      "date": "2026-12-07",
+      "added": [
+        "Manga look: a switchable black-and-white comic style for the whole site, with a top-bar switch and a Menu link; first-time visitors keep the classic look, older accounts see manga once with a card to keep it or go back, and the choice is saved on the device and the account",
+        "Home page comic in the manga look: six full-screen scenes played by scrolling, with layers moving at different speeds, captions and close-ups sliding in, and a different transition into each scene (sideways push, drop from above, opening circle, diagonal cut, zoom), each with its own burst of speed lines, flying sheets and a sound word; phones pan across each scene",
+        "Manga styles for every page are generated from the main stylesheet (pipeline/build_manga_css.js), so new parts follow automatically",
+        "New 404 page: the numbers 4 0 4, an exam paper and a pencil floating in a tank of water that you can grab, throw and splash; used for wrong web addresses (404.html) and wrong links inside the app",
+        "Mistake reports: students see when a report they sent was fixed or checked, with an optional note; the admin page has Fixed and Not a mistake buttons (needs supabase_v11.sql)",
+        "About page: Ramziddin Fayzullayev's Instagram, LinkedIn and email, on his team card and in Contact"
+      ],
+      "fixed": [
+        "Three papers whose mark schemes were missing after a rebuild have their BeforeExams-written mark schemes back in the topical and year PDFs, with jump lists updated",
+        "Choosing a level from the comic lands on Choose a subject"
+      ],
+      "public": [
+        "A new manga look for the whole site, with a comic on the home page that plays as you scroll. Switch any time from the top bar",
+        "If a mistake you reported gets fixed, the site now tells you",
+        "Missing mark schemes for three papers are back",
+        "A playful new page for broken links"
+      ]
+    },
+    {
       "v": "3.17",
       "name": "Winter 3.17",
       "date": "2026-12-05",

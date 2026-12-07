@@ -2276,7 +2276,7 @@ body.on-hero .topbar .top-links .nav-link[aria-current="page"] { background: rgb
 @media (max-width: 760px) { .cine-intro, .cine-mid { bottom: calc(5vh + 64px + env(safe-area-inset-bottom)); } }   /* keep the opening buttons above the phone tab bar */
 
 /* the stylesheet's own version, checked by boot-check.js */
-:root { --be-css: "317"; }
+:root { --be-css: "319"; }
 /* More holds only what the top bar does not already show */
 @media (min-width: 981px) { .nav-drop .dup-top { display: none; } }
 @media (min-width: 1181px) { .nav-drop .dup-notes { display: none; } }
@@ -2563,3 +2563,39 @@ select.st-field option { background: var(--surface); color: var(--ink); }
 .about-research { display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); font-size: .85rem; color: var(--ink-2); line-height: 1.5; cursor: pointer; }
 .about-research input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--forest); }
 .about-research b { display: block; color: var(--ink); font-size: .92rem; margin-bottom: 2px; }
+
+/* "your report was fixed": a solid card in the corner until the student presses OK (admin.js reportNotice) */
+.rep-notice { position: fixed; right: 20px; bottom: 20px; z-index: 140; width: min(360px, calc(100vw - 32px)); padding: 16px 18px; border: 1px solid var(--border); border-left: 4px solid var(--forest); border-radius: 14px; background: var(--paper); color: var(--ink); box-shadow: 0 18px 40px rgba(0,0,0,.35); animation: repIn .25s ease-out; }
+.rep-notice p { margin: 0; }
+.rep-notice-tag { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--forest); }
+.rep-notice-tag span { color: var(--muted); font-weight: 700; }
+.rep-notice-title { margin-top: 6px !important; font-weight: 700; line-height: 1.35; }
+.rep-notice-text, .rep-notice-reply { margin-top: 4px !important; font-size: .88rem; color: var(--muted); line-height: 1.45; }
+.rep-notice-reply b { color: var(--ink); }
+.rep-notice-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+@keyframes repIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .rep-notice { animation: none; } }
+@media (max-width: 760px) { .rep-notice { left: 16px; right: 16px; width: auto; bottom: calc(76px + env(safe-area-inset-bottom)); } body[data-view="viewer"] .rep-notice { bottom: calc(16px + env(safe-area-inset-bottom)); } }
+.sn-done { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; flex: 0 1 320px; }
+.sn-done .field { flex: 1 1 100%; min-height: 36px; padding: 6px 10px; font-size: .85rem; }
+@media (max-width: 760px) { .sn-report { flex-direction: column; } .sn-done { flex-basis: auto; justify-content: flex-start; } }
+
+/* the 404 page (sink404.js): numbers floating in a tank of water. Classic look in both looks */
+.sink { max-width: 1040px; margin: 0 auto; padding: 28px 0 40px; text-align: center; }
+.sink-code { margin: 0; font: 600 .78rem/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--forest); }
+.sink-title { margin: 12px auto 0; max-width: 18ch; font-family: "Space Grotesk", "DM Sans", system-ui, sans-serif; font-weight: 700; font-size: clamp(2rem, 5.4vw, 3.4rem); line-height: 1.05; letter-spacing: -.025em; color: var(--ink); }
+.sink-lede { margin: 14px auto 0; max-width: 560px; color: var(--muted); font-size: 1.02rem; line-height: 1.6; }
+.sink-lede code { padding: 1px 6px; border-radius: 6px; background: var(--surface-2); font-size: .88em; overflow-wrap: anywhere; }
+.sink-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+.sink-tank { position: relative; margin-top: 30px; border-radius: 22px; overflow: hidden; border: 1px solid var(--border); background: linear-gradient(var(--surface), var(--surface-2));
+  box-shadow: 0 24px 60px -30px rgba(10, 40, 30, .45), inset 0 1px 0 rgba(255, 255, 255, .5); }
+.sink-canvas { display: block; width: 100%; touch-action: none; cursor: default; user-select: none; -webkit-user-select: none; }
+.sink-canvas.is-grab { cursor: grabbing; }
+.sink-tools { position: absolute; left: 14px; top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+.sink-btn { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border-strong); background: color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--ink-2); font-weight: 600; font-size: .84rem; cursor: pointer; }
+.sink-btn:hover { border-color: var(--forest); color: var(--forest); }
+.sink-btn:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+.sink-hint { position: absolute; right: 16px; top: 18px; margin: 0; font-size: .78rem; color: var(--faint); pointer-events: none; }
+@media (max-width: 560px) { .sink-hint { display: none; } .sink-tank { border-radius: 16px; } .sink-tools { position: static; justify-content: center; padding: 10px; border-top: 1px solid var(--border); } .sink-btn { min-height: 34px; padding: 0 12px; font-size: .8rem; } }
+.static-page:has(#nfSinkStatic) { max-width: 1100px; }

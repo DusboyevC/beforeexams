@@ -652,6 +652,11 @@
     return '<span>Instagram: <a href="https://www.instagram.com/dusboyevc" target="_blank" rel="noopener">@dusboyevc</a></span>' +
       '<span>Telegram: <a href="https://t.me/dusboyevc" target="_blank" rel="noopener">@dusboyevc</a></span>' + emailLink();
   }
+  function ramziddinLinks() {
+    return '<b>Ramziddin</b><span>Instagram: <a href="https://www.instagram.com/magnetarsfr8" target="_blank" rel="noopener">@magnetarsfr8</a></span>' +
+      '<span>LinkedIn: <a href="https://www.linkedin.com/in/ramziddin-fayzullayev-9b756531a/" target="_blank" rel="noopener">Ramziddin Fayzullayev</a></span>' +
+      '<span>Email: <a href="mailto:ramziddinfayzullayev9@gmail.com">ramziddinfayzullayev9@gmail.com</a></span>';
+  }
   /* the Explore links stay in index.html for crawlers; on the page the footer carries them */
   var exploreNav = document.querySelector("nav.explore");
   if (exploreNav) exploreNav.remove();
@@ -687,14 +692,15 @@
       '<li><b>Check with the mark scheme.</b> Every paper opens with its mark scheme, and <b>Side by side</b> shows both together. Topicals have the mark scheme after each question.</li>' +
       '<li><b>Track what you&rsquo;ve done.</b> Sit timed mocks and mark them question by question, tick the years you&rsquo;ve done and star questions to come back to.</li></ol></section>';
   }
-  /* an address that matches nothing: written as an exam question, with the way back */
+  /* an address that matches nothing: the 404 tank (sink404.js, loaded only when needed), with the way back */
   function notFound(path) {
     document.body.setAttribute("data-view", "account");
-    app.innerHTML = '<main class="page"><div class="wrap nf-page"><article class="nf-paper" aria-labelledby="nfTitle">' +
-      '<p class="nf-q"><span class="nf-n">404</span><span id="nfTitle">Find the page at <code>' + esc("#" + path) + '</code>.</span><span class="nf-m">[1]</span></p>' +
-      '<div class="nf-ms"><span class="nf-tag">Mark scheme</span><p>No page here. The link is old or has a typo, so award <b>0 marks</b> and go back to the library.</p><span class="nf-score" aria-hidden="true">0/1</span></div>' +
-      '</article><div class="nf-actions"><a class="mini primary" href="#/">Open the library</a><a class="mini" href="#/practice">Practise questions</a><a class="mini" href="#/about">Help and FAQ</a></div></div></main>' + footer();
+    app.innerHTML = '<main class="page"><div class="wrap" id="nfSink"><section class="sink"><p class="sink-code">Error 404</p><h1 class="sink-title">This page went overboard</h1>' +
+      '<div class="sink-actions"><a class="mini primary" href="#/">Back to the library</a></div></section></div></main>' + footer();
     window.scrollTo(0, 0);
+    function go() { var el = document.getElementById("nfSink"); if (el && window.BE_sink) window.BE_sink(el, "#" + path); }
+    if (window.BE_sink) go();
+    else { var s = document.createElement("script"); s.src = "/assets/sink404.js"; s.onload = go; document.head.appendChild(s); }
   }
   function accountView(params) {
     var u = window.BE_auth && window.BE_auth.user();
@@ -830,7 +836,7 @@
       '<section class="tm-section" id="team" aria-labelledby="tmTitle"><p class="label-caps tm-eyebrow">The creators</p><h2 class="tm-head" id="tmTitle">Made by two students, for students</h2>' +
         '<p class="tm-lede">We built BeforeExams to make Cambridge revision faster: the right questions grouped by topic, the mark scheme one click away, and your progress in one place.</p>' +
         '<div id="teamBox">' + BE_skel("cards", "Loading…", true) + '</div></section>' +
-      '<h2 class="explain-title">Contact</h2><p class="contact-links">' + contactLinks() + '</p>' +
+      '<h2 class="explain-title">Contact</h2><p class="contact-links"><b>Chingizxon</b>' + contactLinks() + '</p><p class="contact-links">' + ramziddinLinks() + '</p>' +
       '<p style="margin-top:28px"><a class="mini primary" href="#/">Open the library</a></p>' +
       '</div></main>' + footer();
     window.scrollTo(0, 0);

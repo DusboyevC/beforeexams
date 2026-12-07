@@ -417,8 +417,9 @@
   function reportsBox(list) {
     return '<h2 class="explain-title">Mistake reports</h2><section class="panel st-box"><h2>' + (list.length ? n(list.length) + ' waiting' : 'Nothing waiting') + '</h2>' +
       list.map(function (r) {
-        return '<div class="sn-report"><div><a href="#/view/' + esc(r.item_id) + '">' + esc(r.title) + '</a><p>' + esc(r.kind) + (r.question ? ', question ' + esc(r.question) : '') + ' · ' + dayLabel(r.created_at.slice(0, 10)) + '</p>' + (r.note ? '<p>' + esc(r.note) + '</p>' : '') + '</div>' +
-          '<button class="mini" type="button" data-done="' + r.id + '">Mark done</button></div>';
+        return '<div class="sn-report"><div><a href="#/view/' + esc(r.item_id) + '">' + esc(r.title) + '</a><p>' + esc(r.kind) + (r.question ? (/\bq(uestion)?\b|^q\d/i.test(r.question) ? ', ' : ', question ') + esc(r.question) : '') + ' · ' + dayLabel(r.created_at.slice(0, 10)) + '</p>' + (r.note ? '<p>' + esc(r.note) + '</p>' : '') + '</div>' +
+          '<div class="sn-done"><input class="field" type="text" maxlength="300" placeholder="Note to the student (optional)" aria-label="Note to the student, optional" data-reply="' + r.id + '">' +
+          '<button class="mini primary" type="button" data-done="' + r.id + '" data-how="fixed">Fixed</button><button class="mini" type="button" data-done="' + r.id + '" data-how="fine">Not a mistake</button></div></div>';
       }).join("") + '</section>';
   }
 
@@ -443,9 +444,15 @@
       e.preventDefault();
       var send = document.getElementById("repSend"), err = document.getElementById("repErr");
       BE_busy(send, true); err.textContent = "";
-      auth.rpc("be_report", { item: id, item_title: title, report_kind: document.getElementById("repKind").value, q: document.getElementById("repQ").value.trim(), msg: document.getElementById("repNote").value.trim() }).then(function (r) {
+      var args = { item: id, item_title: title, report_kind: document.getElementById("repKind").value, q: document.getElementById("repQ").value.trim(), msg: document.getElementById("repNote").value.trim() };
+      var t = ticket(), kept = true;
+      auth.rpc("be_report", Object.assign({ ticket: t }, args)).then(function (r) {
+        if (r.error && r.error.code === "PGRST202") { kept = false; return auth.rpc("be_report", args); }   // database not updated yet (supabase_v11.sql): send it the old way
+        return r;
+      }).then(function (r) {
         if (r.error) throw r.error;
-        wrap.querySelector("form").innerHTML = '<h2>Thank you</h2><p class="st-note">Your report was sent. We check every one.</p><div class="report-actions"><button class="mini primary" type="button" id="repClose">Close</button></div>';
+        if (kept) mine.add(t, id, title);
+        wrap.querySelector("form").innerHTML = '<h2>Thank you</h2><p class="st-note">Your report was sent. We check every one' + (kept ? ', and we&rsquo;ll tell you here on BeforeExams once it&rsquo;s sorted.' : '.') + '</p><div class="report-actions"><button class="mini primary" type="button" id="repClose">Close</button></div>';
         document.getElementById("repClose").addEventListener("click", close);
         document.getElementById("repClose").focus();
       }).catch(function () { BE_busy(send, false); err.textContent = "That didn't send. Check your connection and try again."; });
@@ -462,8 +469,12 @@
       page(app, r[0].data, r[1].data || [], r[2], { daily: r[3], ret: r[4], br: r[5], peaks: r[6], miss: r[7], about: r[8], research: r[9] });
       app.querySelectorAll("[data-done]").forEach(function (b) {
         b.addEventListener("click", function () {
-          b.disabled = true;
-          auth.rpc("be_report_done", { report: +b.dataset.done }).then(function (x) { if (x.error) b.disabled = false; else view(app); });
+          var row = b.closest(".sn-report"), btns = row.querySelectorAll("[data-done]"), note = row.querySelector("[data-reply]");
+          [].forEach.call(btns, function (x) { x.disabled = true; });
+          var off = function () { [].forEach.call(btns, function (x) { x.disabled = false; }); };
+          auth.rpc("be_report_done", { report: +b.dataset.done, how: b.dataset.how, reply_text: note ? note.value.trim() : "" }).then(function (x) {
+            return x.error && x.error.code === "PGRST202" ? auth.rpc("be_report_done", { report: +b.dataset.done }) : x;   // database not updated yet (supabase_v11.sql)
+          }).then(function (x) { if (x.error) off(); else view(app); }, off);
         });
       });
     }, deny);
@@ -479,8 +490,69 @@
     seen.push(q); try { sessionStorage.setItem("be-miss", JSON.stringify(seen)); } catch (e) {}
     auth.ready.then(function () { return auth.rpc("be_log_search_miss", { q: q }); }).catch(function () {});
   }
-  window.BE_admin = { view: view, check: check, report: report, track: track, searchMiss: searchMiss };
+  /* your own reports: the browser keeps a random code (ticket) for each report it sent, so it can ask later how it went.
+     Reports stay anonymous: nothing links a ticket to an account (supabase_v11.sql). Stored as localStorage "be-reports". */
+  function ticket() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var b = new Uint8Array(16); (window.crypto || window.msCrypto).getRandomValues(b);
+    b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+    var h = [].map.call(b, function (x) { return (x + 256).toString(16).slice(1); }).join("");
+    return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
+  }
+  var mine = {
+    list: function () { try { var l = JSON.parse(store("be-reports") || "[]"); return Array.isArray(l) ? l : []; } catch (e) { return []; } },
+    save: function (l) {
+      var old = Date.now() - 60 * 864e5;
+      l = l.filter(function (r) { return !(r.done && r.seen && (r.doneAt || r.at) < old); }).slice(-30);
+      store("be-reports", JSON.stringify(l));
+    },
+    add: function (t, id, title) { var l = mine.list(); l.push({ t: t, id: id, title: title, at: Date.now(), done: false, seen: false }); mine.save(l); store("be-reports-at", String(Date.now())); }
+  };
+  /* ask how open reports went: on load and when the tab comes back, at most every 30 minutes */
+  function reportCheck(force) {
+    var l = mine.list(), open = l.filter(function (r) { return !r.done; });
+    if (open.length && auth && auth.enabled && live()) {
+      var at = +store("be-reports-at") || 0;
+      if (force || Date.now() - at > 30 * 60 * 1000) {
+        store("be-reports-at", String(Date.now()));
+        auth.ready.then(function () { return auth.rpc("be_report_status", { tickets: open.map(function (r) { return r.t; }).slice(0, 50) }); }).then(function (x) {
+          if (!x || x.error || !Array.isArray(x.data)) return;
+          var by = {}; x.data.forEach(function (r) { by[r.t] = r; });
+          var all = mine.list(), changed = false;
+          all.forEach(function (r) { var s = by[r.t]; if (s && s.done && !r.done) { r.done = true; r.outcome = s.outcome || "fixed"; r.reply = s.reply || ""; r.doneAt = Date.parse(s.at) || Date.now(); changed = true; } });
+          if (changed) mine.save(all);
+          reportNotice();
+        }, function () {});
+      }
+    }
+    reportNotice();
+  }
+  /* the notice: stays on every visit until the student presses OK */
+  function reportNotice() {
+    var l = mine.list().filter(function (r) { return r.done && !r.seen; }), box = document.getElementById("repNotice");
+    if (!l.length) { if (box) box.remove(); return; }
+    var r = l[0], fixed = r.outcome !== "fine";
+    if (box && box.dataset.t === r.t) return;
+    if (!box) { box = document.createElement("aside"); box.id = "repNotice"; box.className = "rep-notice"; box.setAttribute("role", "status"); box.setAttribute("aria-live", "polite"); document.body.appendChild(box); }
+    var esc = function (x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };   // runs before the shared helpers load
+    box.innerHTML = '<p class="rep-notice-tag">' + (fixed ? 'Your report was fixed' : 'We checked your report') + (l.length > 1 ? ' <span>· ' + l.length + ' updates</span>' : '') + '</p>' +
+      '<p class="rep-notice-title">' + esc(r.title || "A paper you reported") + '</p>' +
+      '<p class="rep-notice-text">' + (fixed ? 'Thanks for telling us. It&rsquo;s corrected now.' : 'It&rsquo;s correct as it is, but thank you for checking.') + '</p>' +
+      (r.reply ? '<p class="rep-notice-reply"><b>From BeforeExams:</b> ' + esc(r.reply) + '</p>' : '') +
+      '<div class="rep-notice-actions">' + (r.id ? '<a class="mini" href="#/view/' + esc(r.id) + '" data-rep-seen="' + esc(r.t) + '">Open it</a>' : '') +
+      '<button class="mini primary" type="button" data-rep-seen="' + esc(r.t) + '">OK</button></div>';
+    box.dataset.t = r.t;
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-rep-seen]"); if (!b) return;
+    var l = mine.list(); l.forEach(function (r) { if (r.t === b.dataset.repSeen) r.seen = true; }); mine.save(l);
+    var box = document.getElementById("repNotice"); if (box) box.remove();
+    reportNotice();
+  });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") reportCheck(); });
+  window.BE_admin = { view: view, check: check, report: report, track: track, searchMiss: searchMiss, reportCheck: reportCheck };
   logVisit(); if (auth && auth.enabled) showCounts();
+  reportCheck();
   check();
   if (auth && auth.enabled) { auth.onChange(check); if (auth.ready) auth.ready.then(check, function () {}); }   // sign-in may finish before the rest of the page listens, so check again once it has
 })();

@@ -1,8 +1,11 @@
 /* BeforeExams hero: a rendered film scrubbed by scroll.
    Stage A: the past papers lift out of a book and settle into two piles, IGCSE and AS & A Level.
    Stage B (on click): the chosen pile's pages fly up and re-form into its five subject stacks. */
-(function () {
+/* started at once in the classic look; in the manga look (manga.js) only when the student switches back */
+window.BE_film = function () {
   "use strict";
+  if (window.BE_filmOn) return;
+  window.BE_filmOn = true;
   var LEVELS = [
     { key: "ig", name: "IGCSE", short: "IGCSE", code: "Cambridge International", color: "#e0a25e" },
     { key: "al", name: "AS & A Level", short: "A Level", code: "Cambridge International", color: "#5cc39c" }
@@ -271,7 +274,8 @@
   };
 
   resize(); loadA(); buildPicks(); kick();
-})();
+};
+if (!document.documentElement.classList.contains("manga")) window.BE_film();
 (function () {
   var b = document.getElementById("heroOpen");
   if (b) b.addEventListener("click", function (e) {

@@ -30,7 +30,7 @@ FOOTER = ('<footer class="foot"><div class="wrap"><div class="foot-grid"><div cl
           + foot_col('AS & A Level', [(n, f'/subjects/a-level-{s}/', '') for n, s in (('Physics', 'physics-9702'), ('Chemistry', 'chemistry-9701'), ('Biology', 'biology-9700'), ('Mathematics', 'mathematics-9709'), ('Computer Science', 'computer-science-9618'))])
           + foot_col('BeforeExams', [('All features', '/features/', ''), ('Updates', '/updates/', ''), ('About and authors', '/about/', ''), ('All revision notes', '/revision-notes/', ''), ('My account', '/#/account', ''), ('Mock tests', '/#/account', ''), ('Help keep it free', '/#/support', '')])
           + '</div><p class="foot-note">Past papers and mark schemes © Cambridge University Press &amp; Assessment. BeforeExams is an independent study site, not affiliated with Cambridge.</p>'
-          '<div class="foot-bar"><span>© 2026 BeforeExams v3.17. Made by ' + ' and '.join('<b>' + html.escape(a) + '</b>' for a in AUTHORS) + '.</span><nav class="foot-legal" aria-label="Policies"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/security/">Security</a><a href="/cookies/">Cookies and storage</a></nav></div></div></footer>')
+          '<div class="foot-bar"><span>© 2026 BeforeExams v3.2. Made by ' + ' and '.join('<b>' + html.escape(a) + '</b>' for a in AUTHORS) + '.</span><nav class="foot-legal" aria-label="Policies"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/security/">Security</a><a href="/cookies/">Cookies and storage</a></nav></div></div></footer>')
 with open(os.path.join(SITE, 'assets', 'footer.js'), 'w', encoding='utf8', newline='\n') as f:
     f.write('window.BE_FOOTER=' + json.dumps(FOOTER, ensure_ascii=False) + ';\n')
 
@@ -61,7 +61,7 @@ def glow_for(path):
     return 'site'
 
 
-def page(path, title, description, body, data=None, noindex=False):
+def page(path, title, description, body, data=None, noindex=False, file=None):
     canon = URL + path
     ld = f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>' if data else ''
     doc = f'''<!doctype html>
@@ -81,6 +81,8 @@ def page(path, title, description, body, data=None, noindex=False):
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/manga-auto.css">
+<link rel="stylesheet" href="/assets/manga.css">
 <script src="/assets/theme-boot.js"></script>
 
 {ld}
@@ -95,7 +97,7 @@ def page(path, title, description, body, data=None, noindex=False):
 </body>
 </html>
 '''
-    out = os.path.join(SITE, path.strip('/').replace('/', os.sep), 'index.html')
+    out = os.path.join(SITE, file) if file else os.path.join(SITE, path.strip('/').replace('/', os.sep), 'index.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w', encoding='utf8', newline='\n').write(doc)
     return canon
@@ -162,7 +164,8 @@ about = f'''<h1 class="hero">About BeforeExams</h1>
 <div class="panel table-wrap"><table class="tbl"><thead><tr><th>Subject</th><th>Syllabus</th><th>Topicals</th><th>Past papers</th><th>Notes</th></tr></thead><tbody>{subject_rows}</tbody></table></div>
 <h2 class="explain-title">Questions</h2><div class="faq-groups"><section class="faq-group"><div class="faq">{''.join(f'<details class="faq-item"{" open" if i < 2 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>' for i, (q, a) in enumerate(faq))}</div></section></div>
 {team_html}
-<h2 class="explain-title">Contact</h2><p class="contact-links"><span>Instagram: <a href="https://www.instagram.com/dusboyevc" rel="noopener">@dusboyevc</a></span><span>Telegram: <a href="https://t.me/dusboyevc" rel="noopener">@dusboyevc</a></span><span>Email: <a href="mailto:dusboyevc@gmail.com">dusboyevc@gmail.com</a></span></p>'''
+<h2 class="explain-title">Contact</h2><p class="contact-links"><b>Chingizxon</b><span>Instagram: <a href="https://www.instagram.com/dusboyevc" rel="noopener">@dusboyevc</a></span><span>Telegram: <a href="https://t.me/dusboyevc" rel="noopener">@dusboyevc</a></span><span>Email: <a href="mailto:dusboyevc@gmail.com">dusboyevc@gmail.com</a></span></p>
+<p class="contact-links"><b>Ramziddin</b><span>Instagram: <a href="https://www.instagram.com/magnetarsfr8" rel="noopener">@magnetarsfr8</a></span><span>LinkedIn: <a href="https://www.linkedin.com/in/ramziddin-fayzullayev-9b756531a/" rel="noopener">Ramziddin Fayzullayev</a></span><span>Email: <a href="mailto:ramziddinfayzullayev9@gmail.com">ramziddinfayzullayev9@gmail.com</a></span></p>'''
 urls.append(page('/about/', 'About BeforeExams: who made it and what is inside',
                  f'BeforeExams was made by {MADE_BY}. A free Cambridge IGCSE and A Level revision platform with {papers:,} past papers, topical questions, notes and mock tests.', about,
                  {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}))
@@ -243,7 +246,7 @@ privacy = '''<h1 class="hero">Privacy policy</h1>
 <h2 class="explain-title">Profile photos</h2>
 <p class="lede">If you add a photo, it is shrunk to a small square in your browser before upload and stored at a web address that isn&rsquo;t listed anywhere. Anyone who has that exact address could open it, so only add a photo you are happy for others to see. You can remove or replace it at any time.</p>
 <h2 class="explain-title">Mistake reports</h2>
-<p class="lede">If you report a mistake, we keep what you wrote and which paper it was about. The report isn&rsquo;t linked to your account, so please don&rsquo;t put personal details in it.</p>
+<p class="lede">If you report a mistake, we keep what you wrote and which paper it was about. The report isn&rsquo;t linked to your account, so please don&rsquo;t put personal details in it. Your browser keeps a random code for each report you send, so the site can tell you when it&rsquo;s been fixed; the code says nothing about who you are, and clearing your browser data removes it.</p>
 <h2 class="explain-title">Saved on your device</h2>
 <p class="lede">The site saves some things in your browser: your login, theme, last subject, a running mock test, recently opened papers, your ticks, stars and marks so they work without an account, and any subjects or papers you save to use offline. The full list is on the <a href="/cookies/">cookies and storage</a> page. You can clear them in your browser settings. We don&rsquo;t use advertising or tracking cookies.</p>
 <h2 class="explain-title">Keeping it safe</h2>
@@ -255,6 +258,9 @@ privacy = '''<h1 class="hero">Privacy policy</h1>
 <p class="lede">Email us from your account&rsquo;s address and we&rsquo;ll delete your account, scores, saved marks and photo. If you are under the age where your country requires a parent&rsquo;s permission, please ask a parent or guardian before making an account.</p>
 <h2 class="explain-title">Contact</h2>
 <p class="lede">Email: <a href="mailto:dusboyevc@gmail.com">dusboyevc@gmail.com</a></p>'''
+# the 404 page Netlify shows for any wrong web address (sink404.js draws the tank; it is not in the sitemap)
+page('/404.html', 'Page not found | BeforeExams', 'This page does not exist. Go back to the BeforeExams library of IGCSE and A Level past papers.',
+     '<div id="nfSinkStatic"></div><script src="/assets/sink404.js"></script>', noindex=True, file='404.html')
 page('/privacy/', 'Privacy policy | BeforeExams', 'What BeforeExams keeps, why, and how to delete your account and data.', privacy, noindex=True)
 
 terms = '''<h1 class="hero">Terms of use</h1>
