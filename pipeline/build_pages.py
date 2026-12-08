@@ -30,7 +30,7 @@ FOOTER = ('<footer class="foot"><div class="wrap"><div class="foot-grid"><div cl
           + foot_col('AS & A Level', [(n, f'/subjects/a-level-{s}/', '') for n, s in (('Physics', 'physics-9702'), ('Chemistry', 'chemistry-9701'), ('Biology', 'biology-9700'), ('Mathematics', 'mathematics-9709'), ('Computer Science', 'computer-science-9618'))])
           + foot_col('BeforeExams', [('All features', '/features/', ''), ('Updates', '/updates/', ''), ('About and authors', '/about/', ''), ('All revision notes', '/revision-notes/', ''), ('My account', '/#/account', ''), ('Mock tests', '/#/account', ''), ('Help keep it free', '/#/support', '')])
           + '</div><p class="foot-note">Past papers and mark schemes © Cambridge University Press &amp; Assessment. BeforeExams is an independent study site, not affiliated with Cambridge.</p>'
-          '<div class="foot-bar"><span>© 2026 BeforeExams v3.2. Made by ' + ' and '.join('<b>' + html.escape(a) + '</b>' for a in AUTHORS) + '.</span><nav class="foot-legal" aria-label="Policies"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/security/">Security</a><a href="/cookies/">Cookies and storage</a></nav></div></div></footer>')
+          '<div class="foot-bar"><span>© 2026 BeforeExams v3.21. Made by ' + ' and '.join('<b>' + html.escape(a) + '</b>' for a in AUTHORS) + '.</span><nav class="foot-legal" aria-label="Policies"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/security/">Security</a><a href="/cookies/">Cookies and storage</a></nav></div></div></footer>')
 with open(os.path.join(SITE, 'assets', 'footer.js'), 'w', encoding='utf8', newline='\n') as f:
     f.write('window.BE_FOOTER=' + json.dumps(FOOTER, ensure_ascii=False) + ';\n')
 

@@ -2276,7 +2276,7 @@ body.on-hero .topbar .top-links .nav-link[aria-current="page"] { background: rgb
 @media (max-width: 760px) { .cine-intro, .cine-mid { bottom: calc(5vh + 64px + env(safe-area-inset-bottom)); } }   /* keep the opening buttons above the phone tab bar */
 
 /* the stylesheet's own version, checked by boot-check.js */
-:root { --be-css: "319"; }
+:root { --be-css: "320"; }
 /* More holds only what the top bar does not already show */
 @media (min-width: 981px) { .nav-drop .dup-top { display: none; } }
 @media (min-width: 1181px) { .nav-drop .dup-notes { display: none; } }
@@ -2599,3 +2599,17 @@ select.st-field option { background: var(--surface); color: var(--ink); }
 .sink-hint { position: absolute; right: 16px; top: 18px; margin: 0; font-size: .78rem; color: var(--faint); pointer-events: none; }
 @media (max-width: 560px) { .sink-hint { display: none; } .sink-tank { border-radius: 16px; } .sink-tools { position: static; justify-content: center; padding: 10px; border-top: 1px solid var(--border); } .sink-btn { min-height: 34px; padding: 0 12px; font-size: .8rem; } }
 .static-page:has(#nfSinkStatic) { max-width: 1100px; }
+/* About: how far explanations and difficulty levels are */
+.wip { scroll-margin-top: 84px; }
+.wip-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.wip-card { padding: 18px 20px; }
+.wip-card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+.wip-card p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+.wip-card .wip-num { color: var(--ink); font-size: .95rem; }
+.wip-num b { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.wip-row { display: flex; align-items: center; gap: 10px; } .wip-row .pc-bar { flex: 1; }
+.wip-row span { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.wip-date { grid-column: 1 / -1; margin: 0; color: var(--faint); font-size: .8rem; }
+@media (max-width: 640px) { .wip-grid { grid-template-columns: 1fr; } }
+.ws-opts a.ws-why { align-self: flex-start; font-weight: 600; font-size: .8rem; color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+

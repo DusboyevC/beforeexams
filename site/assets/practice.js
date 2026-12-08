@@ -94,7 +94,10 @@
         return want ? all.filter(function (q) { return q.level === want; }) : all;
       });
     }).then(function (all) {
-      all = shuffle(all);
+      if (params.get("o") === "new") {   // newest year first; inside a year, topics and questions keep their paper order
+        all.forEach(function (q, i) { q._i = i; });
+        all.sort(function (a, b) { return (+b.year || 0) - (+a.year || 0) || a._i - b._i; });
+      } else all = shuffle(all);
       if (!all.length && params.get("d")) { box.innerHTML = '<div class="panel empty"><h3>No ' + LEVEL[params.get("d")].toLowerCase() + ' questions here</h3><p>Examiners only comment on some questions. Pick more topics or years, or choose All levels.</p></div>'; return; }
       if (!all.length) { box.innerHTML = '<div class="panel empty"><h3>No multiple choice questions here</h3><p>Practice works on multiple choice topics. Pick another topic or year.</p></div>'; return; }
       start(all.slice(0, Math.min(all.length, review ? 40 : +params.get("n") || all.length)), all.length);   // every question of the chosen topics and years, unless a number was asked for

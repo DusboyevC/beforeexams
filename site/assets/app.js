@@ -832,6 +832,7 @@
       '<h2 class="explain-title">What&rsquo;s inside</h2>' +
       '<div class="panel table-wrap"><table class="tbl"><thead><tr><th>Subject</th><th>Syllabus</th><th>Topicals</th><th>Past papers</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       features() + stepsList() +
+      '<section class="wip" id="progress" aria-labelledby="wipTitle"><h2 class="explain-title" id="wipTitle">Still being written</h2><p class="lede">Two parts of multiple choice practice grow with every update. Here is how far they are.</p><div id="wipBox" class="wip-grid"></div></section>' +
       '<h2 class="explain-title">Questions</h2><div class="faq-groups">' + faq.map(function (g) { return '<section class="faq-group"><h3 class="faq-head">' + g[0] + '</h3><div class="faq">' + g[1].map(function (f, i) { return '<details class="faq-item"' + (i === 0 ? ' open' : '') + '><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>'; }).join("") + '</div></section>'; }).join("") + '</div>' +
       '<section class="tm-section" id="team" aria-labelledby="tmTitle"><p class="label-caps tm-eyebrow">The creators</p><h2 class="tm-head" id="tmTitle">Made by two students, for students</h2>' +
         '<p class="tm-lede">We built BeforeExams to make Cambridge revision faster: the right questions grouped by topic, the mark scheme one click away, and your progress in one place.</p>' +
@@ -841,6 +842,24 @@
       '</div></main>' + footer();
     window.scrollTo(0, 0);
     teamCards(document.getElementById("teamBox"));
+    wipBox(document.getElementById("wipBox"));
+    var go = parse().params.get("s"), el = go && document.getElementById(go);   // #/about?s=progress opens at that part
+    if (el) setTimeout(function () { el.scrollIntoView({ block: "start" }); }, 0);
+  }
+  /* how many multiple choice questions have a written explanation and a difficulty level, from /assets/progress.json (made by build_explain.py) */
+  function wipBox(box) {
+    if (!box) return;
+    fetch("/assets/progress.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (p) {
+      if (!p || !p.mcq) { box.innerHTML = ""; return; }
+      var n = function (x) { return (+x || 0).toLocaleString(); }, pc = function (x) { return Math.round(100 * x / p.mcq); };
+      var card = function (title, have, text) {
+        return '<div class="panel wip-card"><h3>' + title + '</h3><p class="wip-num"><b>' + n(have) + '</b> of ' + n(p.mcq) + ' questions</p>' +
+          '<div class="wip-row"><div class="pc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pc(have) + '" aria-label="' + title + '"><i style="width:' + Math.max(pc(have), 1) + '%"></i></div><span>' + pc(have) + '%</span></div><p>' + text + '</p></div>';
+      };
+      box.innerHTML = card("Answer explanations", p.explained, "These questions explain why the right answer is right. We write them newest years first, and more arrive with every update.") +
+        card("Difficulty levels", p.rated, "<b>" + n(p.easy) + "</b> easy, <b>" + n(p.medium) + "</b> medium and <b>" + n(p.hard) + "</b> hard. A level comes only from what Cambridge examiners wrote about that question in their reports. Examiners comment on some questions only, and we never guess the rest. That is why choosing Easy, Medium or Hard in practice gives fewer questions than All levels.") +
+        '<p class="wip-date">Updated ' + esc(p.updated || "") + '</p>';
+    }).catch(function () { box.innerHTML = ""; });
   }
   /* the team, from /assets/team.json: a 4:5 photo with the name over it, the role, and only the links that are filled in */
   function teamCards(box) {

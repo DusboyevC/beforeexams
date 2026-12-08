@@ -149,8 +149,9 @@
         '<select class="field ws-subject" id="wsSubject" aria-label="Subject">' + subjects.map(function (s) { return '<option value="' + s.key + '"' + (s.key === key ? " selected" : "") + '>' + esc((lib.levelOf(s) === "ig" ? "IGCSE " : "A Level ") + s.name + " " + s.code) + '</option>'; }).join("") + '</select></section>' +
       '<section class="panel st-box"><div class="ws-step"><span class="ws-n">2</span><h2>Topics</h2><span class="ws-count" id="wsTopicCount"></span></div><div id="wsTopics"></div></section>' +
       '<section class="panel st-box"><div class="ws-step"><span class="ws-n">3</span><h2>Years</h2><button class="auth-link" id="wsAllYears" type="button">Select all</button></div><div class="ws-years" id="wsYears"></div></section>' +
-      '<section class="panel st-box"><div class="ws-step"><span class="ws-n">4</span><h2>' + (practise ? "Difficulty and how many" : "What goes in") + '</h2></div><div class="ws-opts' + (practise ? ' ws-two' : '') + '">' +
-        (practise ? '<label><span>Difficulty <small>from examiner reports</small></span><select class="field" id="wsDiff"><option value="">All levels</option><option value="e">Easy</option><option value="m">Medium</option><option value="h">Hard</option></select></label>' : '') +
+      '<section class="panel st-box"><div class="ws-step"><span class="ws-n">4</span><h2>' + (practise ? "Difficulty, order and how many" : "What goes in") + '</h2></div><div class="ws-opts">' +
+        (practise ? '<label><span>Difficulty</span><select class="field" id="wsDiff"><option value="">All levels</option><option value="e">Easy</option><option value="m">Medium</option><option value="h">Hard</option></select><a class="ws-why" href="#/about?s=progress">Why fewer questions?</a></label>' +
+          '<label><span>Order</span><select class="field" id="wsPOrder"><option value="">Mixed</option><option value="new">Newest year first</option></select></label>' : '') +
         (practise ? '' : '<label><span>Contents</span><select class="field" id="wsMode"><option value="both">Questions and mark schemes</option><option value="q">Questions only</option><option value="m">Mark schemes only</option></select></label>' +
         '<label><span>Order</span><select class="field" id="wsOrder"><option value="shuffle">Shuffled</option><option value="order">By topic, newest year first</option></select></label>') +
         '<label><span>' + (practise ? "Questions" : "How many questions") + ' <small id="wsMax"></small></span><span class="ws-num"><input class="field" id="wsCount" type="number" inputmode="numeric" min="1" step="1" value="20" placeholder="All"><button class="mini" id="wsAll" type="button">All</button></span></label>' +
@@ -272,7 +273,7 @@
     $("wsAll").addEventListener("click", function () { $("wsCount").value = ""; sync(); });
     $("wsPractise").addEventListener("click", function () {
       var ys = Object.keys(years).length ? rows().map(function (r) { return r.year; }).filter(function (y, i, a) { return a.indexOf(y) === i; }) : [];
-      location.hash = "#/practice?t=" + picked().map(function (t) { return t.id; }).join(",") + (ys.length ? "&y=" + ys.join(",") : "") + "&n=" + (count(Infinity) || 500) + ($("wsDiff") && $("wsDiff").value ? "&d=" + $("wsDiff").value : "");
+      location.hash = "#/practice?t=" + picked().map(function (t) { return t.id; }).join(",") + (ys.length ? "&y=" + ys.join(",") : "") + "&n=" + (count(Infinity) || 500) + ($("wsDiff") && $("wsDiff").value ? "&d=" + $("wsDiff").value : "") + ($("wsPOrder") && $("wsPOrder").value ? "&o=" + $("wsPOrder").value : "");
     });
     $("wsMake").addEventListener("click", function () {
       var list = rows(), mode = $("wsMode").value, shuffled = $("wsOrder").value === "shuffle", want = count(Infinity), btn = $("wsMake");

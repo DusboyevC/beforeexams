@@ -2,6 +2,25 @@
   "note": "Newest first. Starts at 2.0 = the first deploy (25 October 2026). A big update adds 0.1 (2.7, 2.8), a small one 0.01 (2.71, 2.72). 3.0 was named by the owner (28 November 2026); after it the same steps apply (3.1, 3.01). date is the day it went live; null means not deployed yet. The newest entry is shown to everyone as What's new. public is the short, general list students see on the site and on /updates/ (no security details); added/fixed stay as the full record.",
   "versions": [
     {
+      "v": "3.21",
+      "name": "Winter 3.21",
+      "date": "2026-12-08",
+      "added": [
+        "Practice order choice: Mixed (random) or Newest year first; inside a year questions keep their paper order",
+        "About page section \"Still being written\": how many multiple choice questions have an answer explanation and a difficulty level, from site/assets/progress.json made by pipeline/build_explain.py",
+        "Practice form link \"Why fewer questions?\" under Difficulty, opening that About section",
+        "About 2,400 more answer explanations: 6,118 of 27,162 multiple choice questions now explain why the answer is right"
+      ],
+      "fixed": [
+        "Practice step 4 renamed \"Difficulty, order and how many\" and laid out in three columns"
+      ],
+      "public": [
+        "Choose the order of practice questions: mixed, or newest year first",
+        "About 2,400 more questions now explain why the answer is right",
+        "The About page shows how far explanations and difficulty levels are, and practice links there from \"Why fewer questions?\""
+      ]
+    },
+    {
       "v": "3.2",
       "name": "Winter 3.2",
       "date": "2026-12-07",
