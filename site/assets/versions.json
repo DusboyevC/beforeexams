@@ -2,6 +2,63 @@
   "note": "Newest first. Starts at 2.0 = the first deploy (25 October 2026). A big update adds 0.1 (2.7, 2.8), a small one 0.01 (2.71, 2.72). 3.0 was named by the owner (28 November 2026); after it the same steps apply (3.1, 3.01). date is the day it went live; null means not deployed yet. The newest entry is shown to everyone as What's new. public is the short, general list students see on the site and on /updates/ (no security details); added/fixed stay as the full record.",
   "versions": [
     {
+      "v": "3.4",
+      "name": "Winter 3.4",
+      "date": "2026-12-10",
+      "headline": "A record room to pick your level and subject, a new topic carousel, and side by side done properly",
+      "added": [
+        "Home page hero is now a record room (replaces the scroll film of papers lifting out of a book, which loaded hundreds of frames). Step 1: two records on the wall, IGCSE and AS & A Level; pointing at one slides its disc out. Step 2: that level's subjects stand on the shelf as records; choosing one sends it flying up to the wall, its disc spins under the tonearm, and the page glides down to the subject's topics and papers. The headline, numbers and buttons sit on the room's left wall, and choosing or changing a level rearranges the room smoothly. Nothing is remembered between visits: it always starts at step 1. The old film is saved on the owner's PC.",
+        "Biggest topics is now a glassy cover-flow carousel: the front topic in the middle with a big topic number, its neighbours turned away behind glass, the light behind it in its colour, a bar with previous, pause and next, and dots. Drag, scroll or use the arrow keys; it turns by itself until you point at it. Opening the front topic swings it open like a book.",
+        "After signing up, a short question: student or teacher, and IGCSE, AS Level or A Level. Saved on the account (profiles.role and profiles.stage, supabase_v13.sql).",
+        "Teachers are greeted by name when they open the site.",
+        "A small tips card in the bottom right of the home page (on up to 10 visits per device, until it is put away with No need, the close button or Skip in the tour) suggests the classic or manga look, light or dark, and snow on or off, with switches right there.",
+        "A one-minute tour of the site: a ring on each main part with a short explanation. Start it from the tips card, or any time from the menu (Tour and tips).",
+        "Download it your way (questions with mark schemes, questions only, mark schemes only) now always shows on the home page; before, it waited behind other cards and almost nobody saw it.",
+        "Ramziddin's Telegram (@ramziddin_fr) on the About page."
+      ],
+      "fixed": [
+        "Side by side on a topical showed the whole file in both panes. Now the left pane holds only the question pages and the right only the mark scheme pages, cut in the browser, and the question picker moves both.",
+        "The menu no longer closes while the pointer moves from the Menu button down to the list, and the tips card steps aside while it is open.",
+        "Download it your way: the Q and MS tags on the little pages are readable in the manga look.",
+        "Download it your way also shows on a subject's page, for that subject."
+      ],
+      "public": [
+        "A record room at the top of the home page: pick your level, then your subject, and it takes you there.",
+        "Biggest topics is a new carousel; open a topic and it swings open like a book.",
+        "A small tips card for the look, dark mode and snow, and a one-minute tour of the site (also in the menu).",
+        "Download it your way is always on the home page now.",
+        "Side by side shows questions on the left and only mark schemes on the right.",
+        "New accounts are asked whether they are a student or a teacher, and their level."
+      ],
+      "removed": [
+        "The manga look is no longer announced as new, and accounts are no longer switched to it by themselves."
+      ]
+    },
+    {
+      "v": "3.3",
+      "name": "Winter 3.3",
+      "date": "2026-12-08",
+      "headline": "Practice now saves as you go",
+      "added": [
+        "Practice rounds save after every answer (marks kind \"session\", synced to user_marks after supabase_v12.sql), so a round can be left and continued on any device",
+        "Previous question button in practice (and arrow keys), showing the earlier answer as it was",
+        "Mistakes button in the practice top bar and \"See it in your account\" on the results, opening that round on the Account page",
+        "Account page section \"Your practice rounds\": progress, correct, mistakes (what you chose and the answer), Continue or See results, Remove",
+        "Home page \"Continue where you left off\" card above the intro for an unfinished round, opening at the first unanswered question",
+        "Results list each mistake with the answer you chose"
+      ],
+      "fixed": [
+        "What's new bar no longer cuts numbers like 2,400 at the comma",
+        "Results note says \"newest year first\" instead of \"picked at random\" when that order was chosen",
+        "Practice time counts only time spent on questions, so a round continued later shows real minutes"
+      ],
+      "public": [
+        "Practice saves as you go: leave any time and continue where you left off",
+        "Go back to earlier questions with the new Previous button",
+        "See each round and its mistakes in your account"
+      ]
+    },
+    {
       "v": "3.21",
       "name": "Winter 3.21",
       "date": "2026-12-08",

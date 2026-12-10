@@ -5,6 +5,7 @@
   var STAR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
   function setPage(pane, page) {
     pane.dataset.page = page;
+    if (pane._map) page = pane._map(page);   // side by side: this pane holds only some of the file's pages
     var f = pane.querySelector("iframe"), hash = "#page=" + page + "&toolbar=1&navpanes=0";
     if (f && f.getAttribute("src")) {   // the browser's PDF viewer ignores a changed link, so it is replaced; the file itself comes from cache
       var next = f.cloneNode(false);

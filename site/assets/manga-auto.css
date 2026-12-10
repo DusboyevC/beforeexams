@@ -247,3 +247,11 @@ html.manga .about-ask { border-radius: 3px !important; }
 html.manga .about-x,
 html.manga .about-skip { border-radius: 3px !important; }
 html.manga .rep-notice { border-radius: 3px !important; box-shadow: none; }
+html.manga .pr-miss { border-radius: 3px !important; }
+html.manga .ps-card { border-radius: 3px !important; }
+html.manga .ps-state { border-radius: 3px !important; }
+html.manga .ps-miss li { border-radius: 3px !important; }
+html.manga .who-opt { border-radius: 3px !important; }
+html.manga .rwh-btn { border-radius: 3px !important; }
+html.manga .rwh-seg { border-radius: 3px !important; }
+html.manga .rwh-seg button { border-radius: 3px !important; }

@@ -2,7 +2,7 @@
    answers to retry ("wrong"), plus recently opened items. Kept on this device, and in the student's account
    (Supabase table user_marks) when signed in, so it follows them to other devices. */
 (function () {
-  var KINDS = ["done", "star", "wrong", "day"], KEY = "be-marks", RKEY = "be-recent", MAX = { done: 3000, star: 1000, wrong: 600, day: 800 };
+  var KINDS = ["done", "star", "wrong", "day", "session"], KEY = "be-marks", RKEY = "be-recent", MAX = { done: 3000, star: 1000, wrong: 600, day: 800, session: 40 };   // session: a practice round, saved as it goes so it can be continued
   var local = read(), uid = null, listeners = [];
   function read() {
     var v = {};
@@ -35,9 +35,10 @@
         local[m.kind][m.key] = { d: m.data || {}, t: Date.parse(m.created_at) || Date.now() };
       });
       KINDS.forEach(function (k) { Object.keys(local[k]).forEach(function (key) { if (!have[k + "|" + key]) up.push({ kind: k, key: key, data: local[k][key].d || {} }); }); });
-      var days = up.filter(function (m) { return m.kind === "day"; }), rest = up.filter(function (m) { return m.kind !== "day"; });   // days go on their own, so an account without the day kind yet still saves the rest
+      var days = up.filter(function (m) { return m.kind === "day"; }), sess = up.filter(function (m) { return m.kind === "session"; }), rest = up.filter(function (m) { return m.kind !== "day" && m.kind !== "session"; });   // days go on their own, so an account without the day kind yet still saves the rest
       if (rest.length) remote(function (t) { return t.upsert(rest); });
       if (days.length) remote(function (t) { return t.upsert(days); });
+      if (sess.length) remote(function (t) { return t.upsert(sess); });   // on their own too, for accounts without the session kind yet
       save(); emit();
     }, function () {});
   }

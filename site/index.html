@@ -63,38 +63,14 @@
   </header>
   <nav class="tabbar" id="tabbar" aria-label="Main"><a href="#/" data-tab="lib"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Library</span></a><a href="#/practice" data-tab="practice"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Practice</span></a><a href="#/saved" data-tab="saved"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7.5 9.5 12 14l4.5-4.5"/><path d="M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg><span>Saved</span></a><a href="#/account" data-tab="account"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Account</span></a></nav>
 
-  <section class="cine" id="hero" aria-label="BeforeExams">
-    <div class="cine-sticky">
-      <picture><source media="(max-aspect-ratio: 11/10)" srcset="https://beforeexams-papers-03c3c7.pages.dev/seq/t/000.webp?v=2"><img class="cine-poster" id="heroPoster" src="https://beforeexams-papers-03c3c7.pages.dev/seq/w/000.webp?v=2" alt="" fetchpriority="high"></picture>
-      <canvas class="cine-film" id="heroFilm" aria-hidden="true"></canvas>
-      <div class="cine-shade" aria-hidden="true"></div>
-      <div class="cine-step cine-intro" data-in="-1" data-out="0.13">
-        <div class="wrap">
-          <h1 class="cine-title">Before the exam, open <em>the right page.</em></h1>
-          <p class="cine-sub">Every Cambridge IGCSE and A Level past paper question since 2015, sorted by topic and year, with its mark scheme.</p>
-          <p class="cine-facts"><em class="fact"><b>4,109</b> past papers</em> <span aria-hidden="true">·</span> <em class="fact"><b>605</b> topic sets</em> <span aria-hidden="true">·</span> <em class="fact"><b>10</b> subjects</em> <span aria-hidden="true">·</span> <b>100% free</b></p>
-          <div class="cine-actions">
-            <a href="#library" class="cine-btn primary hero-jump" id="heroOpen" title="Scrolls down for you to choosing your level and subject">Open the library <svg class="hero-jump-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-            <a href="#/about" class="cine-btn">How it works</a>
-            <span class="cine-scroll"><i></i>Scroll to watch them sort</span>
-          </div>
-        </div>
-      </div>
-      <div class="cine-step cine-mid" data-in="0.24" data-out="0.6">
-        <div class="wrap">
-          <p class="cine-big" id="heroCount">4,109 past papers. Twelve years of sessions.</p>
-          <p class="cine-small">Each one with its mark scheme, and every question cut out and filed under its topic.</p>
-        </div>
-      </div>
-      <div class="cine-step cine-end" data-in="0.86" data-out="2">
-        <div class="wrap">
-          <p class="cine-big" id="heroEnd">Two levels. Pick yours.</p>
-          <p class="cine-small">Or keep scrolling for the full library.</p>
-        </div>
-      </div>
-      <div class="cine-labels" id="heroLabels"></div>
-      <div class="cine-load" aria-hidden="true"><b id="heroLoad"></b></div>
+  <section class="rwh" id="hero" aria-label="BeforeExams">
+    <div class="wrap rwh-head">
+      <h1 class="rwh-title">Before the exam, open <em>the right page.</em></h1>
+      <p class="rwh-sub">Every Cambridge IGCSE and A Level past paper question since 2015, sorted by topic and year, with its mark scheme.</p>
+      <p class="cine-facts"><em class="fact"><b>4,109</b> past papers</em> <span aria-hidden="true">·</span> <em class="fact"><b>605</b> topic sets</em> <span aria-hidden="true">·</span> <em class="fact"><b>10</b> subjects</em> <span aria-hidden="true">·</span> <b>100% free</b></p>
+      <div class="rwh-actions"><a href="#library" class="rwh-btn primary hero-jump" id="heroOpen" title="Scrolls down to the full library">Open the library <svg class="hero-jump-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a href="#/about" class="rwh-btn">How it works</a></div>
     </div>
+    <div class="wrap"><div class="rwh-slot" id="heroWall"></div></div>
   </section>
   <div id="app"></div>
   <noscript><p class="wrap" style="padding:40px 20px">Turn on JavaScript to use the library.</p></noscript>
@@ -141,5 +117,6 @@
   <script src="/assets/theme.js"></script>
   <script src="/assets/season.js"></script>
   <script src="/assets/tilt.js"></script>
+  <script src="/assets/guide.js"></script>
 </body>
 </html>

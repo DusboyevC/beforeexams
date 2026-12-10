@@ -94,6 +94,12 @@
         return want ? all.filter(function (q) { return q.level === want; }) : all;
       });
     }).then(function (all) {
+      var rid = params.get("r"), sess = rid && window.BE_marks.get("session", rid);   // continuing a saved round: the same questions in the same order
+      if (sess && sess.srcs) {
+        var by = {}; all.forEach(function (q) { if (!by[q.src]) by[q.src] = q; });
+        var again = sess.srcs.map(function (s) { return by[s]; }).filter(Boolean);
+        if (again.length) { start(again, sess.pool || again.length, sess, rid); return; }
+      }
       if (params.get("o") === "new") {   // newest year first; inside a year, topics and questions keep their paper order
         all.forEach(function (q, i) { q._i = i; });
         all.sort(function (a, b) { return (+b.year || 0) - (+a.year || 0) || a._i - b._i; });
@@ -108,15 +114,36 @@
       window.BE_net.tell(box.querySelector("p"));
     });
 
-    function start(qs, pool) {
-      var at = 0, right = 0, wrong = [], answered = 0, began = Date.now();
+    function start(qs, pool, sess, sid) {
+      var at = 0, right = 0, wrong = [], answered = 0, began = Date.now(), picks = {}, replaying = false, sdone = false, scored = false, token = {}, spent = 0, lastT = Date.now();   // spent: time on questions only, so a round continued days later still shows real minutes
+      box._tok = token;
+      if (sess) {
+        picks = sess.picks || {}; began = sess.began || began; sdone = !!sess.done; scored = !!sess.scored; spent = +sess.spent || 0;
+        at = 0; while (at < qs.length && picks[qs[at].src]) at++;   // carry on at the first question not answered yet
+        if (at >= qs.length) at = Math.max(0, qs.map(function (q) { return q.src; }).indexOf(sess.cur));
+      }
+      sid = sid || "p" + Date.now().toString(36);
+      var base = location.hash.replace(/([?&])r=[^&]*&?/, "$1").replace(/[?&]$/, ""), link = base + (base.indexOf("?") < 0 ? "?" : "&") + "r=" + sid;
+      try { history.replaceState(null, "", link); } catch (e) {}   // a reload continues this round
+      /* the score so far, from the answers picked (by question label) */
+      function tally() {
+        right = 0; answered = 0; wrong = [];
+        qs.forEach(function (q) { var c = picks[q.src]; if (!c) return; answered++; if (c === q.answer) right++; else { q._pick = c; wrong.push(q); } });
+      }
+      /* saved after every answer and every move: on this device, and in the account when signed in */
+      function keep() {
+        tally();
+        window.BE_marks.set("session", sid, { name: name, subject: p.subject, href: link, srcs: qs.map(function (q) { return q.src; }), pool: pool, picks: picks, spent: spent, cur: qs[Math.min(at, qs.length - 1)].src, began: began,
+          total: qs.length, answered: answered, right: right, done: sdone, scored: scored, miss: wrong.slice(0, 80).map(function (q) { return [q.src, q._pick, q.answer]; }) }, true);
+      }
+      tally();
       function show() {
-        var q = qs[at];
-        box.innerHTML = '<div class="pr-top"><span class="label-caps">Question ' + (at + 1) + ' of ' + qs.length + '</span><span class="pr-score">' + right + ' correct</span><button class="pr-star" id="prStar" type="button" aria-pressed="false">' + STAR + '<span>Star</span></button><button class="mini pr-stop" id="prStop" type="button">Finish and save</button></div>' +
+        var q = qs[at]; lastT = Date.now();
+        box.innerHTML = '<div class="pr-top"><span class="label-caps">Question ' + (at + 1) + ' of ' + qs.length + '</span><span class="pr-score">' + right + ' correct</span><a class="pr-miss" id="prMiss" href="#/account?s=ps-' + sid + '" title="This round\u2019s mistakes, saved in your account"' + (wrong.length ? '' : ' hidden') + '>Mistakes: <b>' + wrong.length + '</b></a><button class="pr-star" id="prStar" type="button" aria-pressed="false">' + STAR + '<span>Star</span></button><button class="mini pr-stop" id="prStop" type="button">Finish and save</button></div>' +
           '<div class="pr-bar"><i style="width:' + (at / qs.length * 100) + '%"></i></div>' +
           '<section class="panel pr-card">' + (L().sourceText(q.src) || q.level ? '<p class="pr-src">' + (q.level ? '<span class="lvl lvl-' + q.level + '" title="From the Cambridge examiner report">' + LEVEL[q.level] + '</span> ' : '') + esc(L().sourceText(q.src)) + '</p>' : '') + '<div class="pr-q" id="prQ">' + BE_skel("question", "Loading the question…", true) + '</div>' +
           '<div class="pr-opts">' + "ABCD".split("").map(function (o) { return '<button type="button" class="pr-opt dot-btn" data-o="' + o + '" aria-label="' + o + '">' + (window.BE_dotGlyph ? window.BE_dotGlyph(o, 22) : o) + '</button>'; }).join("") + '</div>' +
-          '<p class="pr-msg" id="prMsg" role="status"></p><div class="pr-why" id="prWhy" hidden></div><p class="pr-keys">Tip: press A, B, C or D on your keyboard, then Enter.</p><div class="pr-next"><span class="pr-src">' + esc(q.src) + '</span><button class="mini primary" id="prNext" type="button" hidden>' + (at + 1 < qs.length ? "Next question" : "See my score") + '</button></div></section>';
+          '<p class="pr-msg" id="prMsg" role="status"></p><div class="pr-why" id="prWhy" hidden></div><p class="pr-keys">Tip: press A, B, C or D, then Enter. Your answers save as you go, so you can stop and continue later.</p><div class="pr-next"><span class="pr-src">' + esc(q.src) + '</span><span class="pr-nav">' + (at ? '<button class="mini" id="prPrev" type="button">Previous question</button>' : '') + '<button class="mini primary" id="prNext" type="button" hidden>' + (at + 1 < qs.length ? "Next question" : "See my score") + '</button></span></div></section>';
         var star = document.getElementById("prStar"), mk = function () { return { topic: q.topic, year: q.year, src: q.src, page: q.page, subject: q.subject, mcq: 1 }; };
         var paintStar = function () { var on = window.BE_marks.has("star", q.src); star.setAttribute("aria-pressed", on); star.lastChild.textContent = on ? "Starred" : "Star"; star.title = on ? "Remove from starred questions" : "Keep this question in your starred list"; };
         paintStar(); star.addEventListener("click", function () { window.BE_marks.toggle("star", q.src, mk()); paintStar(); });
@@ -124,14 +151,15 @@
         box.querySelectorAll(".pr-opt").forEach(function (b) {
           b.addEventListener("click", function () {
             if (box.querySelector(".pr-opt[disabled]")) return;
+            var replay = replaying;   // showing an answer given earlier: nothing new to count or save
             var ok = b.dataset.o === q.answer;
-            answered++; window.BE_admin && window.BE_admin.track("question_answered");
-            if (q.subject && q.topic) window.BE_admin && window.BE_admin.track("ans:" + (ok ? "right" : "wrong") + ":" + q.subject + ":" + q.topic);   // accuracy by subject and topic, counts only
-            if (ok) right++; else wrong.push(q);
-            if (ok) window.BE_marks.remove("wrong", q.src); else window.BE_marks.set("wrong", q.src, { topic: q.topic, year: q.year, src: q.src, subject: q.subject, mcq: 1 });   // kept to try again later
+            if (!replay) { picks[q.src] = b.dataset.o; spent += Math.min(Date.now() - lastT, 3e5); window.BE_admin && window.BE_admin.track("question_answered"); }
+            if (!replay && q.subject && q.topic) window.BE_admin && window.BE_admin.track("ans:" + (ok ? "right" : "wrong") + ":" + q.subject + ":" + q.topic);   // accuracy by subject and topic, counts only
+            tally();
+            if (replay) {} else if (ok) window.BE_marks.remove("wrong", q.src); else window.BE_marks.set("wrong", q.src, { topic: q.topic, year: q.year, src: q.src, subject: q.subject, mcq: 1 });   // kept to try again later
             box.querySelectorAll(".pr-opt").forEach(function (x) { x.disabled = true; if (x.dataset.o === q.answer) x.classList.add("good"); });
-            if (!ok) { b.classList.add("bad"); lib.shake(b); }
-            document.getElementById("prMsg").textContent = ok ? "Correct." : "Not quite. The answer is " + q.answer + ".";
+            if (!ok) { b.classList.add("bad"); if (!replay) lib.shake(b); }
+            document.getElementById("prMsg").textContent = ok ? "Correct." : (replay ? "You chose " + b.dataset.o + ". The answer is " : "Not quite. The answer is ") + q.answer + ".";
             document.getElementById("prMsg").className = "pr-msg " + (ok ? "ok" : "no");
             var whyBox = document.getElementById("prWhy"), here = q;
             if (whyBox && q.subject) whyOf(q.subject).then(function (m) {   // why: the Cambridge examiner's own explanation, when the report discusses this question
@@ -144,10 +172,14 @@
               whyBox.innerHTML = html; whyBox.hidden = false;
             });
             box.querySelector(".pr-score").textContent = right + " correct";
-            var n = document.getElementById("prNext"); n.hidden = false; n.focus();
+            var mi = document.getElementById("prMiss"); if (mi) { mi.hidden = !wrong.length; mi.lastChild.textContent = wrong.length; }
+            var n = document.getElementById("prNext"); n.hidden = false;
+            if (!replay) { keep(); n.focus(); }
           });
         });
-        document.getElementById("prNext").addEventListener("click", function () { at++; if (at < qs.length) show(); else done(); });
+        document.getElementById("prNext").addEventListener("click", function () { at++; if (at < qs.length) { keep(); show(); window.scrollTo(0, 0); } else done(); });
+        var pv = document.getElementById("prPrev"); if (pv) pv.addEventListener("click", function () { at--; keep(); show(); window.scrollTo(0, 0); });
+        if (picks[q.src]) { var pb = box.querySelector('.pr-opt[data-o="' + picks[q.src] + '"]'); if (pb) { replaying = true; pb.click(); replaying = false; } }   // answered before: show it as it was
         document.getElementById("prStop").addEventListener("click", function () {
           if (!answered) { location.hash = back; return; }
           if (window.confirm("Finish now and save your score for the " + answered + (answered === 1 ? " question" : " questions") + " you answered?")) done();
@@ -155,30 +187,35 @@
       }
       /* keyboard: A to D answers, Enter goes on */
       document.addEventListener("keydown", function key(e) {
-        if (!document.body.contains(box) || !box.querySelector(".pr-opt")) { if (!document.body.contains(box)) document.removeEventListener("keydown", key); return; }
+        if (!document.body.contains(box) || box._tok !== token) { document.removeEventListener("keydown", key); return; }
+        if (!box.querySelector(".pr-opt")) return;
         if (e.ctrlKey || e.metaKey || e.altKey || /input|select|textarea/i.test(e.target.tagName)) return;
         var k = e.key.toUpperCase(), b = box.querySelector('.pr-opt[data-o="' + k + '"]:not([disabled])'), n = document.getElementById("prNext");
         if (b) { e.preventDefault(); b.click(); }
         else if (e.key === "Enter" && n && !n.hidden && document.activeElement !== n) { e.preventDefault(); n.click(); }
+        else if (e.key === "ArrowRight" && n && !n.hidden) { e.preventDefault(); n.click(); }
+        else if (e.key === "ArrowLeft" && document.getElementById("prPrev")) { e.preventDefault(); document.getElementById("prPrev").click(); }
       });
       function done() {
         if (!answered) { lib.render(); return; }   // stopped before answering anything: nothing to score
+        sdone = true; var firstTime = !scored; scored = true; keep();
         window.BE_admin && window.BE_admin.track("practice_finished");
-        var total = answered, pct = Math.round(right / total * 100), mins = Math.max(1, Math.round((Date.now() - began) / 6e4));
+        var total = answered, pct = Math.round(right / total * 100), mins = Math.max(1, Math.round(spent / 6e4));
         box.innerHTML = '<section class="panel pr-done"><div class="pr-ring" style="--p:' + pct + '"><b>' + pct + '%</b></div><div><h2>' + right + ' out of ' + total + ' correct</h2>' +
-          '<p class="st-note">' + mins + ' min · ' + esc(name) + (total < qs.length ? ' · finished early, ' + total + ' of ' + qs.length + ' answered' : pool > qs.length ? ' · ' + qs.length + ' of ' + pool + ' questions, picked at random' : '') + '</p>' +
-          '<p class="pr-saved" id="prSaved"></p><div class="pr-actions">' + (wrong.length ? '<button class="mini primary" id="prRetry" type="button">Retry the ' + wrong.length + ' you got wrong</button>' : '') + '<button class="mini' + (wrong.length ? '' : ' primary') + '" id="prAgain" type="button">Practise again</button><a class="mini" href="' + back + '">' + (id ? "Back to the topic" : "Pick other topics") + '</a></div></div></section>' +
-          (wrong.length ? '<h3 class="pr-h">Questions to look at again</h3>' + wrong.map(function (q, i) { return '<section class="panel pr-card"><div class="pr-q" data-w="' + i + '"></div><p class="pr-msg no">Answer: ' + q.answer + ' · ' + esc(q.src) + '</p></section>'; }).join("") : '');
-        document.getElementById("prAgain").addEventListener("click", function () { lib.render(); });
+          '<p class="st-note">' + mins + ' min · ' + esc(name) + (total < qs.length ? ' · finished early, ' + total + ' of ' + qs.length + ' answered' : pool > qs.length ? ' · ' + qs.length + ' of ' + pool + (params.get("o") === "new" ? ' questions, newest year first' : ' questions, picked at random') : '') + '</p>' +
+          '<p class="pr-saved" id="prSaved"></p><div class="pr-actions">' + (wrong.length ? '<button class="mini primary" id="prRetry" type="button">Retry the ' + wrong.length + ' you got wrong</button>' : '') + '<button class="mini' + (wrong.length ? '' : ' primary') + '" id="prAgain" type="button">Practise again</button><a class="mini" href="#/account?s=ps-' + sid + '">See it in your account</a><a class="mini" href="' + back + '">' + (id ? "Back to the topic" : "Pick other topics") + '</a></div></div></section>' +
+          (wrong.length ? '<h3 class="pr-h">Questions to look at again</h3>' + wrong.map(function (q, i) { return '<section class="panel pr-card"><div class="pr-q" data-w="' + i + '"></div><p class="pr-msg no">' + (q._pick ? 'You chose ' + q._pick + ' · ' : '') + 'Answer: ' + q.answer + ' · ' + esc(q.src) + '</p></section>'; }).join("") : '');
+        document.getElementById("prAgain").addEventListener("click", function () { if (location.hash !== base) location.hash = base; else lib.render(); });
         var retry = document.getElementById("prRetry"); if (retry) retry.addEventListener("click", function () { start(shuffle(wrong.slice()), wrong.length); window.scrollTo(0, 0); });
         box.querySelectorAll("[data-w]").forEach(function (el) { draw(wrong[+el.dataset.w], el); });
         var u = window.BE_auth && window.BE_auth.user();
         if (!u && window.BE_nudge) setTimeout(function () { window.BE_nudge("practice", "Nice round! Make a free account to save scores like this and see your weakest topics over time."); }, 900);
-        if (u && !review) window.BE_auth.db("scores").insert({ subject: p.subject, kind: "topical", item_id: ids[0], label: name + " · " + yearsLabel + " (online practice)", marks: right, total: total, minutes: mins, taken_on: new Date().toISOString().slice(0, 10) })
+        if (u && !firstTime) document.getElementById("prSaved").textContent = "Saved to your account.";
+        if (u && !review && firstTime) window.BE_auth.db("scores").insert({ subject: p.subject, kind: "topical", item_id: ids[0], label: name + " · " + yearsLabel + " (online practice)", marks: right, total: total, minutes: mins, taken_on: new Date().toISOString().slice(0, 10) })
           .then(function (r) { document.getElementById("prSaved").textContent = r.error ? "" : "Saved to your account."; window.BE_study.reset(); });
         window.scrollTo(0, 0);
       }
-      show();
+      if (sdone && answered) done(); else show();
     }
   }
   window.BE_practice = { view: view, STAR: STAR, questionsOf: questionsOf, draw: draw, loadPdfjs: loadPdfjs };   // questionsOf and draw are shared with the Question of the Day (qotd.js)

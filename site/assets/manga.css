@@ -349,3 +349,20 @@ html.manga .notes h2 { border-bottom: 3px solid var(--m-ink); padding-bottom: 4p
 html.manga .notes :is(table, pre, blockquote, figure) { border: 2px solid var(--m-ink); border-radius: 3px; }
 html.manga .notes th { background: var(--m-ink); color: var(--m-paper); }
 html.manga main :is(h1, .panel h2) { font-family: "Fraunces", Georgia, serif; font-weight: 700; letter-spacing: -.01em; }
+
+/* 3.4 record wall in the manga look: ink outlines and the red offset shadow */
+html.manga .rw { border: 2.5px solid var(--m-ink) !important; border-radius: 3px !important; background: var(--m-paper) !important; }
+html.manga .rw-light { opacity: .5; background: radial-gradient(circle, rgba(18, 17, 16, .16) 1px, transparent 1.5px) 0 0 / 8px 8px !important; }
+html.manga .rw-sleeve { border: 2.5px solid #121110; box-shadow: 7px 7px 0 var(--m-red) !important; }
+html.manga .rw-now { border: 2px solid var(--m-ink) !important; border-radius: 3px !important; box-shadow: 4px 4px 0 var(--m-ink) !important; }
+html.manga .rw-spine { border: 1.5px solid #121110; }
+html.manga .rw-ledge { background: #121110 !important; height: 8px; }
+html.manga .rw-title { font-family: "Fraunces", Georgia, serif; font-style: italic; }
+html.manga .teach-hi { border: 2.5px solid var(--m-ink) !important; border-radius: 3px !important; box-shadow: 6px 6px 0 var(--m-red) !important; }
+html.manga .who-opt { border-radius: 3px !important; border: 2px solid var(--m-ink) !important; }
+html.manga .who-opt[aria-pressed="true"] { background: var(--m-ink) !important; color: var(--m-paper) !important; }
+html.manga .who-opt[aria-pressed="true"] small { color: var(--m-paper) !important; }
+/* 3.4: Download it your way, the Q and MS tags readable in both manga themes (the letters take the paper colour, MS in red) */
+html.manga .dw-page b { color: var(--m-paper) !important; background: var(--m-ink) !important; border-radius: 2px; }
+html.manga .dw-m b { background: var(--m-red) !important; color: #fff !important; }
+html.manga .dw-q b { background: #121110 !important; color: #fff !important; }

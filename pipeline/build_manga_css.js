@@ -6,7 +6,7 @@ const ASSETS = path.join(__dirname, '..', 'site', 'assets');
 const src = fs.readFileSync(path.join(ASSETS, 'style.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
 // parts that keep their own look in manga (hidden there, or drawn by hand in manga.css)
-const SKIP = /\.sink|\.ny-|\.qotd|\.shelf-book|\.shelf-stage|\.cine|snow|globe|\.dot-|\.mstory|\.ms-|\.look-|\.brand|\.net-dot|\.is-busy|@keyframes/;
+const SKIP = /\.sink|\.ny-|\.qotd|\.shelf-book|\.rw-|\.rw |\.rw\b|\.rr-|\.rr |\.rr\b|\.teach-hi|\.tips-|\.tour-|\.shelf-stage|\.cf-|\.cf |\.cf\b|\.cine|snow|globe|\.dot-|\.mstory|\.ms-|\.look-|\.brand|\.net-dot|\.is-busy|@keyframes/;
 
 function rgbOf(c) {
   let m = c.match(/^#([0-9a-f]{3,8})$/i);

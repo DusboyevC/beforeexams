@@ -18,7 +18,7 @@
       // users see a few headline changes (v.highlights) and how many topical questions were fixed per subject (v.subjects);
       // the full added / fixed list stays in versions.json for the admin page
       var all = v.public || v.highlights || [].concat(v.added || [], (v.fixed || []).map(function (x) { return "Fixed: " + x; }), (v.removed || []).map(function (x) { return "Changed: " + x; }));
-      var top = v.headline ? [v.headline] : all.slice(0, 3).map(function (x) { return x.split(/[:,.]/)[0]; });
+      var top = v.headline ? [v.headline] : all.slice(0, 3).map(function (x) { return x.split(/[:,.](?=\s|$)/)[0]; });
       if (v.subjects && v.subjects.length) all = all.concat(["Topical questions moved to the right topic or added: " + v.subjects.map(function (s) { return s[0] + " " + s[1]; }).join(" · ")]);
       box.innerHTML = '<div class="news-bar"><span class="news-tag">New in ' + esc(v.v) + '</span><p class="news-line">' + esc(top.join(" · ")) + '</p>' +
         '<button class="news-more" type="button" aria-expanded="false">See what&rsquo;s new</button><button class="news-x" type="button" aria-label="Got it, hide this">Got it</button></div>' +

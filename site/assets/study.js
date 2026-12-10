@@ -39,6 +39,7 @@
       }
       S.profile = r[0].data; S.dates = r[1].data || []; S.scores = r[2].data || []; S.loaded = true; loading = null;
       saveLevel();
+      setTimeout(askWho, 600);
       if (document.body.getAttribute("data-view") === "library") L().render();
     }, function () { S.failed = true; loading = null; });
     return loading;
@@ -231,6 +232,30 @@
       '<ul class="done-list">' + rows.slice(0, 40).join("") + '</ul>' + (rows.length > 40 ? '<p class="st-note">Showing the latest 40 topics.</p>' : '') + '</section>';
   }
   /* starred questions (practice and written questions in the viewer), newest first */
+  /* practice rounds, saved as they go (marks kind "session", from practice.js): continue one, see its mistakes */
+  function roundsSection() {
+    var M = window.BE_marks; if (!M) return "";
+    var lib = L(), list = M.list("session").filter(function (m) { return m.d && m.d.href && m.d.total && m.d.answered; });
+    if (!list.length) return "";
+    var when = function (t) { var d = new Date(t); return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) + ", " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }); };
+    var card = function (m) {
+      var d = m.d, miss = d.miss || [], left = d.total - d.answered, pc = Math.round(d.answered / d.total * 100);
+      return '<article class="ps-card' + (d.done ? '' : ' is-open') + '" id="ps-' + esc(m.key) + '" data-glow="' + esc(String(d.subject || "site").replace(/^ig-/, "")) + '">' +
+        '<div class="ps-head"><div><b>' + esc(d.name || "Practice") + '</b><small>' + esc(subjectName(d.subject)) + ' · ' + esc(when(m.t)) + '</small></div>' +
+        '<span class="ps-state">' + (d.done ? 'Finished' : 'In progress') + '</span></div>' +
+        '<div class="pc-bar" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="' + d.total + '" aria-valuenow="' + d.answered + '"><i style="width:' + Math.max(pc, 2) + '%"></i></div>' +
+        '<div class="ps-figs"><span><b>' + d.answered + '</b> of ' + d.total + ' answered</span><span><b>' + d.right + '</b> correct</span><span class="' + (miss.length ? 'ps-bad' : '') + '"><b>' + miss.length + '</b> ' + (miss.length === 1 ? 'mistake' : 'mistakes') + '</span></div>' +
+        (miss.length ? '<details class="ps-miss"><summary>See ' + (miss.length === 1 ? 'the mistake' : 'the ' + miss.length + ' mistakes') + '</summary><ul>' + miss.map(function (x) {
+          return '<li><span>' + esc(lib.sourceText(x[0]) || x[0]) + '</span><span class="ps-pick">You chose <b class="no">' + esc(x[1] || "?") + '</b> · Answer <b class="ok">' + esc(x[2]) + '</b></span></li>';
+        }).join("") + '</ul></details>' : '') +
+        '<div class="ps-actions">' + (d.done ? '<a class="mini" href="' + esc(d.href) + '">See results' + (miss.length ? ' and mistakes' : '') + '</a>' : '<a class="mini primary" href="' + esc(d.href) + '">Continue · ' + left + (left === 1 ? ' question' : ' questions') + ' left</a>') +
+        '<button class="mini ps-del" type="button" data-ps-del="' + esc(m.key) + '">Remove</button></div></article>';
+    };
+    var first = list.slice(0, 6), rest = list.slice(6);
+    return '<section class="panel st-box" id="rounds"><h2>Your practice rounds</h2><p class="st-note">Every round saves as you answer. Continue an unfinished one, or open a round to see its mistakes.</p>' +
+      '<div class="ps-list">' + first.map(card).join("") + '</div>' +
+      (rest.length ? '<details class="ps-more"><summary>Show ' + rest.length + ' older ' + (rest.length === 1 ? 'round' : 'rounds') + '</summary><div class="ps-list">' + rest.map(card).join("") + '</div></details>' : '') + '</section>';
+  }
   function starredSection() {
     var M = window.BE_marks; if (!M) return "";
     var lib = L(), list = M.list("star").filter(function (m) { return m.d && lib.byId(m.d.topic); });
@@ -286,12 +311,18 @@
       /* wide screens: progress on the left, the forms in a column on the right; phones keep the original order (CSS order) */
       var o = function (n, h) { return h ? '<div class="acct-o" style="order:' + n + '">' + h + '</div>' : ''; };
       body = (showSetup ? setupForm() : "") + statStrip() + '<div class="acct-grid"><div class="acct-main">' +
-        o(2, doneSection()) + o(2, practiceSection()) + o(2, starredSection()) + o(5, keys.length ? '<div class="st-subjects">' + keys.map(subjectCard).join("") + "</div>" : "") + o(6, heatmap()) + o(7, historySection()) +
+        o(2, doneSection()) + o(2, roundsSection()) + o(2, practiceSection()) + o(2, starredSection()) + o(5, keys.length ? '<div class="st-subjects">' + keys.map(subjectCard).join("") + "</div>" : "") + o(6, heatmap()) + o(7, historySection()) +
         '</div><aside class="acct-side">' + o(1, examSection()) + o(3, mockSection()) + o(4, logSection(item)) + o(8, window.BE_about ? window.BE_about.panel() : '') + '</aside></div>';
     }
     app.innerHTML = '<main class="page"><div class="wrap account-page">' + card + body + '</div></main><div class="st-tip" id="stTip" hidden></div>' + L().footer();
     bindAccount(app, params);
     if (params.get("log")) { var f = document.getElementById("log"); if (f) f.scrollIntoView({ block: "center" }); }
+    var ps = params.get("s") && document.getElementById(params.get("s"));   // #/account?s=ps-<round>: from practice, straight to that round
+    if (ps) {
+      var up = ps.closest(".ps-more"); if (up) up.open = true;
+      var mi = ps.querySelector(".ps-miss"); if (mi) mi.open = true;
+      ps.classList.add("ps-flash"); setTimeout(function () { ps.scrollIntoView({ block: "center" }); }, 0);
+    }
   }
   function refresh() { var y = scrollY; L().render(); window.scrollTo(0, y); }
   /* marks synced from the account arrive after the page is drawn: redraw the account page if nobody is typing */
@@ -300,6 +331,9 @@
     if (/^#\/account/.test(location.hash) && S.loaded && !(el && /input|select|textarea/i.test(el.tagName))) clearTimeout(window.__beAcctT), window.__beAcctT = setTimeout(function () { L().render(); }, 300);
   });
   function bindAccount(app, params) {
+    app.querySelectorAll("[data-ps-del]").forEach(function (b) {
+      b.addEventListener("click", function () { if (window.confirm("Remove this practice round? Its score stays in your history.")) { window.BE_marks.remove("session", b.dataset.psDel); refresh(); } });
+    });
     /* profile photo: cropped to a centred square and shrunk to 320px in the browser before upload */
     var fileIn = document.getElementById("avatarFile");
     if (fileIn) fileIn.addEventListener("change", function () {
@@ -496,8 +530,80 @@
     });
   }
 
+  /* ---------- who is here: student or teacher, and which level ----------
+     Asked once after sign-up (new accounts and anyone who never answered), because most people only scroll and never
+     find their level by themselves. Teachers are greeted by name each visit. */
+  var ROLE_LEVELS = [["ig", "IGCSE"], ["as", "AS Level"], ["al", "A Level"]];
+  function firstName() {
+    var u = window.BE_auth && window.BE_auth.user(); if (!u) return "";
+    var n = String((u.user_metadata && (u.user_metadata.name || u.user_metadata.full_name)) || "").trim().split(/\s+/)[0];
+    if (!n) n = String(u.email || "").split("@")[0].replace(/[0-9._-]+/g, " ").trim().split(/\s+/)[0] || "";
+    return n ? n.charAt(0).toUpperCase() + n.slice(1) : "";
+  }
+  function welcomeTeacher(force) {
+    if (!force) { try { if (sessionStorage.getItem("be-welcomed") === S.uid) return; sessionStorage.setItem("be-welcomed", S.uid); } catch (e) {} }
+    var old = document.getElementById("teachHi"); if (old) old.remove();
+    var name = firstName(), lv = (ROLE_LEVELS.filter(function (x) { return x[0] === (S.profile && S.profile.stage); })[0] || [0, "A Level"])[1];
+    var el = document.createElement("div"); el.id = "teachHi"; el.className = "teach-hi"; el.setAttribute("role", "status");
+    el.innerHTML = '<span class="teach-hi-mark" aria-hidden="true">' + esc((name || "T").charAt(0)) + '</span><span><b>Welcome' + (name ? ', ' + esc(name) : '') + '</b>' +
+      '<small>' + esc(lv) + ' teacher · every topical, paper and mark scheme is open to you</small></span><button type="button" class="teach-hi-x" aria-label="Close">&times;</button>';
+    document.body.appendChild(el);
+    var gone = function () { el.classList.remove("on"); setTimeout(function () { el.remove(); }, 400); };
+    el.querySelector("button").addEventListener("click", gone);
+    void el.offsetWidth; el.classList.add("on");
+    setTimeout(gone, 6500);
+  }
+  function askWho() {
+    if (!S.loaded || !S.uid || document.getElementById("whoAsk")) return;
+    var pr = S.profile || {};
+    if (pr.role === "teacher") { welcomeTeacher(); return; }
+    if (pr.role) return;
+    if (/^#\/(practice|mock|view|admin)/.test(location.hash)) return;   // never in the middle of work
+    try { if (+localStorage.getItem("be-who-later") > Date.now()) return; } catch (e) {}
+    var pick = { role: "", stage: pr.stage || "" };
+    var box = document.createElement("div"); box.className = "auth-overlay who-overlay"; box.id = "whoAsk";
+    box.innerHTML = '<div class="auth-card panel who-card" role="dialog" aria-modal="true" aria-labelledby="whoTitle">' +
+      '<p class="label-caps who-eyebrow">Welcome' + (firstName() ? ', ' + esc(firstName()) : '') + '</p><h2 class="auth-title" id="whoTitle">Two quick questions</h2>' +
+      '<p class="auth-reason">So the site opens on your subjects and papers, not everyone else\'s.</p>' +
+      '<fieldset class="who-q"><legend>I am a</legend><div class="who-opts">' +
+        '<button type="button" class="who-opt" data-role="student" aria-pressed="false"><b>Student</b><small>Revising for my exams</small></button>' +
+        '<button type="button" class="who-opt" data-role="teacher" aria-pressed="false"><b>Teacher</b><small>Teaching a class</small></button></div></fieldset>' +
+      '<fieldset class="who-q"><legend id="whoLvLabel">My level</legend><div class="who-opts three">' + ROLE_LEVELS.map(function (x) {
+        return '<button type="button" class="who-opt" data-stage="' + x[0] + '" aria-pressed="' + (pick.stage === x[0]) + '"><b>' + x[1] + '</b></button>'; }).join("") + '</div></fieldset>' +
+      '<p class="auth-msg" role="status" aria-live="polite"></p>' +
+      '<div class="who-act"><button type="button" class="mini primary" id="whoSave" disabled>Continue</button><button type="button" class="mini" id="whoLater">Later</button></div></div>';
+    document.body.appendChild(box);
+    var save = box.querySelector("#whoSave"), msg = box.querySelector(".auth-msg");
+    function paint() {
+      box.querySelectorAll("[data-role]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.role === pick.role); });
+      box.querySelectorAll("[data-stage]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.stage === pick.stage); });
+      box.querySelector("#whoLvLabel").textContent = pick.role === "teacher" ? "I teach" : "My level";
+      save.disabled = !(pick.role && pick.stage);
+    }
+    function close() { box.remove(); document.removeEventListener("keydown", onKey); }
+    function later() { try { localStorage.setItem("be-who-later", String(Date.now() + 3 * 864e5)); } catch (e) {} close(); }
+    function onKey(e) { if (e.key === "Escape") later(); }
+    document.addEventListener("keydown", onKey);
+    box.querySelectorAll("[data-role]").forEach(function (b) { b.addEventListener("click", function () { pick.role = b.dataset.role; paint(); }); });
+    box.querySelectorAll("[data-stage]").forEach(function (b) { b.addEventListener("click", function () { pick.stage = b.dataset.stage; paint(); }); });
+    box.querySelector("#whoLater").addEventListener("click", later);
+    save.addEventListener("click", function () {
+      var lv = pick.stage === "ig" ? "ig" : "al";
+      save.disabled = true; msg.textContent = "Saving…";
+      db("profiles").upsert({ id: S.uid, role: pick.role, stage: pick.stage, level: lv, updated_at: new Date().toISOString() }).select().single().then(function (r) {
+        if (r.error) { save.disabled = false; msg.textContent = "Could not save that just now. Try again, or press Later."; return; }
+        S.profile = r.data; L().store("be-level", lv); close();
+        if (pick.role === "teacher") welcomeTeacher(true);
+        if (document.body.getAttribute("data-view") === "library") L().render();
+      }, function () { save.disabled = false; msg.textContent = "No connection. Try again, or press Later."; });
+    });
+    paint(); box.querySelector("[data-role]").focus();
+  }
+  addEventListener("hashchange", function () { setTimeout(askWho, 300); });
+
   window.BE_study = {
     account: account, mock: mock, load: load, stop: stopClock, reset: reset,
+    role: function () { return S.profile && S.profile.role || null; }, welcome: function () { welcomeTeacher(true); },
     profile: function () { return S.profile; }, loaded: function () { return S.loaded; }, scores: function () { return S.scores; }, insertScore: insertScore,
     nextExam: function () { var d = myExams()[0]; return d ? { days: daysTo(d.exam_date), name: subjectName(d.subject) } : null; }
   };

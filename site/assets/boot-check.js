@@ -3,7 +3,7 @@
    helper and its saved app files are cleared and the page reloads once. Saved papers and notes (be-files, be-notes) stay.
    WANT must match --be-css in style.css. */
 (function () {
-  var WANT = "320";
+  var WANT = "34";
   function check() {
     var v = String(getComputedStyle(document.documentElement).getPropertyValue("--be-css") || "").replace(/["'\s]/g, "");
     if (v === WANT) return;

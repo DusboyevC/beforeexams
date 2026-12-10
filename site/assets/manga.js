@@ -1,7 +1,6 @@
 /* The manga look: the whole site in black-and-white ink, and a short comic on the home page that plays as you scroll.
    Who sees what:
    - first-time visitors and anyone without an account: the classic site, unless they switch;
-   - students whose account was made before today's visit and who never chose: manga, once, with a card to keep it or go back;
    - after a choice, that look every time: kept on the device (be-look) and with the account (user_metadata.be_look),
      so it follows them to other devices. The switch is in the menu.
    theme-boot.js sets the class before the page is drawn; manga.css holds every style (all under html.manga). */
@@ -47,10 +46,7 @@
       apply(acct === "manga");
     } else if (local === "manga" || local === "classic") {
       if (auth.setMeta) auth.setMeta({ be_look: local });   // chosen before signing in: keep it with the account
-    } else if (u.created_at && Date.now() - new Date(u.created_at).getTime() > 3600 * 1000) {
-      store("be-look-try", "manga");   // an account from before: show the new look once, and ask
-      apply(true); intro();
-    }
+    }   // 3.4: no account is switched to manga by itself any more, and nobody is told it is new; the tips card (guide.js) mentions it
   }
   if (auth && auth.enabled && auth.ready) {
     auth.ready.then(function () { check(auth.user()); });
@@ -89,7 +85,7 @@
     }
     var a = document.getElementById("lookLink"); if (!a) return;
     a.innerHTML = on() ? '<b>Classic look</b><small>Switch back to the normal BeforeExams design</small>'
-      : '<b>Manga look <span class="nav-new">New</span></b><small>The whole site in black-and-white ink, with a comic</small>';
+      : '<b>Manga look</b><small>The whole site in black-and-white ink, with a comic</small>';
   }
   function mountLink() {
     var bar = document.querySelector(".topbar-actions");
