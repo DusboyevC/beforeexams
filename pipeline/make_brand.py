@@ -54,8 +54,8 @@ def og():
     facts = f"{len(lib['papers']):,} past papers  ·  {len(lib['topicals'])} topic sets  ·  examiner tips  ·  practice"
     d.text((80, 432), facts, font=font(32, False), fill=(214, 224, 218))
     d.text((80, 478), 'IGCSE and AS & A Level  ·  2015–2026  ·  100% free', font=font(32, False), fill=(214, 224, 218))
-    d.rounded_rectangle([80, 540, 80 + d.textlength('beforexams.netlify.app', font=font(28)) + 40, 592], radius=26, fill=(245, 124, 0))
-    d.text((100, 550), 'beforexams.netlify.app', font=font(28), fill=(43, 20, 0))
+    d.rounded_rectangle([80, 540, 80 + d.textlength('beforexams.com', font=font(28)) + 40, 592], radius=26, fill=(245, 124, 0))
+    d.text((100, 550), 'beforexams.com', font=font(28), fill=(43, 20, 0))
     im.save(os.path.join(SITE, 'assets', 'og.png'), optimize=True)
 
 

@@ -4,7 +4,7 @@ import html, json, os, re, shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'site')
-URL = 'https://beforexams.netlify.app'
+URL = 'https://beforexams.com'
 L = json.load(open(os.path.join(SITE, 'assets', 'library.json'), encoding='utf8'))
 EXAMS = json.load(open(os.path.join(ROOT, 'pipeline', 'exams.json'), encoding='utf8'))
 open(os.path.join(SITE, 'assets', 'exams.js'), 'w', encoding='utf8', newline='\n').write('window.BE_EXAMS=' + json.dumps(EXAMS, ensure_ascii=False, separators=(',', ':')) + ';\n')
@@ -30,7 +30,7 @@ FOOTER = ('<footer class="foot"><div class="wrap"><div class="foot-grid"><div cl
           + foot_col('AS & A Level', [(n, f'/subjects/a-level-{s}/', '') for n, s in (('Physics', 'physics-9702'), ('Chemistry', 'chemistry-9701'), ('Biology', 'biology-9700'), ('Mathematics', 'mathematics-9709'), ('Computer Science', 'computer-science-9618'))])
           + foot_col('BeforeExams', [('All features', '/features/', ''), ('Updates', '/updates/', ''), ('About and authors', '/about/', ''), ('All revision notes', '/revision-notes/', ''), ('My account', '/#/account', ''), ('Mock tests', '/#/account', ''), ('Help keep it free', '/#/support', '')])
           + '</div><p class="foot-note">Past papers and mark schemes © Cambridge University Press &amp; Assessment. BeforeExams is an independent study site, not affiliated with Cambridge.</p>'
-          '<div class="foot-bar"><span>© 2026 BeforeExams v3.4. Made by ' + ' and '.join('<b>' + html.escape(a) + '</b>' for a in AUTHORS) + '.</span><nav class="foot-legal" aria-label="Policies"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/security/">Security</a><a href="/cookies/">Cookies and storage</a></nav></div></div></footer>')
+          '<div class="foot-bar"><span>© 2026 BeforeExams v3.52. Made by ' + ' and '.join('<b>' + html.escape(a) + '</b>' for a in AUTHORS) + '.</span><nav class="foot-legal" aria-label="Policies"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/security/">Security</a><a href="/cookies/">Cookies and storage</a></nav></div></div></footer>')
 with open(os.path.join(SITE, 'assets', 'footer.js'), 'w', encoding='utf8', newline='\n') as f:
     f.write('window.BE_FOOTER=' + json.dumps(FOOTER, ensure_ascii=False) + ';\n')
 
@@ -77,7 +77,7 @@ def page(path, title, description, body, data=None, noindex=False, file=None):
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BeforeExams">
 <link rel="canonical" href="{canon}">{'<meta name="robots" content="noindex, follow">' if noindex else ''}
-<meta property="og:image" content="https://beforexams.netlify.app/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://beforexams.netlify.app/assets/og.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0f0d"><link rel="apple-touch-icon" href="/assets/icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta property="og:image" content="https://beforexams.com/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://beforexams.com/assets/og.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0f0d"><link rel="apple-touch-icon" href="/assets/icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/style.css">
@@ -103,12 +103,21 @@ def page(path, title, description, body, data=None, noindex=False, file=None):
     return canon
 
 
+def faq_html(qa):
+    return '' if not qa else ('<h2 class="explain-title">Questions</h2><div class="faq">'
+                              + ''.join(f'<details class="faq-item" open><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in qa) + '</div>')
+
+
+def faq_ld(qa):
+    return {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qa]}
+
+
 def counts(key):
     return sum(r[1] == key for r in L['papers']), sum(r[1] == key for r in L['topicals']), [n for n in L['notes'] if n[0] == key]
 
 
 urls = []
-for d in ('subjects', 'revision-notes', 'about', 'privacy', 'terms', 'security', 'cookies'):
+for d in ('subjects', 'topics', 'revision-notes', 'about', 'privacy', 'terms', 'security', 'cookies'):
     shutil.rmtree(os.path.join(SITE, d), ignore_errors=True)
 
 papers, topicals = len(L['papers']), len(L['topicals'])
@@ -130,7 +139,8 @@ faq = [
     ('Who made BeforeExams?', 'BeforeExams was made by ' + MADE_BY + ', two students who wanted faster Cambridge revision.'),
     ('Which subjects are included?', 'Mathematics, Physics, Chemistry, Biology and Computer Science, at both IGCSE and AS & A Level.'),
     ('Which years are included?', 'Cambridge series from 2015 to 2026: Feb/March, May/June and Oct/Nov, wherever Cambridge published the paper.'),
-    ('Is BeforeExams part of Cambridge?', 'No. BeforeExams is an independent study site. Past papers and mark schemes are © Cambridge University Press & Assessment.'),
+    ('Is BeforeExams the same as the "Before Exam" app?', 'No. BeforeExams (beforexams.com) is a free website for Cambridge IGCSE and AS & A Level students. It is not connected to the "Before Exam" app on Google Play, the "Before Exam" game, or any other app or site with a similar name. Our only official places are this website and our GitHub page.'),
+    ('Is BeforeExams part of Cambridge?','No. BeforeExams is an independent study site. Past papers and mark schemes are © Cambridge University Press & Assessment.'),
 ]
 
 TEAM_ICONS = {
@@ -170,17 +180,98 @@ urls.append(page('/about/', 'About BeforeExams: who made it and what is inside',
                  f'BeforeExams was made by {MADE_BY}. A free Cambridge IGCSE and A Level revision platform with {papers:,} past papers, topical questions, notes and mock tests.', about,
                  {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}))
 
+# One real page per topic (per paper), so search engines and AI tools can find "9709 Paper 1 differentiation questions":
+# the app's #/topic/ links are invisible to them. Every number on these pages comes from library.json, and the examiner
+# points from assets/tips/<subject>.json (BeforeExams' own summaries of the Cambridge examiner reports). No paper text.
+MCQ_KEYS = ('physics', 'chemistry', 'biology', 'ig-physics', 'ig-chemistry', 'ig-biology')
+TIPS = {}
+for s in L['subjects']:
+    try:
+        TIPS[s['key']] = json.load(open(os.path.join(SITE, 'assets', 'tips', s['key'] + '.json'), encoding='utf8'))
+    except OSError:
+        TIPS[s['key']] = {}
+
+
+def slug(x):
+    return re.sub(r'[^a-z0-9]+', '-', x.lower().replace('&', 'and')).strip('-')
+
+
+def base_name(n):
+    return re.sub(r'\s*\(\d{4}(?:[–-]\d{4})?\)$', '', n)
+
+
+def group_name(s, n):
+    tg = (s.get('topicalGroups') or {}).get(str(n))
+    if tg:
+        return tg
+    comp = next((c['title'] for c in s.get('components', []) if c['number'] == n), '')
+    return f'Paper {n}' + (f' ({comp})' if comp else '')
+
+
+def topic_groups(s):
+    """the app's topicGroup(): one topic in one paper, joined across its year-range files, in syllabus order"""
+    groups = {}
+    for t in L['topicals']:
+        if t[1] == s['key']:
+            groups.setdefault((t[3], base_name(t[5])), []).append(t)
+    out = []
+    for (comp, name), ts in groups.items():
+        rows = {}
+        for t in ts:
+            for y in L['years'].get(t[0], []):
+                r = rows.setdefault(y[0], [0, 0]); r[0] += y[2] or 0; r[1] += y[3] or 0
+        total = sum(r[0] for r in rows.values()) or sum(t[6] or 0 for t in ts)
+        ys = [int(x) for t in ts for x in re.findall(r'\d{4}', t[7] or '')] or list(rows)
+        out.append({'comp': comp, 'plural': group_name(s, comp).startswith('Papers'), 'name': name, 'code': ts[0][4], 'id': ts[0][0], 'rows': dict(sorted(rows.items())), 'total': total,
+                    'first': min(ys) if ys else None, 'last': max(ys) if ys else None,
+                    'path': f"/topics/{subject_path(s).split('/')[2]}/{slug(group_name(s, comp).split(' (')[0])}-{slug(name)}/"})
+    return sorted(out, key=lambda g: (g['comp'], [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', str(g['code']))], g['name']))
+
+
+def how_often(g):
+    rows, first, last = g['rows'], g['first'], g['last']
+    if not rows or not first:
+        return f"{g['total']} questions on {g['name']} from {first}–{last}." if first else ''
+    hit = [y for y, r in rows.items() if r[0]]
+    span = last - first + 1
+    per = g['total'] / max(len(hit), 1)
+    top = max(rows.items(), key=lambda kv: kv[1][0])
+    lead = 'every year' if len(hit) == span else f'{len(hit)} of the {span} years'
+    return (f"{g['name']} came up in {lead} from {first} to {last}: {g['total']} questions in all, about {per:.0f} a year"
+            f", counting every version of {'these papers' if g['plural'] else 'this paper'}. The most in one year was {top[1][0]}, in {top[0]}.")
+
+
+TOPIC_INDEX = {s['key']: topic_groups(s) for s in L['subjects']}
+
 for s in L['subjects']:
     np_, nt, notes = counts(s['key'])
     t = subject_title(s)
     links = ''.join(f'<li><a href="{note_path(n)}">{e(n[2])}</a></li>' for n in notes)
-    topics = ''.join(f'<li>{e(x["name"])}</li>' for x in s.get('topics', []))
+    by_paper = {}
+    for g in TOPIC_INDEX[s['key']]:
+        by_paper.setdefault(g['comp'], []).append(g)
+    topics = ''.join(f'<h3 class="st-sub">{e(group_name(s, c))}</h3><ul class="static-list topic-links">'
+                     + ''.join(f'<li><a href="{g["path"]}">{e(g["name"])}</a> <small>{g["total"]} questions</small></li>' for g in gs) + '</ul>'
+                     for c, gs in sorted(by_paper.items()))
     g = EXAMS.get(s['key'])
     alevel = g and 'as' in g['papers'][0]
     guide = '' if not g else ('<h2 class="explain-title">Exam structure</h2><ul class="static-list">' + ''.join(f'<li>{e(r)}</li>' for r in g['routes']) + '</ul><div class="panel table-wrap" style="margin-top:14px"><table class="tbl"><thead><tr><th>Paper</th><th>Time</th><th>Marks</th>'
         + ('<th>AS weight</th><th>A Level weight</th>' if alevel else '<th>Weight</th>') + '<th>Covers</th></tr></thead><tbody>'
         + ''.join(f'<tr><td><b>Paper {p["n"]}</b><small>{e(p["name"])}</small></td><td>{e(p["time"])}</td><td>{p["marks"]}</td>' + (f'<td>{e(p["as"]) or "–"}</td><td>{e(p["a"]) or "–"}</td>' if alevel else f'<td>{e(p["weight"])}</td>') + f'<td>{e(p["covers"])}</td></tr>' for p in g['papers'])
         + f'</tbody></table></div><p class="st-note">From the Cambridge syllabus for {e(g["syllabus"])}.</p>')
+    sums = {}
+    for g in TOPIC_INDEX[s['key']]:
+        sums[g['name']] = sums.get(g['name'], 0) + g['total']
+    common = [n for n, _ in sorted(sums.items(), key=lambda kv: -kv[1])[:3]]
+    sfaq = [(f'Where can I find free {s["code"]} past papers by topic?',
+             f'BeforeExams has {nt} topical question sets for {t}: every past paper question from 2015 to 2026 sorted into its syllabus topic, '
+             f'each with its mark scheme, plus {np_} full past papers. It is free, with no account needed.'),
+            (f'Which topics come up most in {s["code"]}?',
+             f'Counting every question in the topical sets from 2015 to 2026, the topics with the most questions are {", ".join(common[:-1])} and {common[-1]}.' if len(common) == 3 else ''),
+            (f'How do I revise {s["name"]} {s["code"]} with past papers?',
+             'Start with one topic at a time: do its questions year by year, then mark them with the mark scheme. When a topic feels easy, '
+             'sit a full past paper as a timed mock and mark it question by question to see which topics still cost you marks.')]
+    sfaq = [(q, a) for q, a in sfaq if a]
     body = f'''<p class="label-caps eyebrow">{e(level_name(s))}</p><h1 class="hero">{e(t)}</h1>
 <p class="lede">{np_} past papers with mark schemes, {nt} topical question sets and {len(notes)} revision notes for {e(t)}, from 2015 to 2026.</p>
 <p><a class="mini primary" href="/#/?subject={s['key']}">Open topical questions</a> <a class="mini" href="/#/?subject={s['key']}&amp;mode=papers">Open past papers</a></p>
@@ -194,8 +285,9 @@ for s in L['subjects']:
 <li><b>Save offline</b>: keep the whole subject, or only the papers and years you need, on your phone or computer.</li></ul>
 {guide}
 {f'<h2 class="explain-title">Revision notes</h2><ul class="static-list">{links}</ul>' if notes else ''}
-{f'<h2 class="explain-title">Topics</h2><ul class="static-list">{topics}</ul>' if topics else ''}'''
-    mcq = s['key'] in ('physics', 'chemistry', 'biology', 'ig-physics', 'ig-chemistry', 'ig-biology')
+{f'<h2 class="explain-title">Topical questions by topic</h2>{topics}' if topics else ''}
+{faq_html(sfaq)}'''
+    mcq = s['key'] in MCQ_KEYS
     desc = (f'Free {t} past papers 2015 to 2026 with mark schemes, sorted by topic. '
             + ('Practise multiple choice online with instant marking, ' if mcq else 'Make worksheets, ')
             + 'read revision notes and examiner tips, and save it all for offline.')
@@ -206,7 +298,52 @@ for s in L['subjects']:
                       {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
                           {'@type': 'ListItem', 'position': 1, 'name': 'BeforeExams', 'item': URL + '/'},
                           {'@type': 'ListItem', 'position': 2, 'name': level_name(s), 'item': URL + '/#/?level=' + ('ig' if s['key'].startswith('ig-') else 'al')},
-                          {'@type': 'ListItem', 'position': 3, 'name': t, 'item': URL + subject_path(s)}]}]))
+                          {'@type': 'ListItem', 'position': 3, 'name': t, 'item': URL + subject_path(s)}]},
+                      faq_ld(sfaq)]))
+
+    # the topic pages of this subject
+    for g in TOPIC_INDEX[s['key']]:
+        gname = group_name(s, g['comp'])
+        short = f"{level_name(s)} {s['name']} {s['code']}"
+        often = how_often(g)
+        same = [x for x in TOPIC_INDEX[s['key']] if x['comp'] == g['comp'] and x is not g]
+        rows = g['rows']
+        marks = any(r[1] and r[1] != r[0] for r in rows.values())   # 1-mark multiple choice: the column would only repeat the count
+        table = ('' if not rows else '<div class="panel table-wrap"><table class="tbl"><thead><tr><th>Year</th><th>Questions</th>' + ('<th>Marks</th>' if marks else '')
+                 + '</tr></thead><tbody>' + ''.join(f'<tr><td>{y}</td><td>{r[0]}</td>' + (f'<td>{r[1] or "–"}</td>' if marks else '') + '</tr>' for y, r in sorted(rows.items(), reverse=True))
+                 + '</tbody></table></div>')
+        tp = TIPS[s['key']]
+        tips = (tp.get('tips') or {}).get(g['name']) or []
+        tips_html = ('' if not tips else '<h2 class="explain-title">What examiners say about this topic</h2><ul class="static-list">' + ''.join(f'<li>{e(x)}</li>' for x in tips)
+                     + f'</ul><p class="st-note">Summarised by BeforeExams from {tp.get("reports", "the")} Cambridge examiner reports, {e(str(tp.get("years", "")))}.</p>')
+        span = f"{g['first']}–{g['last']}" if g['first'] else '2015–2026'
+        lede = (f"{g['total']} {g['name']} questions from Cambridge {short} {gname}, {span}, sorted year by year, each with its mark scheme. "
+                'Free, with no account needed.')
+        tfaq = [(f'How often does {g["name"]} come up in {s["code"]} {gname.split(" (")[0]}?', often),
+                (f'Where can I practise {g["name"]} past paper questions with mark schemes?',
+                 f'On BeforeExams, free: open {g["name"]} in {s["code"]} {gname.split(" (")[0]} to get every question year by year with its mark scheme, '
+                 'join any years into one PDF, and tick each year as done.')]
+        tfaq = [(q, a) for q, a in tfaq if a]
+        body = (f'<p class="label-caps eyebrow"><a href="{subject_path(s)}">{e(short)}</a> · {e(gname)}</p>'
+                f'<h1 class="hero">{e(g["name"])}: {e(s["code"])} {e(gname.split(" (")[0])} past paper questions</h1>'
+                f'<p class="lede">{e(lede)}</p>' + (f'<p class="lede">{e(often)}</p>' if often else '')
+                + f'<p><a class="mini primary" href="/#/topic/{g["id"]}">Open the questions</a>'
+                + (f' <a class="mini" href="/#/practice?subject={s["key"]}">Practise multiple choice</a>' if s['key'] in MCQ_KEYS else '')
+                + f' <a class="mini" href="/#/worksheet">Make a worksheet</a></p>'
+                + (f'<h2 class="explain-title">Questions per year</h2>{table}' if table else '')
+                + tips_html
+                + (f'<h2 class="explain-title">Other topics in {e(gname)}</h2><ul class="static-list topic-links">' + ''.join(f'<li><a href="{x["path"]}">{e(x["name"])}</a></li>' for x in same) + '</ul>' if same else '')
+                + faq_html(tfaq))
+        urls.append(page(g['path'], f'{g["name"]} – {s["code"]} {gname.split(" (")[0]} past paper questions with mark schemes | BeforeExams',
+                         lede, body,
+                         [{'@context': 'https://schema.org', '@type': 'LearningResource', 'name': f'{g["name"]}: {short} {gname} topical questions', 'description': lede,
+                           'learningResourceType': 'Practice questions', 'educationalLevel': level_name(s), 'about': g['name'], 'isAccessibleForFree': True, 'inLanguage': 'en',
+                           'url': URL + g['path'], 'provider': {'@type': 'Organization', 'name': 'BeforeExams', 'url': URL}},
+                          {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+                              {'@type': 'ListItem', 'position': 1, 'name': 'BeforeExams', 'item': URL + '/'},
+                              {'@type': 'ListItem', 'position': 2, 'name': t, 'item': URL + subject_path(s)},
+                              {'@type': 'ListItem', 'position': 3, 'name': g['name'], 'item': URL + g['path']}]},
+                          faq_ld(tfaq)]))
 
 hub = ''
 for s in L['subjects']:
@@ -300,8 +437,8 @@ cookies = '''<h1 class="hero">Cookies and storage</h1>
 <p class="lede">BeforeExams uses no advertising or tracking cookies. To work, it saves a few things in your own browser (local storage). Nothing here is sold or shared. Last updated 3 December 2026.</p>
 <h2 class="explain-title">What is saved in your browser</h2>
 <div class="table-wrap"><table class="tbl"><thead><tr><th>What</th><th>Why</th></tr></thead><tbody>
-<tr><td>Your login</td><td>Keeps you signed in, for up to 10 days. Removed when you log out.</td></tr>
-<tr><td>Sign-in time</td><td>Remembers when you last signed in, so after 10 days you are asked to sign in again. Your password itself is never saved.</td></tr>
+<tr><td>Your login</td><td>Keeps you signed in while you use the site. Removed when you log out, or after 50 days without a visit.</td></tr>
+<tr><td>Sign-in time</td><td>Remembers when you last used the site on this device, so after 50 days without a visit you are asked to sign in again. Your password itself is never saved.</td></tr>
 <tr><td>Theme</td><td>Light, dark or your device&rsquo;s setting, so the site looks the way you chose.</td></tr>
 <tr><td>Level, last subject and library view</td><td>Opens the library where you left it.</td></tr>
 <tr><td>Subjects you chose</td><td>Shows your own subjects first, and remembers if you asked to be reminded later.</td></tr>

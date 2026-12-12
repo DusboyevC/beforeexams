@@ -1,3 +1,14 @@
+# The old Netlify address and www go to the real domain, page for page (permanent, so Google moves rankings over)
+https://beforexams.netlify.app/*  https://beforexams.com/:splat  301!
+http://beforexams.netlify.app/*   https://beforexams.com/:splat  301!
+https://www.beforexams.com/*      https://beforexams.com/:splat  301!
+http://www.beforexams.com/*       https://beforexams.com/:splat  301!
+
 # Old BeforeExams pages that Google still lists -> new library
 /pages/*   /   301
 /papers/*  /   301
+
+# folders above the topic pages have no page of their own
+/topics            /             301
+/topics/:subject   /subjects/:subject/   301
+/subjects          /             301

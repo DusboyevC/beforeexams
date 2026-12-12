@@ -3,7 +3,7 @@
 // Checks the Supabase access token (asymmetric keys via JWKS, or the legacy HS256 secret if SUPABASE_JWT_SECRET is set).
 // The old site password (ACCESS_PASSWORD) is no longer used; the secret can be deleted.
 import { hmac } from "../_middleware.js";
-const ALLOWED_ORIGINS = ["https://beforexams.netlify.app", "https://beforeexams.netlify.app", "http://localhost:8123"];
+const ALLOWED_ORIGINS = ["https://beforexams.com", "https://www.beforexams.com", "https://beforexams.netlify.app", "https://beforeexams.netlify.app", "http://localhost:8123"];
 let jwksCache = null, jwksAt = 0;
 const SUPA = "https://wdaqehcljcazcymkscao.supabase.co";   // our Supabase project (public address, also in the site CSP)
 

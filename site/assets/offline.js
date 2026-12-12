@@ -22,7 +22,7 @@
   function keep(o) { try { localStorage.setItem(REG, JSON.stringify(o)); } catch (e) {} }
   function key(path) { return PAPERS + path.split("/").map(encodeURIComponent).join("/"); }   // one address per file, whatever signature it came with
   function savedPaths() { var o = {}, all = list(); Object.keys(all).forEach(function (k) { (all[k].paths || []).forEach(function (p) { o[p] = 1; }); }); return o; }
-  function mb(b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB"; }
+  function mb(b) { return b >= 1073741824 ? (b / 1073741824).toFixed(1) + " GB" : b >= 104857600 ? Math.round(b / 1048576) + " MB" : b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB"; }
 
   /* is this file on the device? (from the list, so it can be asked straight away) */
   function hasPath(path) { return !!savedPaths()[path]; }
@@ -82,6 +82,7 @@
       if (!done.length) return 0;
       var files = done.filter(function (p) { return !/^\/notes\//.test(p); });
       var all = list(); all[item.id] = { title: item.title, sub: item.sub || "", href: item.href, paths: stopped ? files : item.paths, notes: (item.data || []).filter(function (u) { return /^\/notes\//.test(u); }), bytes: bytes, at: Date.now(), partial: stopped || undefined }; keep(all);
+      if (window.BE_admin) { window.BE_admin.track("offline_saved"); if (files.length) window.BE_admin.track("offline_files", files.length); }   // 3.41: counted for the admin page (supabase_v14.sql)
       return bytes;
     }, function (e) {   // a failure part-way: keep what arrived so it isn't fetched again, then report the error
       if (done.length) { var all = list(); all[item.id] = { title: item.title, sub: item.sub || "", href: item.href, paths: done, bytes: bytes, at: Date.now(), partial: true }; keep(all); }

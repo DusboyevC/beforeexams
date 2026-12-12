@@ -31,6 +31,7 @@ html.manga .pr-bar { border-radius: 3px !important; }
 html.manga .pr-q { border-radius: 3px !important; }
 html.manga .pr-opt { border-radius: 3px !important; }
 html.manga .pr-opt.good { background: var(--m-ink); border-color: var(--m-ink); color: var(--m-paper); }
+html.manga .pr-share-x { border-radius: 3px !important; }
 html.manga .gc-badge { box-shadow: 0 0 0 6px var(--forest-soft); }
 html.manga .gc-track { border-radius: 3px !important; }
 html.manga .gc-you { border-radius: 3px !important; }
@@ -121,6 +122,7 @@ html.manga .shelf-info { border-radius: 3px !important; }
 html.manga .shelf-info { box-shadow: none; }
 html.manga .bo-pages { border-radius: 4px 3px 3px 4px !important; box-shadow: none; }
 html.manga .bo-cover { border-radius: 3px !important; }
+html.manga.dark .bo-pages { box-shadow:  inset 0 0 0 1px rgba(255, 255, 255, .06); }
 html.manga .shelf-subj { border-radius: 3px !important; }
 html.manga .net-bar { border-radius: 3px !important; color: var(--m-ink); border: 1px solid var(--m-ink); box-shadow: none; }
 html.manga .net-bar.is-back { color: var(--m-ink); border-color: var(--m-ink); }

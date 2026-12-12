@@ -47,8 +47,22 @@
     return {
       track: '<svg class="dot-scene gv" viewBox="0 0 78 36" preserveAspectRatio="none">' + world + fallSnow(14, 78) + '</svg>',
       lens: '<span class="globe-lens"><svg class="gv gv-big" viewBox="0 0 78 36" preserveAspectRatio="none">' + world + '</svg><svg class="globe-swirl" viewBox="0 0 30 30">' + fallSnow(10, 30) +
-        [[6, 25], [10, 26.5], [15, 27], [20, 26.5], [24, 25], [12, 25], [18, 25]].map(function (s) { return '<circle class="gv-settled" cx="' + s[0] + '" cy="' + s[1] + '" r="1"/>'; }).join("") + '</svg><span class="globe-shine"></span></span>'
+        [[6, 25], [10, 26.5], [15, 27], [20, 26.5], [24, 25], [12, 25], [18, 25]].map(function (s) { return '<circle class="gv-settled" cx="' + s[0] + '" cy="' + s[1] + '" r="1"/>'; }).join("") + '</svg><span class="globe-shine"></span></span>' +
+        '<span class="globe-tree">' + treeIcon() + '</span>'   // phones show just this little tree instead of the cropped village
     };
+  }
+  /* a New Year tree in the same dot grid as the other switch pictures: a gold star, three tiers, a trunk */
+  function treeIcon() {
+    var g = '', star = '';
+    for (var i = 0; i < N * N; i++) {
+      var x = i % N - C, y = Math.floor(i / N) - C;
+      if (!(y === -4 && x === 0 || y === -3 && x === 0 || y === -2 && x >= -1 && x <= 1 || y === -1 && x >= -1 && x <= 1 ||
+            y === 0 && x >= -2 && x <= 2 || y === 1 && x >= -2 && x <= 2 || y === 2 && x >= -3 && x <= 3 ||
+            y === 3 && x >= -3 && x <= 3 || y === 4 && x === 0)) continue;
+      var c = '<circle cx="' + (12 + x * SP) + '" cy="' + (12 + y * SP) + '" r="1.12"/>';
+      if (y === -4) star = c.replace("<circle", '<circle class="gt-star"'); else g += c;
+    }
+    return '<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true">' + star + g + '</svg>';
   }
   function scene() {
     var g = '<svg class="dot-scene" viewBox="0 0 76 36" preserveAspectRatio="xMidYMax slice">', i, x, y;
@@ -70,7 +84,7 @@
     if (opt.scene) b.classList.add("is-globe");
     var gl = opt.scene ? globe() : null;
     b.innerHTML = '<span class="dot-track" aria-hidden="true">' + (gl ? gl.track : '') + '<span class="dot-knob">' + (gl ? gl.lens : '') + '<svg viewBox="0 0 24 24" width="100%" height="100%">' + dots + '</svg></span></span><span class="sr-only"></span>';
-    var circles = [].slice.call(b.querySelectorAll(".dot-knob circle")), timer = 0, cute = false;   // only the knob's dots, not the globe scene's
+    var circles = [].slice.call(b.querySelectorAll(".dot-knob > svg circle")), timer = 0, cute = false;   // only the knob's own dots, not the globe scene or the tree
     function paint(animate) {
       var on = opt.get(), name = on ? opt.pics.on : opt.pics.off, pic = PICS[cute && PICS[name + "face"] ? name + "face" : name], set = {};
       pic.forEach(function (k) { set[k] = 1; });

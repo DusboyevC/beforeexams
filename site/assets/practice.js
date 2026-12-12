@@ -203,11 +203,12 @@
         var total = answered, pct = Math.round(right / total * 100), mins = Math.max(1, Math.round(spent / 6e4));
         box.innerHTML = '<section class="panel pr-done"><div class="pr-ring" style="--p:' + pct + '"><b>' + pct + '%</b></div><div><h2>' + right + ' out of ' + total + ' correct</h2>' +
           '<p class="st-note">' + mins + ' min · ' + esc(name) + (total < qs.length ? ' · finished early, ' + total + ' of ' + qs.length + ' answered' : pool > qs.length ? ' · ' + qs.length + ' of ' + pool + (params.get("o") === "new" ? ' questions, newest year first' : ' questions, picked at random') : '') + '</p>' +
-          '<p class="pr-saved" id="prSaved"></p><div class="pr-actions">' + (wrong.length ? '<button class="mini primary" id="prRetry" type="button">Retry the ' + wrong.length + ' you got wrong</button>' : '') + '<button class="mini' + (wrong.length ? '' : ' primary') + '" id="prAgain" type="button">Practise again</button><a class="mini" href="#/account?s=ps-' + sid + '">See it in your account</a><a class="mini" href="' + back + '">' + (id ? "Back to the topic" : "Pick other topics") + '</a></div></div></section>' +
+          '<p class="pr-saved" id="prSaved"></p><div class="pr-actions">' + (wrong.length ? '<button class="mini primary" id="prRetry" type="button">Retry the ' + wrong.length + ' you got wrong</button>' : '') + '<button class="mini' + (wrong.length ? '' : ' primary') + '" id="prAgain" type="button">Practise again</button><a class="mini" href="#/account?s=ps-' + sid + '">See it in your account</a><a class="mini" href="' + back + '">' + (id ? "Back to the topic" : "Pick other topics") + '</a></div></div></section>' + shareCard(pct, total) +
           (wrong.length ? '<h3 class="pr-h">Questions to look at again</h3>' + wrong.map(function (q, i) { return '<section class="panel pr-card"><div class="pr-q" data-w="' + i + '"></div><p class="pr-msg no">' + (q._pick ? 'You chose ' + q._pick + ' · ' : '') + 'Answer: ' + q.answer + ' · ' + esc(q.src) + '</p></section>'; }).join("") : '');
         document.getElementById("prAgain").addEventListener("click", function () { if (location.hash !== base) location.hash = base; else lib.render(); });
         var retry = document.getElementById("prRetry"); if (retry) retry.addEventListener("click", function () { start(shuffle(wrong.slice()), wrong.length); window.scrollTo(0, 0); });
         box.querySelectorAll("[data-w]").forEach(function (el) { draw(wrong[+el.dataset.w], el); });
+        hookShare(box);
         var u = window.BE_auth && window.BE_auth.user();
         if (!u && window.BE_nudge) setTimeout(function () { window.BE_nudge("practice", "Nice round! Make a free account to save scores like this and see your weakest topics over time."); }, 900);
         if (u && !firstTime) document.getElementById("prSaved").textContent = "Saved to your account.";
@@ -217,6 +218,34 @@
       }
       if (sdone && answered) done(); else show();
     }
+  }
+  /* "Send it to a friend": shown after a good round (70%+ on 5 or more questions), the moment a student is happiest with the site.
+     Students share in class group chats, so WhatsApp comes first; Share opens the phone's own share sheet where there is one.
+     Closing it hides it for 30 days (localStorage "be-share-hide"). Each share is counted as 'site_shared' (supabase_v15.sql). */
+  var SHARE_URL = "https://beforexams.com/", SHARE_TEXT = "Free Cambridge past papers by topic, with mark schemes and instant-marked practice:";
+  function shareCard(pct, total) {
+    if (pct < 70 || total < 5) return "";
+    try { if (+localStorage.getItem("be-share-hide") > Date.now()) return ""; } catch (e) {}
+    var wa = "https://wa.me/?text=" + encodeURIComponent(SHARE_TEXT + " " + SHARE_URL);
+    return '<section class="panel pr-share" id="prShare" aria-labelledby="prShareH"><button class="pr-share-x" id="prShareX" type="button" aria-label="Hide this for 30 days">×</button>' +
+      '<h3 id="prShareH">Know someone sitting this exam?</h3><p>Send them BeforeExams. It’s free for them too, with no account needed.</p>' +
+      '<div class="pr-actions">' + (navigator.share ? '<button class="mini primary" id="prShareGo" type="button">Share</button>' : '') +
+      '<a class="mini' + (navigator.share ? '' : ' primary') + '" id="prShareWa" href="' + wa + '" target="_blank" rel="noopener">Send on WhatsApp</a>' +
+      '<button class="mini" id="prShareCopy" type="button">Copy link</button></div><p class="pr-share-msg" id="prShareMsg" role="status"></p></section>';
+  }
+  function hookShare(root) {
+    var card = root.querySelector("#prShare"); if (!card) return;
+    var msg = card.querySelector("#prShareMsg");
+    function counted() { window.BE_admin && window.BE_admin.track("site_shared"); }
+    card.querySelector("#prShareX").addEventListener("click", function () { try { localStorage.setItem("be-share-hide", String(Date.now() + 30 * 864e5)); } catch (e) {} card.remove(); });
+    var go = card.querySelector("#prShareGo");
+    if (go) go.addEventListener("click", function () { navigator.share({ title: "BeforeExams", text: SHARE_TEXT, url: SHARE_URL }).then(function () { counted(); msg.textContent = "Thanks for sharing!"; }).catch(function () {}); });
+    card.querySelector("#prShareWa").addEventListener("click", counted);
+    card.querySelector("#prShareCopy").addEventListener("click", function () {
+      var done = function () { counted(); msg.textContent = "Link copied. Paste it in your class group."; };
+      if (navigator.clipboard) navigator.clipboard.writeText(SHARE_URL).then(done, function () { msg.textContent = SHARE_URL; });
+      else msg.textContent = SHARE_URL;
+    });
   }
   window.BE_practice = { view: view, STAR: STAR, questionsOf: questionsOf, draw: draw, loadPdfjs: loadPdfjs };   // questionsOf and draw are shared with the Question of the Day (qotd.js)
 })();

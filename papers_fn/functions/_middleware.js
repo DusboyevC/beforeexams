@@ -1,7 +1,7 @@
 // Locks every PDF on the papers host: a PDF is served only with a valid, unexpired signature
 // issued by /api/sign to a signed-in BeforeExams user. Everything else passes through.
 // Every response also gets the basic browser protections; PDFs may be shown inside BeforeExams pages only.
-const EMBEDDERS = "'self' https://beforexams.netlify.app https://beforeexams.netlify.app http://localhost:8123 http://localhost:8130";
+const EMBEDDERS = "'self' https://beforexams.com https://www.beforexams.com https://beforexams.netlify.app https://beforeexams.netlify.app http://localhost:8123 http://localhost:8130";
 function harden(res, pdf) {
   const r = new Response(res.body, res);
   r.headers.set("X-Content-Type-Options", "nosniff");

@@ -9,13 +9,33 @@
   /* activity counts (no personal data): batched, sent a few seconds after the last action or when the tab is hidden */
   var queue = {}, flushT = null;
   function live() { return auth && auth.enabled && /netlify\.app$/.test(location.hostname); }
+  /* 3.41: with no internet, counts wait on the device and go out once it is back online */
+  function waitJSON(k) { try { return JSON.parse(store(k) || "null"); } catch (e) { return null; } }
+  function holdActs(q) {
+    var w = waitJSON("be-act-wait") || {};
+    Object.keys(q).forEach(function (k) { w[k] = Math.min((w[k] || 0) + q[k], 5000); });
+    store("be-act-wait", JSON.stringify(w));
+  }
   function flush() {
     clearTimeout(flushT); flushT = null;
     var q = queue; queue = {};
+    if (navigator.onLine === false) { holdActs(q); return; }
     Object.keys(q).forEach(function (k) {
-      for (var n = q[k]; n > 0; n -= 100) (function (amount) { auth.ready.then(function () { return auth.rpc("be_log_action", { action: k, amount: amount }); }).catch(function () {}); })(Math.min(n, 100));
+      for (var n = q[k]; n > 0; n -= 100) (function (amount) {
+        auth.ready.then(function () { return auth.rpc("be_log_action", { action: k, amount: amount }); })
+          .then(function (r) { if (r && r.error && !r.error.code) { var b = {}; b[k] = amount; holdActs(b); } })   // a network failure (no error code): keep it for later
+          .catch(function () { var b = {}; b[k] = amount; holdActs(b); });
+      })(Math.min(n, 100));
     });
   }
+  function sendWaiting() {
+    if (!live() || navigator.onLine === false) return;
+    var v = waitJSON("be-visit-wait"); store("be-visit-wait", "");
+    if (v && v.n > 0) for (var i = 0; i < Math.min(v.n, 20); i++) (function (fresh) { auth.ready.then(function () { return auth.rpc("be_log_visit", { new_visitor: fresh }); }).catch(function () {}); })(i < (v.fresh || 0));
+    var a = waitJSON("be-act-wait"); store("be-act-wait", "");
+    if (a) { Object.keys(a).forEach(function (k) { queue[k] = (queue[k] || 0) + (+a[k] || 0); }); if (Object.keys(queue).length) flush(); }
+  }
+  addEventListener("online", function () { setTimeout(sendWaiting, 1500); });
   function track(kind, n) {
     if (!live()) return;
     queue[kind] = (queue[kind] || 0) + (n || 1);
@@ -52,6 +72,9 @@
     } catch (e) {}
     var today = new Date().toISOString().slice(0, 10), fresh = store("be-seen-day") !== today;
     store("be-seen-day", today);
+    if (navigator.onLine === false) {   // opened with no internet (the installed app, or a saved page): counted when it is back online
+      var w = waitJSON("be-visit-wait") || { n: 0, fresh: 0 }; w.n++; if (fresh) w.fresh++; store("be-visit-wait", JSON.stringify(w)); return;
+    }
     auth.ready.then(function () { return auth.rpc("be_log_visit", { new_visitor: fresh }); }).catch(function () {});
     /* rough location for the admin page: the browser's time zone plus the country in its language setting. No IP address is stored */
     var place = "";
@@ -89,8 +112,8 @@
     var t = a.total || {}, w = a.week || {}, v = function (k) { return n(t[k] || 0); }, wk = function (k) { return w[k] ? ' <small>+' + n(w[k]) + ' this week</small>' : ''; };
     return '<h2 class="explain-title">What students did</h2><div class="stats">' +
       tile(v('question_answered') + wk('question_answered'), 'questions practised') + tile(v('mock_started') + wk('mock_started'), 'mock tests started') +
-      tile(v('worksheet_made') + wk('worksheet_made'), 'worksheets made') + tile(v('pdf_downloaded') + wk('pdf_downloaded'), 'topic PDFs downloaded') + '</div>' +
-      '<p class="st-note">' + v('paper_opened') + ' papers and topicals opened, ' + v('practice_finished') + ' practice rounds finished and ' + v('mock_marked') + ' mocks marked' + (a.first_day ? ', counting since ' + dayLabel(a.first_day) : '') + '. Counts only: no names or emails.</p>';
+      tile(v('worksheet_made') + wk('worksheet_made'), 'worksheets made') + tile(v('pdf_downloaded') + wk('pdf_downloaded'), 'topic PDFs downloaded') + tile(v('offline_saved') + wk('offline_saved'), 'saved for offline <small>(' + v('offline_files') + ' files)</small>') + '</div>' +
+      '<p class="st-note">' + v('paper_opened') + ' papers and topicals opened, ' + v('practice_finished') + ' practice rounds finished, ' + v('mock_marked') + ' mocks marked and ' + v('site_shared') + ' shares with a friend' + (a.first_day ? ', counting since ' + dayLabel(a.first_day) : '') + '. Counts only: no names or emails.</p>';
   }
   /* growth since launch, returning students, subjects with accuracy, places: from supabase_v4.sql */
   /* "Are we growing?": the sums worked out, so the owner doesn't have to. Each pair compares the same number of days
@@ -245,7 +268,7 @@
     return h;
   }
   function csv(daily) {
-    var cols = ["day", "visits", "visitors", "signups", "questions", "mocks", "worksheets", "downloads", "papers"];
+    var cols = ["day", "visits", "visitors", "signups", "questions", "mocks", "worksheets", "downloads", "papers", "saves"];
     var text = cols.join(",") + "\n" + daily.map(function (r) { return cols.map(function (c) { return r[c]; }).join(","); }).join("\n");
     var a = document.createElement("a"), url = URL.createObjectURL(new Blob([text], { type: "text/csv" }));
     a.href = url; a.download = "BeforeExams daily numbers " + new Date().toISOString().slice(0, 10) + ".csv"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
@@ -327,7 +350,7 @@
   }
   function hookActivity() {
     var btn = document.getElementById("actShow"); if (!btn) return;
-    var COLS = [["score", "Most active"], ["visits", "Most visits"], ["days", "Most days"], ["questions", "Most multiple choice"], ["mocks", "Most mocks"], ["papers", "Most papers opened"], ["downloads", "Most downloads"], ["worksheets", "Most worksheets"]];
+    var COLS = [["score", "Most active"], ["visits", "Most visits"], ["days", "Most days"], ["questions", "Most multiple choice"], ["mocks", "Most mocks"], ["papers", "Most papers opened"], ["downloads", "Most downloads"], ["saves", "Most saved offline"], ["worksheets", "Most worksheets"]];
     btn.addEventListener("click", function () {
       var list = document.getElementById("actList"), err = document.getElementById("actErr");
       if (btn.dataset.open === "1") { list.innerHTML = ""; btn.dataset.open = ""; btn.textContent = "Show student activity"; return; }
@@ -338,7 +361,7 @@
         btn.dataset.open = "1"; btn.textContent = "Hide activity";
         var rows = r.data || [], by = "score";
         list.innerHTML = '<div class="chips act-sort">' + COLS.map(function (c) { return '<button class="chip" type="button" data-by="' + c[0] + '">' + c[1] + '</button>'; }).join("") + '</div>' +
-          '<div class="act-podium" id="actPodium"></div><div class="table-wrap"><table class="tbl act-tbl"><thead><tr><th>#</th><th>Student</th><th>Visits</th><th>Days</th><th>This week</th><th>Multiple choice</th><th>Mocks</th><th>Papers</th><th>Downloads</th><th>Worksheets</th><th>Last active</th></tr></thead><tbody id="actBody"></tbody></table></div>';
+          '<div class="act-podium" id="actPodium"></div><div class="table-wrap"><table class="tbl act-tbl"><thead><tr><th>#</th><th>Student</th><th>Visits</th><th>Days</th><th>This week</th><th>Multiple choice</th><th>Mocks</th><th>Papers</th><th>Downloads</th><th>Saved offline</th><th>Worksheets</th><th>Last active</th></tr></thead><tbody id="actBody"></tbody></table></div>';
         function draw() {
           var sorted = rows.slice().sort(function (a, b) { return (+b[by] || 0) - (+a[by] || 0); });
           var label = COLS.filter(function (c) { return c[0] === by; })[0][1];
@@ -346,7 +369,7 @@
             return '<div class="act-pod p' + (i + 1) + '"><span class="act-rank">' + ["1st", "2nd", "3rd"][i] + '</span><b>' + esc(u.name || u.email.split("@")[0]) + '</b><small>' + esc(u.email) + '</small><em>' + n(u[by]) + ' ' + (by === "score" ? "activity points" : label.replace(/^Most /, "").toLowerCase()) + '</em></div>';
           }).join("") || '<p class="st-note">Nothing counted yet. Activity is counted from when supabase_v7.sql was run.</p>';
           document.getElementById("actBody").innerHTML = sorted.map(function (u, i) {
-            return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(u.name || "–") + '</b><br><small>' + esc(u.email) + '</small></td><td>' + n(u.visits) + '</td><td>' + n(u.days) + '</td><td>' + n(u.week) + '</td><td>' + n(u.questions) + '</td><td>' + n(u.mocks) + '</td><td>' + n(u.papers) + '</td><td>' + n(u.downloads) + '</td><td>' + n(u.worksheets) + '</td><td>' + (u.last ? dayLabel(u.last) : "–") + '</td></tr>';
+            return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(u.name || "–") + '</b><br><small>' + esc(u.email) + '</small></td><td>' + n(u.visits) + '</td><td>' + n(u.days) + '</td><td>' + n(u.week) + '</td><td>' + n(u.questions) + '</td><td>' + n(u.mocks) + '</td><td>' + n(u.papers) + '</td><td>' + n(u.downloads) + '</td><td>' + n(u.saves || 0) + '</td><td>' + n(u.worksheets) + '</td><td>' + (u.last ? dayLabel(u.last) : "–") + '</td></tr>';
           }).join("");
           list.querySelectorAll("[data-by]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.by === by)); });
         }
@@ -551,7 +574,7 @@
   });
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") reportCheck(); });
   window.BE_admin = { view: view, check: check, report: report, track: track, searchMiss: searchMiss, reportCheck: reportCheck };
-  logVisit(); if (auth && auth.enabled) showCounts();
+  logVisit(); sendWaiting(); if (auth && auth.enabled) showCounts();
   reportCheck();
   check();
   if (auth && auth.enabled) { auth.onChange(check); if (auth.ready) auth.ready.then(check, function () {}); }   // sign-in may finish before the rest of the page listens, so check again once it has

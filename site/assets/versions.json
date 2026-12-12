@@ -2,6 +2,89 @@
   "note": "Newest first. Starts at 2.0 = the first deploy (25 October 2026). A big update adds 0.1 (2.7, 2.8), a small one 0.01 (2.71, 2.72). 3.0 was named by the owner (28 November 2026); after it the same steps apply (3.1, 3.01). date is the day it went live; null means not deployed yet. The newest entry is shown to everyone as What's new. public is the short, general list students see on the site and on /updates/ (no security details); added/fixed stay as the full record.",
   "versions": [
     {
+      "v": "3.52",
+      "name": "Winter 3.52",
+      "date": "2026-12-12",
+      "added": [],
+      "fixed": [
+        "Big screens: the page column grows to 94% of the width (up to 1600px) from 1280px up, instead of a 1200px column with wide empty sides",
+        "Home film on wide screens fills the full width (crops empty sky and table edge) instead of black bands at the sides; piles, labels and book stay in view",
+        "Dark theme: the topic book that opens when you press a card has dark pages, so zooming it to full screen is no longer a white flash"
+      ],
+      "public": [
+        "Pages use the full width of big screens, and the home film fills the screen",
+        "Opening a topic book in dark mode no longer flashes white"
+      ]
+    },
+    {
+      "v": "3.51",
+      "name": "Winter 3.51",
+      "date": "2026-12-12",
+      "added": [
+        "Home hero: the 3.21 scroll film is back (papers lift out of a book and sort into IGCSE and AS & A Level piles, then the chosen level's five subject piles), replacing the 3.4 record room",
+        "Hero quick buttons \"Or go straight to IGCSE / AS & A Level\": the book's papers lift out and swirl in fast motion, blend into the chosen level's film mid-flight and settle as its five subject piles, without the two level piles (film.js quickFrame, about 2.4 s; the page holds still while it plays)"
+      ],
+      "fixed": [
+        "Shorter hero film: 320vh instead of 420vh on computers, 280vh instead of 360vh on phones",
+        "Phones: the film's closing line (\"... Pick yours.\") sat under the bottom tab bar; it now sits above it",
+        "Change level rewinds through every frame back to the two piles instead of cutting from flying paper to the piles",
+        "Choosing a level in the film no longer freezes it for a moment: the library below re-renders after the papers land",
+        "The tips tour's first step points at the library's level buttons instead of the old records"
+      ],
+      "public": [
+        "The book film is back on the home page, with new IGCSE and AS & A Level buttons that take you straight to the five subjects",
+        "Smoother level changes in the film, and the last line no longer hides under the menu bar on phones"
+      ]
+    },
+    {
+      "v": "3.5",
+      "name": "Winter 3.5",
+      "date": "2026-12-12",
+      "headline": "BeforeExams moves to beforexams.com, and every topic has its own page",
+      "added": [
+        "New address: beforexams.com (registered at Cloudflare). Every page, the sitemap, link card, share links, IndexNow and all 187 notes PDFs use it. beforexams.netlify.app and www go to the same page on beforexams.com with a permanent redirect (_redirects); the beforeexams and beforexams-old Netlify sites forward the same way (tools/redirect-site). The paper functions accept the new address as well as the old ones.",
+        "453 topic pages (/topics/<subject>/<paper>-<topic>/), built by build_pages.py from library.json and tips/*.json: questions per year, how often the topic comes up, examiner points and links into the app, so search engines and AI tools can find each topic.",
+        "Subject pages list every topic by paper with its question count, and answer common questions (FAQ markup).",
+        "Share card after a good practice round (70%+ on 5+ questions): Share, WhatsApp, Copy link; hidden for 30 days when closed. Shares are counted as site_shared (supabase_v15.sql) and shown on the admin page.",
+        "IndexNow: key file and pipeline/indexnow.py tell Bing and other search engines about new pages after a deploy.",
+        "Home page and About page say clearly what BeforeExams is, and that it is not the similarly named Before Exam app.",
+        "Wide screens (1280px+): a plant by the window in the home page room (app.js span.rr-fp, style.css; hidden on phones and tablets)."
+      ],
+      "fixed": [
+        "Addresses above the topic pages (/topics/, /topics/<subject>/, /subjects/) redirect to real pages instead of an empty folder."
+      ],
+      "public": [
+        "BeforeExams now lives at beforexams.com. Old links still work.",
+        "Every topic now has its own page: how often it comes up, questions per year and what examiners say.",
+        "After a good practice round you can send BeforeExams to a friend in one tap."
+      ]
+    },
+    {
+      "v": "3.41",
+      "name": "Winter 3.41",
+      "date": "2026-12-10",
+      "headline": "Stay logged in while you use it, and Not now really means not now",
+      "added": [
+        "Saving for offline is counted on the admin page: how many saves and files in total, by day, and Saved offline for each signed-in student (supabase_v14.sql). Question of the day answers are counted too.",
+        "Visits and actions made with no internet (the installed app opened offline) wait on the device and are counted once it is back online."
+      ],
+      "fixed": [
+        "Logging in: an account stays logged in on a device while it is used. Only after 50 days with no visit on that device is it logged out (before, everyone was logged out 10 days after signing in, however active).",
+        "Unfinished practice: Not now puts away every unfinished round on this device, not just one, so the card no longer comes back again and again. A round shows again only after you answer more of it.",
+        "Record room: in step 2, the level's record on the wall now takes you back to the levels (it used to jump down to the library).",
+        "Biggest topics carousel: no white edges around the cards and their title boxes.",
+        "Saved page: sizes over 1 GB show in GB, the free space and the browser limit use the same units (free space could read bigger than the limit), and Nothing saved yet is said once."
+      ],
+      "public": [
+        "You stay logged in while you use BeforeExams; only 50 days away logs you out.",
+        "Not now on the unfinished practice card now hides it properly.",
+        "Clicking the level record in the room takes you back to choosing a level.",
+        "Cleaner topic cards in the carousel.",
+        "The Saved page shows sizes more clearly."
+      ],
+      "removed": []
+    },
+    {
       "v": "3.4",
       "name": "Winter 3.4",
       "date": "2026-12-10",

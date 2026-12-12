@@ -37,7 +37,7 @@ def jobs():
         s = subs.get(key)
         if not s:
             continue
-        cover = f"{LEVEL['ig' if s.get('level') == 'ig' else 'al']} · {s['name']} {s['code']} · Revision notes · BeforeExams (free at beforexams.netlify.app)"
+        cover = f"{LEVEL['ig' if s.get('level') == 'ig' else 'al']} · {s['name']} {s['code']} · Revision notes · BeforeExams (free at beforexams.com)"
         srcs = [os.path.join(SITE, n[3].lstrip('/').replace('/', os.sep)) for n in notes]
         for n, src in zip(notes, srcs):
             slug = n[3].split('/')[-1][:-5]

@@ -1,18 +1,26 @@
 /* BeforeExams accounts.
    Topicals (and what is built from them: year PDFs, joined downloads, practice, worksheets) need a free account.
    Past papers, mark schemes, revision notes and the grade calculator are open to everyone. No site password any more.
-   After a password sign-in the session lasts 10 days, then the password is asked again.
+   An account stays signed in on a device while it is used. After 50 days with no activity there, it is signed out (3.41; it used to be 10 days after signing in).
    Until SUPABASE_URL and SUPABASE_ANON_KEY are set in config.js, the lock is off and the site behaves as before. */
 (function () {
   "use strict";
   var URL_ = window.SUPABASE_URL || "", KEY = window.SUPABASE_ANON_KEY || "", SIGNER = window.PDF_SIGNER || "", GCID = window.GOOGLE_CLIENT_ID || "";
-  var TEN_DAYS = 10 * 24 * 3600 * 1000;
+  var IDLE_LIMIT = 50 * 24 * 3600 * 1000;   // be-pw-at holds the last activity on this device (the key name is kept so nobody is signed out by the change)
   var enabled = Boolean(URL_ && KEY);
   var emailLink = (location.hash.match(/type=(recovery|signup)/) || [])[1] || "";   // arrived from a confirm or reset email
   var googleBack = /access_token=/.test(location.hash) && !emailLink;   // arrived back from Google sign-in
   var client = null, user = null, session = null, listeners = [], pendingAfterLogin = null;
   var REASON = "A free account opens every topical, with year-by-year PDFs, joined downloads, practice and worksheets, and saves your scores and ticks on every device.";
   function needsAccount(path) { return /\/Topicals\//i.test(String(path || "")); }
+  /* activity while signed in moves the 50 days on: opening the site, coming back to the tab, a click or a key (saved at most once a minute) */
+  var touchedAt = 0;
+  function touch(now) {
+    if (!user || (!now && Date.now() - touchedAt < 60000)) return;
+    touchedAt = Date.now(); store("be-pw-at", String(touchedAt));
+  }
+  ["pointerdown", "keydown"].forEach(function (ev) { addEventListener(ev, function () { touch(); }, { passive: true, capture: true }); });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") touch(); });
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function shake(el) { if (!el) return; el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }   // motion that means no
@@ -26,16 +34,17 @@
       client = window.supabase.createClient(URL_, KEY, { auth: { persistSession: true, autoRefreshToken: true } });
       client.auth.getSession().then(function (r) {
         session = r.data.session; user = session ? session.user : null;
-        if (user && (emailLink || googleBack)) store("be-pw-at", String(Date.now()));   // a fresh sign-in starts the 10 days
+        if (user && (emailLink || googleBack)) store("be-pw-at", String(Date.now()));   // a fresh sign-in counts as activity
         if (googleBack) {   // Supabase has read the tokens: put the student back on the page they left
           var back = store("be-after-google") || "#/"; store("be-after-google", null);
           history.replaceState(null, "", location.pathname + back);
           window.dispatchEvent(new HashChangeEvent("hashchange"));
         }
         var at = +store("be-pw-at") || 0;
-        if (user && Date.now() - at > TEN_DAYS) {      // the 10-day password rule
-          return client.auth.signOut().then(function () { session = null; user = null; });
+        if (user && at && Date.now() - at > IDLE_LIMIT) {      // 50 days with no activity on this device: signed out
+          return client.auth.signOut().then(function () { session = null; user = null; store("be-pw-at", null); });
         }
+        if (user) touch(true);
       }).then(function () {
         client.auth.onAuthStateChange(function (ev, s2) {   // the library re-announces "signed in" whenever the tab comes back; only a real change of person redraws the page
           var before = user ? user.id : null; session = s2; var next = s2 ? s2.user : null;
@@ -172,7 +181,7 @@
           '<button class="auth-link auth-forgot" type="button">Forgot your password?</button>' +
           '<button class="auth-link auth-resend" type="button">Send a new code</button>' +
         '</form>' +
-        '<p class="auth-small">You stay logged in on this device for 10 days, then we ask for your password once more.</p>' +
+        '<p class="auth-small">You stay logged in on this device while you use it. After 50 days without a visit, we ask you to log in again.</p>' +
       '</div>';
     document.body.appendChild(modal);
     modal.addEventListener("click", function (e) { if (e.target === modal) close(); });

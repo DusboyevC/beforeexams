@@ -71,3 +71,9 @@ pipeline/swap_*.txt
 
 # owner guide is kept in Downloads, not in the repo
 OWNER_GUIDE.md
+
+# private deploy/ops notes for AI agents (account names, site IDs)
+OPS_PRIVATE.md
+
+# OpenCode session handoff notes (local only)
+.opencode/

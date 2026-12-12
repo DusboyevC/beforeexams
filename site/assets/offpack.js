@@ -7,7 +7,7 @@
   function lib() { return window.BE_lib; }
   function esc(s) { return lib().esc(s); }
   function sizes() { return SIZES ? Promise.resolve(SIZES) : fetch("/assets/sizes.json").then(function (r) { return r.json(); }).then(function (d) { return SIZES = d; }); }
-  function size(b) { return b >= 1e9 ? (b / 1e9).toFixed(1) + " GB" : b >= 1e6 ? Math.round(b / 1e6) + " MB" : Math.max(1, Math.round(b / 1e3)) + " KB"; }
+  function size(b) { return window.BE_offline.mb(b); }   // 3.41: the same units as the rest of the Saved page
   function sum(o, keep) { var t = 0; Object.keys(o || {}).forEach(function (k) { Object.keys(o[k]).forEach(function (y) { if (!keep || keep(k, +y)) t += o[k][y]; }); }); return t; }
   function nf(n) { return n.toLocaleString("en-GB"); }
 
@@ -144,7 +144,7 @@
     if (installed()) return '<div class="pack-step done"><span class="pack-step-n">1</span><span><b>BeforeExams is installed</b><small>It opens without internet, and so will everything you save.</small></span></div>';
     if (window.BE_offline.canInstall()) return '<div class="pack-step"><span class="pack-step-n">1</span><span><b>First, install BeforeExams</b><small>So the site itself opens with no internet, not only the files. It takes a second and adds an icon like an app.</small></span><button class="mini primary" type="button" id="packInstall">Install app</button></div>';
     if (window.BE_offline.ios) return '<div class="pack-step"><span class="pack-step-n">1</span><span><b>First, add BeforeExams to your Home Screen</b><small>Tap Share, then Add to Home Screen, and open it from there. Then come back here to save.</small></span></div>';
-    return '<div class="pack-step"><span class="pack-step-n">1</span><span><b>This browser cannot install apps</b><small>Saving still works: open beforexams.netlify.app in this browser when you are offline. For the app, use Chrome or Edge.</small></span></div>';
+    return '<div class="pack-step"><span class="pack-step-n">1</span><span><b>This browser cannot install apps</b><small>Saving still works: open beforexams.com in this browser when you are offline. For the app, use Chrome or Edge.</small></span></div>';
   }
   function txt0(root, t) { var p = root.querySelector("#packProg"); if (p) { p.hidden = false; p.querySelector("span").textContent = t; } }
   function packId(st) {

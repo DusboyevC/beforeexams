@@ -394,7 +394,8 @@
     heroLv = lv; heroStage = stage;
     var room = '<div class="rr-window" aria-hidden="true"><i></i><i></i><i></i></div><div class="rr-beams" aria-hidden="true"></div>' +
       '<div class="rr-chair" aria-hidden="true"><i></i></div>' +
-      '<div class="rr-cab" aria-hidden="true"><span class="rr-tt"><i class="rr-plat"></i><i class="rr-tarm"></i></span><span class="rr-plant"><i></i><i></i><i></i></span></div>';
+      '<div class="rr-cab" aria-hidden="true"><span class="rr-tt"><i class="rr-plat"></i><i class="rr-tarm"></i></span><span class="rr-plant"><i></i><i></i><i></i></span></div>' +
+      '<span class="rr-fp" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>';
     var subs = lv ? DATA.subjects.filter(function (s) { return levelOf(s) === lv && !s.comingSoon; }) : [];
     var html = '<section class="rr" data-stage="' + stage + '" aria-label="Choose your level and subject">' + room +
       '<div class="rr-top"><span class="rr-step">' + (stage === "level" ? "Step 1 of 2" : "Step 2 of 2") + '</span>' +
@@ -403,12 +404,13 @@
       '<div class="rr-info"></div>';
     if (stage === "level") {
       html += '<div class="rr-wall rr-two">' + ["ig", "al"].map(function (k, i) {
+        var nn = DATA.subjects.filter(function (s) { return levelOf(s) === k && !s.comingSoon; }).length;
         return '<button type="button" class="rr-rec" data-rr-lv="' + k + '" style="--d:' + i + '" aria-label="' + LEVEL_NAME[k] + '">' +
           RR_DISC.replace("<b></b>", "<b>" + (k === "ig" ? "IG" : "AL") + "</b>").replace('class="rw-disc"', 'class="rw-disc" style="--lb:' + LV_INK[k][0] + '"') +
-          '<span class="rw-sleeve">' + lvArt(k) + '</span><span class="rr-cap">' + LEVEL_NAME[k] + '</span></button>';
+          '<span class="rw-sleeve">' + lvArt(k) + '</span><span class="rr-cap"><b>' + LEVEL_NAME[k] + '</b><small>' + nn + ' subjects</small></span></button>';
       }).join("") + '</div>';
     } else {
-      html += '<div class="rr-wall rr-one"><div class="rw-stage"><a class="rw-rec" href="#library" aria-label="Pick a subject">' + RR_DISC + '<span class="rw-sleeve"></span></a>' + RR_ARM + '</div></div>' +
+      html += '<div class="rr-wall rr-one"><div class="rw-stage"><button type="button" class="rw-rec" data-rr-back aria-label="Change level" title="Change level">' + RR_DISC + '<span class="rw-sleeve"></span></button>' + RR_ARM + '</div></div>' +
         '<div class="rw-now rr-now"><span class="rw-now-art" aria-hidden="true"></span><span class="rw-now-txt"><b></b><small></small></span></div>';
     }
     function spineHTML(s, i) {
@@ -466,8 +468,9 @@
       }, calm ? 0 : 520);
     }
     sec.querySelectorAll("[data-rr-lv]").forEach(function (b) { b.addEventListener("click", function () { chooseLevel(b.dataset.rrLv, b); }); });
-    var back = sec.querySelector("[data-rr-back]");
-    if (back) back.addEventListener("click", function () { heroWall(""); var f = document.querySelector("[data-rr-lv]"); if (f) f.focus({ preventScroll: true }); });
+    sec.querySelectorAll("[data-rr-back]").forEach(function (back) {   // the Change level button, and the level's record on the wall
+      back.addEventListener("click", function () { heroWall(""); var f = document.querySelector("[data-rr-lv]"); if (f) f.focus({ preventScroll: true }); });
+    });
     var wall = sec, sleeve = sec.querySelector(".rr-one .rw-sleeve"), disc = sec.querySelector(".rr-one .rw-disc"), busy = 0;
     function show(s, label) {   // the chosen (or waiting) record on the wall
       if (!sleeve) return;
@@ -525,8 +528,8 @@
   /* an unfinished practice round (marks kind "session", saved by practice.js as the student answers): a big card at the top to carry on */
   function resumeCard() {
     var M = window.BE_marks; if (!M) return '';
-    var hide = store("be-resume-hide");
-    var r = M.list("session").filter(function (m) { return m.d && !m.d.done && m.d.href && m.d.answered && m.d.answered < m.d.total && Date.now() - m.t < 30 * 864e5 && m.key !== hide; })[0];
+    var off = +store("be-resume-off") || 0;   // 3.41: Not now puts away every unfinished round; only a round answered in after that comes back
+    var r = M.list("session").filter(function (m) { return m.d && !m.d.done && m.d.href && m.d.answered && m.d.answered < m.d.total && Date.now() - m.t < 30 * 864e5 && m.t > off; })[0];
     if (!r) return '';
     var d = r.d, left = d.total - d.answered, pc = Math.round(d.answered / d.total * 100), miss = (d.miss || []).length, x = subj(d.subject);
     return '<section class="resume panel" id="resumeCard" aria-labelledby="resumeTitle" data-glow="' + esc(String(d.subject || "site").replace(/^ig-/, "")) + '">' +
@@ -539,7 +542,7 @@
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-resume-hide]"); if (!b) return;
-    store("be-resume-hide", b.dataset.resumeHide);   // this round stops showing here; it stays in the account
+    store("be-resume-off", String(Date.now())); // every unfinished round stops showing here; they stay in the account
     var c = document.getElementById("resumeCard"); if (c) (c.closest(".resume-top") || c).remove();
   });
   /* the continue card goes above the intro film or comic, so a returning student sees it first */
@@ -842,7 +845,7 @@
       d.write('<!doctype html><html data-theme="light"><head><meta charset="utf-8"><title>' + esc(title) + '</title><link rel="stylesheet" href="/assets/style.css">' +
         '<style>html,body{background:#fff!important;color:#1a1a18}body{margin:0;padding:0}main.page::before{display:none!important}.notes{font-size:11pt;line-height:1.55;color:#1a1a18}.notes h1{font-size:18pt;margin:0 0 8pt}.pn-topic{break-before:page}.pn-topic:first-of-type{break-before:auto}' +
         '.pn-cover{margin:0 0 18pt;padding-bottom:10pt;border-bottom:1px solid #ccc;font:600 10pt/1.4 system-ui,sans-serif;color:#555}@page{margin:16mm 15mm}</style></head><body>' +
-        '<div class="pn-cover">' + esc(LEVEL_NAME[levelOf(s)] + " · " + s.name + " " + s.code + " · Revision notes · BeforeExams (free at beforexams.netlify.app)") + '</div>' +
+        '<div class="pn-cover">' + esc(LEVEL_NAME[levelOf(s)] + " · " + s.name + " " + s.code + " · Revision notes · BeforeExams (free at beforexams.com)") + '</div>' +
         parts.map(function (h) { return '<section class="pn-topic notes">' + h + '</section>'; }).join("") + '</body></html>');
       d.close();
       var go = function () { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { toast("Printing didn't open. Try again."); } };
@@ -991,7 +994,7 @@
         (o && o.ios ? '<p class="panel saved-hint">On iPhone or iPad: tap <b>Share</b>, then <b>Add to Home Screen</b> to keep BeforeExams as an app.</p>' : '') +
         (o && o.canInstall() ? '<p><button class="mini primary" id="savedInstall" type="button">Install BeforeExams as an app</button></p>' : '') +
         (!o || !o.ok ? '<div class="panel empty"><h3>This browser can\'t save for offline</h3><p>Try Chrome, Edge, Safari or Firefox.</p></div>' :
-        '<div id="packBox"></div><h2 class="saved-h">On this device</h2><div class="saved-bar"><span>' + (ids.length ? ids.length + (ids.length === 1 ? " item · " : " items · ") + o.mb(total) : "Nothing saved yet") + '</span>' + (ids.length ? '<button class="mini" id="savedClear" type="button">Remove everything</button>' : '') + '</div>' +
+        '<div id="packBox"></div><h2 class="saved-h">On this device</h2><div class="saved-bar"><span>' + (ids.length ? ids.length + (ids.length === 1 ? " item · " : " items · ") + o.mb(total) : "") + '</span>' + (ids.length ? '<button class="mini" id="savedClear" type="button">Remove everything</button>' : '') + '</div>' +
         (ids.length ? '<div class="saved-list">' + ids.map(function (k) { var it = items[k]; return '<div class="panel saved-row"><a href="' + esc(it.href) + '"><b>' + esc(it.title) + '</b><small>' + esc(it.sub) + ' · ' + o.mb(it.bytes || 0) + (it.partial ? ' · partly saved' : '') + '</small></a><button class="mini" type="button" data-rm="' + esc(k) + '">Remove</button></div>'; }).join("") + '</div>'
           : '<div class="panel empty"><h3>Nothing saved yet</h3><p>Save a whole subject above, or open a past paper or a topical year and press <b>Save for offline</b>.</p></div>') +
         '<p class="muted" id="savedQuota"></p>') + '</div></main>' + footer();

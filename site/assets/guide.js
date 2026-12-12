@@ -51,7 +51,7 @@
     if (forGood) store("be-tips-seen", "1");
     box.classList.remove("on"); setTimeout(function () { box.remove(); }, 320);
   }
-  /* never over the first choice: on the home page it waits until the record room has been scrolled past */
+  /* never over the first choice: on the home page it waits until the hero film has been scrolled past */
   function pastRoom() { var h = $("#hero"); if (!h || !shown(h)) return true; return h.getBoundingClientRect().bottom < innerHeight * .35; }
   var waiting = false;
   function waitForScroll() {
@@ -79,7 +79,7 @@
 
   /* ---------- the tour ---------- */
   var STEPS = [
-    { el: function () { return $(".rr-wall") || $("#hero"); }, title: "Pick your level, then a subject", text: "Choose IGCSE or AS & A Level from the records, then a subject from the shelf. We take you straight to its topics and papers." },
+    { el: function () { return $(".lib-head") || $("#hero"); }, title: "Pick your level, then a subject", text: "Choose IGCSE or AS & A Level here (or click a pile at the end of the film), then a subject. We take you straight to its topics and papers." },
     { el: function () { return $(".finder-box"); }, title: "Search anything", text: "Type a subject, a topic, a year or a paper number, like “biology 2024 paper 2”." },
     { el: function () { return shown($("#topLinks")) ? $("#topLinks") : $("#tabbar"); }, title: "Everything has its place", text: "Topicals, past papers, practice and notes are always here, on every page." },
     { el: function () { return $(".cf-sec .cf-card.is-active") || $(".cf-sec .cf-stage"); }, title: "The biggest topics", text: "The topics with the most questions in your subject. Drag or use the arrows; click the front one to open it." },
